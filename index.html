@@ -884,22 +884,24 @@
          1) backdrop-filter: el fondo se dobla en el bisel, con un poco de
             separacion de color (en Chrome/Edge; el filtro lo arma el script
             "VIDRIO"). Safari/Firefox: vidrio esmerilado, sin la curva.
-         2) Tinte del MISMO color de la pagina: sobre fondo liso el vidrio
-            casi desaparece y solo se ven sus filos; sobre una foto oscurece
-            (o aclara) lo justo para que el texto siempre se lea.
+         2) Negro muy transparente, igual en las dos vistas: deja pasar el
+            fondo (--tinte es cuanto negro, --brillo cuanto lo oscurece) y
+            aun asi el texto blanco se lee hasta sobre la foto blanca.
+            >>> Mas transparente = bajar --tinte y subir --brillo.
          3) ::before, el filo: 1px de luz que entra por una esquina y sale
             por la opuesta. El angulo (--luz) sigue al cursor.
          4) ::after, brillo interior que se enciende bajo el cursor.
          ================================================================== */
       .vidrio {
-        --tinte: rgba(33, 27, 24, 0.5);
-        --brillo: 0.44;
-        --velo: rgba(255, 255, 255, 0.1);
+        --bone: #F6F4F3;         /* texto e icono siempre claros sobre el negro */
+        --tinte: rgba(10, 8, 7, 0.34);
+        --brillo: 0.56;
+        --velo: rgba(255, 255, 255, 0.07);
         --filo: 255, 255, 255;
         --filo-suave: 0.16;
         --filo-fuerte: 0.85;
         --sombra: rgba(8, 6, 5, 0.32);
-        --optica: blur(10px);
+        --optica: blur(6px);
         --luz: -40deg;
         background:
           linear-gradient(180deg, var(--velo), transparent 60%),
@@ -913,14 +915,12 @@
         transition: background-color 0.5s ease, box-shadow 0.5s ease,
           scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
+      /* Sobre fondo claro lleva mas negro: con el mismo tinte se veia gris. */
       .home[data-tema="claro"] .vidrio {
-        --tinte: rgba(237, 231, 228, 0.7);
-        --brillo: 1.04;
-        --velo: rgba(255, 255, 255, 0.5);
-        --filo-suave: 0.5;
-        --filo-fuerte: 1;
-        --sombra: rgba(33, 27, 24, 0.24);
+        --tinte: rgba(10, 8, 7, 0.52);
+        --brillo: 0.5;
       }
+      .home[data-tema="claro"] .selector__gota { --gota: rgba(255, 255, 255, 0.15); }
       .vidrio::before,
       .vidrio::after {
         content: '';
@@ -945,9 +945,6 @@
         -webkit-mask-composite: xor;
         mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
       }
-      /* En claro, el filo blanco se perderia sobre la arena: lo acompaña una
-         linea finisima de tinta por fuera. */
-      .home[data-tema="claro"] .vidrio::before { box-shadow: 0 0 0 0.5px rgba(33, 27, 24, 0.16); }
       .vidrio::after {
         background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.28), transparent);
         opacity: 0;
@@ -966,17 +963,22 @@
         top: clamp(1.2rem, 3vw, 2rem);
         left: 0;
         right: 0;
-        width: max-content;
+        /* Largo y delgado. En celular se encoge para no tocar el menu. */
+        width: clamp(160px, 100vw - 10rem, 300px);
         margin-inline: auto;
         display: flex;
-        padding: 4px;
+        padding: 3px;
         border-radius: 999px;
+        touch-action: pan-y;     /* arrastrar de lado mueve la gota, no la pagina */
+        user-select: none;
+        -webkit-user-select: none;
       }
       .selector__opcion {
         position: relative;
         z-index: 1;
-        height: 38px;
-        padding: 0 1.25rem;
+        flex: 1 1 0;
+        height: 32px;
+        padding: 0;
         border: 0;
         border-radius: 999px;
         background: none;
@@ -989,18 +991,20 @@
         -webkit-tap-highlight-color: transparent;
       }
       .selector__opcion:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      /* Es delgado a la vista, pero el dedo tiene 48px de alto para acertar. */
+      .selector__opcion::before { content: ''; position: absolute; inset: -8px 0; }
       @media (max-width: 360px) {
-        .selector__opcion { padding: 0 0.75rem; font-size: 0.85rem; }
+        .selector__opcion { font-size: 0.85rem; }
       }
       /* La gota: una capsula de vidrio mas clara. Quieta es casi solida;
          mientras viaja (.is-viva) se vuelve transparente, crece por fuera
          del riel y muestra sus filos, como una gota de verdad. */
       .selector__gota {
-        --gota: rgba(237, 231, 228, 0.14);
-        --gota-filo: rgba(255, 255, 255, 0.42);
+        --gota: rgba(255, 255, 255, 0.1);
+        --gota-filo: rgba(255, 255, 255, 0.5);
         position: absolute;
-        top: 4px;
-        bottom: 4px;
+        top: 3px;
+        bottom: 3px;
         left: 0;
         width: 0;
         border-radius: 999px;
@@ -1013,12 +1017,8 @@
         pointer-events: none;
         transition: background-color 0.4s ease, box-shadow 0.4s ease;
       }
-      .home[data-tema="claro"] .selector__gota {
-        --gota: rgba(255, 255, 255, 0.86);
-        --gota-filo: #fff;
-      }
       .selector__gota.is-viva {
-        --gota: rgba(255, 255, 255, 0.1);
+        --gota: rgba(255, 255, 255, 0.05);
         box-shadow:
           inset 0 1px 1px rgba(255, 255, 255, 0.85),
           inset 0 -1px 1px rgba(255, 255, 255, 0.45),
@@ -1026,26 +1026,24 @@
           0 2px 4px rgba(8, 6, 5, 0.14),
           0 10px 22px -4px rgba(8, 6, 5, 0.3);
       }
-      .home[data-tema="claro"] .selector__gota.is-viva { --gota: rgba(255, 255, 255, 0.34); }
 
       /* Quien pide menos transparencia recibe el material solido. */
       @media (prefers-reduced-transparency: reduce) {
-        .vidrio { --tinte: #2E2622; --brillo: 1; }
-        .home[data-tema="claro"] .vidrio { --tinte: #F7F3F1; }
+        .vidrio { --tinte: #1A1512; }
       }
       @media (prefers-reduced-motion: reduce) {
         .vidrio, .selector__gota, .vidrio::after { transition: none; }
         .vidrio:active { scale: none; }
       }
 
-      /* El wordmark baja una fila para dejarle el centro al selector. Su
-         tamaño tambien mira el ALTO: en un portatil bajito, o un celular
-         acostado, BY KNOX y el nombre siguen cabiendo sobre la foto. */
-      .home { --word-size: clamp(2.6rem, min(15vw, 24vh), 14rem); }
-      .hero__head { padding-top: 3.6rem; }
-      @media (max-height: 500px) {
-        .home { --word-size: 17vh; }
-        .home__name { font-size: 1.1rem; }
+      /* El selector flota encima de BY KNOX: el wordmark se queda arriba, en
+         su sitio. El tope por alto (31vh) solo actua en pantallas muy bajitas
+         (celular acostado), para que el nombre no quede bajo la foto. */
+      .home { --word-size: clamp(2.6rem, min(15vw, 31vh), 14rem); }
+      /* En celular el wordmark es casi tan bajito como el selector y quedaria
+         tapado del todo: ahi si baja una fila. */
+      @media (max-width: 640px) {
+        .hero__head { padding-top: 3.4rem; }
       }
 
       /* ==================================================================
@@ -1058,7 +1056,9 @@
       html.cambia-vista, html.cambia-vista body { transition: background-color 0.6s ease; }
       .negocio__head {
         padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.4rem, 3vw, 2.6rem) clamp(2.5rem, 7vh, 4.5rem);
-        padding-top: calc(clamp(1.4rem, 3vw, 2.6rem) + 3.6rem);
+      }
+      @media (max-width: 640px) {
+        .negocio__head { padding-top: calc(clamp(1.4rem, 3vw, 2.6rem) + 3.4rem); }
       }
       .negocio .home__word, .negocio .home__name { color: var(--bone); }
       /* Los servicios ya salen arriba, en grande: el pie no los repite. */
@@ -1158,10 +1158,12 @@
       .menu-toggle.vidrio {
         background: linear-gradient(180deg, var(--velo), transparent 60%), var(--tinte);
         top: clamp(1.2rem, 3vw, 2rem);
-        width: 46px;
-        height: 46px;
+        width: 38px;             /* mismo alto que el selector */
+        height: 38px;
         border-radius: 50%;
       }
+      .menu-toggle.vidrio .menu-toggle__icon { flex: none; transform: scale(0.72); }
+      .menu-toggle.vidrio .menu-toggle__icon::after { content: ''; position: absolute; inset: -24px -20px; }  /* zona para el dedo */
       .menu-toggle.vidrio[aria-expanded="true"] {
         background: none;
         box-shadow: none;
@@ -1858,13 +1860,52 @@
           }
         }
 
+        function elegir(vista) {
+          history.replaceState(null, '', vista === 'negocio' ? '#business' : '#main');
+          mostrar(vista, true);
+        }
         opciones.forEach(function (o) {
           o.addEventListener('click', function () {
-            var vista = o.getAttribute('data-vista');
-            history.replaceState(null, '', vista === 'negocio' ? '#business' : '#main');
-            mostrar(vista, true);
+            if (arrastro) return; // ese clic es el final de un arrastre
+            elegir(o.getAttribute('data-vista'));
           });
         });
+
+        // Slider: la gota se puede arrastrar; al soltarla cae en la opcion
+        // mas cercana. Un toque sin mover sigue siendo un clic normal.
+        var agarre = null;
+        var arrastro = false;
+        selector.addEventListener('pointerdown', function (e) {
+          if (e.button) return;
+          arrastro = false;
+          agarre = { id: e.pointerId, desde: e.clientX, gota: Number(gsap.getProperty(gota, 'x')) };
+        });
+        selector.addEventListener('pointermove', function (e) {
+          if (!agarre || e.pointerId !== agarre.id) return;
+          var delta = e.clientX - agarre.desde;
+          if (!arrastro) {
+            if (Math.abs(delta) < 5) return;
+            arrastro = true;
+            selector.setPointerCapture(e.pointerId);
+            gsap.killTweensOf(gota);
+            gota.classList.add('is-viva');
+            if (!menosMovimiento) gsap.to(gota, { scaleX: 1.08, scaleY: 1.2, duration: 0.25, ease: 'power2.out' });
+          }
+          var x = Math.max(opciones[0].offsetLeft, Math.min(opciones[1].offsetLeft, agarre.gota + delta));
+          gsap.set(gota, { x: x });
+        });
+        function soltar(e) {
+          if (!agarre || e.pointerId !== agarre.id) return;
+          agarre = null;
+          if (!arrastro) return;
+          var medio = (opciones[0].offsetLeft + opciones[1].offsetLeft) / 2;
+          var destino = opciones[Number(gsap.getProperty(gota, 'x')) > medio ? 1 : 0].getAttribute('data-vista');
+          if (e.type === 'pointercancel' || destino === home.getAttribute('data-vista')) moverGota(true);
+          else elegir(destino);
+          setTimeout(function () { arrastro = false; }, 0); // despues del clic que dispara soltar
+        }
+        selector.addEventListener('pointerup', soltar);
+        selector.addEventListener('pointercancel', soltar);
         // "Home" en el menu lateral lleva a #main: vuelve a Personal y cierra.
         window.addEventListener('hashchange', function () {
           mostrar(vistaDelHash(), true);
@@ -1892,10 +1933,10 @@
 
         // >>> EDITA AQUI el caracter del vidrio.
         var INDICE = 1.5;    // cuanto dobla la luz (1 = nada, 1.5 = vidrio)
-        var BISEL = 17;      // ancho del borde curvo, en px
+        var BISEL = 15;      // ancho del borde curvo, en px
         var GROSOR = 26;     // mas grueso = dobla mas
-        var COLOR = 0.13;    // separacion de color en el borde (0 = sin color)
-        var DESENFOQUE = 2;  // px; poco, para que se note la curva
+        var COLOR = 0.07;    // separacion de color en el borde (0 = sin color)
+        var DESENFOQUE = 1.2; // px; poco, para que se note la curva
 
         // Desplazamiento (px) a cada distancia del borde, 0 = borde.
         function perfil() {

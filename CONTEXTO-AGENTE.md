@@ -667,3 +667,14 @@ código: se reescribió en vanilla.
 - **Gota:** cápsula clara del mismo vidrio (antes un bloque sólido de color opuesto).
   Quieta es casi sólida; al cambiar se levanta (`.is-viva`), viaja y rebota.
 - Respeta `prefers-reduced-motion` y `prefers-reduced-transparency`.
+
+### Decimotercera pasada: vidrio negro, largo y delgado, con slider (2026-12-24)
+El usuario: "negro pero más transparente, un botón lindo con slider, puede tapar el BY
+KNOX, más largo y menos alto".
+- `.vidrio` es negro transparente en las dos vistas (sobre fondo claro lleva algo más de tinte).
+  Se regula con `--tinte` y `--brillo`; no aclararlo más sin revisar el texto blanco
+  sobre la foto blanca del hero.
+- Selector de 300×38px (en celular `100vw - 10rem`); el botón del menú mide lo mismo de
+  alto. Ambos tienen una zona táctil invisible más grande.
+- La gota se arrastra (eventos pointer en el script "SELECTOR") y cae en la más cercana.
+- El wordmark volvió a su sitio, debajo del selector; solo baja una fila en <=640px.
