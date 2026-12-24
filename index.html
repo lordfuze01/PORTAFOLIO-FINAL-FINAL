@@ -207,11 +207,10 @@
         gap: 2rem;
       }
       .home__word {
-        /* TAMANO del wordmark (lo usa tambien .home__name para alinearse) */
-        --word-size: clamp(2.6rem, 15vw, 14rem);
+        /* El tamaño (--word-size) se define en .home, junto al selector:
+           lo usa tambien .home__name para alinearse. */
         color: var(--titulo-color);
-        /* TAMANO del wordmark BY KNOX (ajusta el 15vw / el maximo) */
-        font-size: var(--word-size);
+                font-size: var(--word-size);
         font-weight: 800;
         line-height: 0.82;
         letter-spacing: -0.04em;
@@ -225,7 +224,7 @@
            interno de ~0.066em que el nombre (letra chica) casi no tiene.
            Se compensa en proporcion al tamano del wordmark, asi coincide
            en cualquier pantalla. */
-        padding-left: calc(clamp(2.6rem, 15vw, 14rem) * 0.066 - 0.02em);
+        padding-left: calc(var(--word-size) * 0.066 - 0.02em);
         color: var(--titulo-color);
         font-size: clamp(1rem, 2.6vw, 2.4rem);
         font-weight: 700;
@@ -880,55 +879,104 @@
         margin: clamp(1rem, 3vh, 2rem) 0 0;
       }
       /* ==================================================================
-         VIDRIO (liquid glass): material del selector Personal / Business y
-         del circulo del boton de menu en la home. Ademas de desenfocar lo
-         que pasa por detras, lo oscurece (o lo aclara, en tema claro): asi
-         el texto y el icono se leen igual sobre la foto blanca del casco
-         que sobre el marron. En Chrome/Edge el borde tambien refracta el
-         fondo como una lente (.con-refraccion, ver "SELECTOR" en el script);
-         en Safari/Firefox queda el vidrio sin esa curva.
+         VIDRIO (liquid glass): selector Personal / Business y circulo del
+         menu en la home. Capas, de atras hacia adelante:
+         1) backdrop-filter: el fondo se dobla en el bisel, con un poco de
+            separacion de color (en Chrome/Edge; el filtro lo arma el script
+            "VIDRIO"). Safari/Firefox: vidrio esmerilado, sin la curva.
+         2) Tinte del MISMO color de la pagina: sobre fondo liso el vidrio
+            casi desaparece y solo se ven sus filos; sobre una foto oscurece
+            (o aclara) lo justo para que el texto siempre se lea.
+         3) ::before, el filo: 1px de luz que entra por una esquina y sale
+            por la opuesta. El angulo (--luz) sigue al cursor.
+         4) ::after, brillo interior que se enciende bajo el cursor.
          ================================================================== */
       .vidrio {
-        --vidrio-tinte: rgba(33, 27, 24, 0.42);
-        --vidrio-luz: 0.62;
-        --vidrio-filo: rgba(255, 255, 255, 0.55);
-        --vidrio-filo-bajo: rgba(255, 255, 255, 0.2);
-        background: var(--vidrio-tinte);
-        -webkit-backdrop-filter: blur(9px) saturate(170%) brightness(var(--vidrio-luz));
-        backdrop-filter: blur(9px) saturate(170%) brightness(var(--vidrio-luz));
+        --tinte: rgba(33, 27, 24, 0.5);
+        --brillo: 0.44;
+        --velo: rgba(255, 255, 255, 0.1);
+        --filo: 255, 255, 255;
+        --filo-suave: 0.16;
+        --filo-fuerte: 0.85;
+        --sombra: rgba(8, 6, 5, 0.32);
+        --optica: blur(10px);
+        --luz: -40deg;
+        background:
+          linear-gradient(180deg, var(--velo), transparent 60%),
+          var(--tinte);
+        -webkit-backdrop-filter: var(--optica) saturate(165%) brightness(var(--brillo));
+        backdrop-filter: var(--optica) saturate(165%) brightness(var(--brillo));
         box-shadow:
-          inset 0 1px 0.5px var(--vidrio-filo),
-          inset 0 -1px 0.5px var(--vidrio-filo-bajo),
-          inset 0 0 0 1px rgba(255, 255, 255, 0.09),
-          inset 0 8px 14px -8px rgba(255, 255, 255, 0.28),
-          0 8px 26px rgba(10, 8, 7, 0.22);
-        transition: background-color 0.5s ease, box-shadow 0.5s ease;
+          inset 0 0 10px rgba(var(--filo), calc(var(--filo-suave) * 0.7)),
+          0 1px 2px var(--sombra),
+          0 12px 32px -10px var(--sombra);
+        transition: background-color 0.5s ease, box-shadow 0.5s ease,
+          scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .home[data-tema="claro"] .vidrio {
-        --vidrio-tinte: rgba(255, 252, 250, 0.62);
-        --vidrio-luz: 1;
-        --vidrio-filo: rgba(255, 255, 255, 0.95);
-        --vidrio-filo-bajo: rgba(33, 27, 24, 0.16);
+        --tinte: rgba(237, 231, 228, 0.7);
+        --brillo: 1.04;
+        --velo: rgba(255, 255, 255, 0.5);
+        --filo-suave: 0.5;
+        --filo-fuerte: 1;
+        --sombra: rgba(33, 27, 24, 0.24);
       }
+      .vidrio::before,
+      .vidrio::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+      }
+      .vidrio::before {
+        padding: 1px;
+        background: conic-gradient(
+          from var(--luz),
+          rgba(var(--filo), var(--filo-fuerte)) 0deg,
+          rgba(var(--filo), var(--filo-suave)) 70deg,
+          rgba(var(--filo), var(--filo-suave)) 120deg,
+          rgba(var(--filo), calc(var(--filo-fuerte) * 0.7)) 180deg,
+          rgba(var(--filo), var(--filo-suave)) 250deg,
+          rgba(var(--filo), var(--filo-suave)) 300deg,
+          rgba(var(--filo), var(--filo-fuerte)) 360deg
+        );
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      }
+      /* En claro, el filo blanco se perderia sobre la arena: lo acompaña una
+         linea finisima de tinta por fuera. */
+      .home[data-tema="claro"] .vidrio::before { box-shadow: 0 0 0 0.5px rgba(33, 27, 24, 0.16); }
+      .vidrio::after {
+        background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.28), transparent);
+        opacity: 0;
+        transition: opacity 0.45s ease;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .vidrio:hover::after { opacity: 1; }
+      }
+      .vidrio:active::after { opacity: 1; }
+      .vidrio:active { scale: 0.96; }
 
-      /* ---- Selector Personal / Business ---- */
+      /* ---- Selector Personal / Business: arriba, al centro ---- */
       .selector {
         position: fixed;
         z-index: 50;             /* bajo el panel del menu (55) y su boton (60) */
         top: clamp(1.2rem, 3vw, 2rem);
-        right: calc(clamp(1.2rem, 3vw, 2rem) + 46px + 0.7rem);
+        left: 0;
+        right: 0;
+        width: max-content;
+        margin-inline: auto;
         display: flex;
         padding: 4px;
         border-radius: 999px;
-      }
-      .selector.con-refraccion {
-        backdrop-filter: url(#vidrioLente) blur(3px) saturate(170%) brightness(var(--vidrio-luz));
       }
       .selector__opcion {
         position: relative;
         z-index: 1;
         height: 38px;
-        padding: 0 1.15rem;
+        padding: 0 1.25rem;
         border: 0;
         border-radius: 999px;
         background: none;
@@ -936,35 +984,68 @@
         font: inherit;
         font-size: 0.9rem;
         font-weight: 600;
+        letter-spacing: -0.005em;
         cursor: pointer;
-        transition: color 0.35s ease;
+        -webkit-tap-highlight-color: transparent;
       }
-      .selector__opcion[aria-pressed="true"] { color: var(--bg-final); }
       .selector__opcion:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-      /* La gota: se estira al arrancar y se asienta en la opcion elegida. */
+      @media (max-width: 360px) {
+        .selector__opcion { padding: 0 0.75rem; font-size: 0.85rem; }
+      }
+      /* La gota: una capsula de vidrio mas clara. Quieta es casi solida;
+         mientras viaja (.is-viva) se vuelve transparente, crece por fuera
+         del riel y muestra sus filos, como una gota de verdad. */
       .selector__gota {
+        --gota: rgba(237, 231, 228, 0.14);
+        --gota-filo: rgba(255, 255, 255, 0.42);
         position: absolute;
         top: 4px;
         bottom: 4px;
         left: 0;
         width: 0;
         border-radius: 999px;
-        background: var(--bone);
-        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 2px 8px rgba(10, 8, 7, 0.22);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 70%), var(--gota);
+        box-shadow:
+          inset 0 1px 0.5px var(--gota-filo),
+          inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.14),
+          0 1px 2px rgba(8, 6, 5, 0.16),
+          0 4px 12px -2px rgba(8, 6, 5, 0.2);
         pointer-events: none;
-        transition: background-color 0.5s ease;
+        transition: background-color 0.4s ease, box-shadow 0.4s ease;
       }
-      /* Pantallas medianas y celular: el selector va en su propia fila,
-         alineado con el wordmark, y el wordmark baja para no quedar debajo.
-         (En un celular acostado no hay alto para esa fila: sigue a la derecha.) */
-      @media (max-width: 1100px) and (min-height: 501px) {
-        .selector { right: auto; left: clamp(1.4rem, 3vw, 2.6rem); }
-        .hero__head { padding-top: 4.2rem; }
+      .home[data-tema="claro"] .selector__gota {
+        --gota: rgba(255, 255, 255, 0.86);
+        --gota-filo: #fff;
+      }
+      .selector__gota.is-viva {
+        --gota: rgba(255, 255, 255, 0.1);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.85),
+          inset 0 -1px 1px rgba(255, 255, 255, 0.45),
+          inset 0 0 9px rgba(255, 255, 255, 0.3),
+          0 2px 4px rgba(8, 6, 5, 0.14),
+          0 10px 22px -4px rgba(8, 6, 5, 0.3);
+      }
+      .home[data-tema="claro"] .selector__gota.is-viva { --gota: rgba(255, 255, 255, 0.34); }
+
+      /* Quien pide menos transparencia recibe el material solido. */
+      @media (prefers-reduced-transparency: reduce) {
+        .vidrio { --tinte: #2E2622; --brillo: 1; }
+        .home[data-tema="claro"] .vidrio { --tinte: #F7F3F1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .vidrio, .selector__gota, .vidrio::after { transition: none; }
+        .vidrio:active { scale: none; }
       }
 
-      /* Celular acostado: wordmark un poco menor, para no tocar el selector. */
-      @media (max-width: 950px) and (max-height: 500px) {
-        .home__word { --word-size: 11.5vw; }
+      /* El wordmark baja una fila para dejarle el centro al selector. Su
+         tamaño tambien mira el ALTO: en un portatil bajito, o un celular
+         acostado, BY KNOX y el nombre siguen cabiendo sobre la foto. */
+      .home { --word-size: clamp(2.6rem, min(15vw, 24vh), 14rem); }
+      .hero__head { padding-top: 3.6rem; }
+      @media (max-height: 500px) {
+        .home { --word-size: 17vh; }
+        .home__name { font-size: 1.1rem; }
       }
 
       /* ==================================================================
@@ -975,9 +1056,9 @@
          ================================================================== */
       #vistaPersonal[hidden], #vistaNegocio[hidden] { display: none; }
       html.cambia-vista, html.cambia-vista body { transition: background-color 0.6s ease; }
-      .negocio__head { padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.4rem, 3vw, 2.6rem) clamp(2.5rem, 7vh, 4.5rem); }
-      @media (max-width: 1100px) and (min-height: 501px) {
-        .negocio__head { padding-top: calc(clamp(1.4rem, 3vw, 2.6rem) + 4.2rem); }
+      .negocio__head {
+        padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.4rem, 3vw, 2.6rem) clamp(2.5rem, 7vh, 4.5rem);
+        padding-top: calc(clamp(1.4rem, 3vw, 2.6rem) + 3.6rem);
       }
       .negocio .home__word, .negocio .home__name { color: var(--bone); }
       /* Los servicios ya salen arriba, en grande: el pie no los repite. */
@@ -1075,7 +1156,7 @@
       /* Solo en la home: el icono va sobre un circulo de vidrio, porque aqui
          no hay barra detras y sobre la parte blanca de la foto se perdia. */
       .menu-toggle.vidrio {
-        background: var(--vidrio-tinte);
+        background: linear-gradient(180deg, var(--velo), transparent 60%), var(--tinte);
         top: clamp(1.2rem, 3vw, 2rem);
         width: 46px;
         height: 46px;
@@ -1087,6 +1168,8 @@
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
       }
+      .menu-toggle.vidrio[aria-expanded="true"]::before,
+      .menu-toggle.vidrio[aria-expanded="true"]::after { display: none; }
       .menu-toggle__icon { position: relative; width: 26px; height: 18px; display: block; }
       .menu-toggle__icon span {
         position: absolute;
@@ -1456,13 +1539,8 @@
       </div>
     </div>
 
-    <!-- Lente del vidrio del selector: el script le pone el mapa. -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-      <filter id="vidrioLente" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage id="vidrioMapa" x="0" y="0" result="mapa" preserveAspectRatio="none" />
-        <feDisplacementMap in="SourceGraphic" in2="mapa" scale="34" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </svg>
+    <!-- Lentes del vidrio: los filtros los arma el script "VIDRIO". -->
+    <svg id="vidrioLentes" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"></svg>
 
     <!-- Librerias locales (funcionan sin internet) -->
     <script src="./lib/lottie.min.js"></script>
@@ -1742,13 +1820,17 @@
           var x = op.offsetLeft;
           var ancho = op.offsetWidth;
           gsap.killTweensOf(gota);
-          if (!animar || menosMovimiento) { gsap.set(gota, { x: x, width: ancho, scaleY: 1 }); return; }
-          var desde = gsap.getProperty(gota, 'x');
-          var izquierda = Math.min(desde, x);
-          var derecha = Math.max(desde + gota.offsetWidth, x + ancho);
+          gota.classList.remove('is-viva');
+          if (!animar || menosMovimiento) { gsap.set(gota, { x: x, width: ancho, scaleX: 1, scaleY: 1 }); return; }
+          // Se levanta (crece y se vuelve vidrio), viaja estirada y se
+          // asienta con un rebote corto.
+          gota.classList.add('is-viva');
           gsap.timeline()
-            .to(gota, { x: izquierda, width: derecha - izquierda, scaleY: 0.88, duration: 0.2, ease: 'power2.in' })
-            .to(gota, { x: x, width: ancho, scaleY: 1, duration: 0.5, ease: 'power4.out' });
+            .to(gota, { scaleX: 1.14, scaleY: 1.24, duration: 0.18, ease: 'power2.out' }, 0)
+            .to(gota, { x: x, width: ancho, duration: 0.55, ease: 'back.out(1.25)' }, 0.06)
+            .to(gota, { scaleX: 1.24, scaleY: 1.1, duration: 0.14, ease: 'sine.inOut' }, 0.16)
+            .call(function () { gota.classList.remove('is-viva'); }, null, 0.4)
+            .to(gota, { scaleX: 1, scaleY: 1, duration: 0.75, ease: 'elastic.out(1, 0.55)' }, 0.32);
         }
 
         var limpiar = 0;
@@ -1790,47 +1872,129 @@
           if (boton && boton.getAttribute('aria-expanded') === 'true') boton.click();
         });
 
-        // Refraccion: mapa que empuja el fondo hacia adentro cerca del borde,
-        // como una lente. Solo Chrome/Edge aceptan filtros SVG en
-        // backdrop-filter; los demas se quedan con el vidrio normal.
-        function refractar() {
-          if (!window.chrome) return;
-          var w = selector.offsetWidth;
-          var h = selector.offsetHeight;
-          if (!w || !h) return;
+        // El tamaño real solo existe cuando la home deja de estar oculta.
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(function () { moverGota(false); }).observe(selector);
+        }
+        mostrar(vistaDelHash(), false);
+      })();
+
+      // ====== VIDRIO: refraccion, separacion de color y luz del filo ======
+      // Cada pieza .vidrio recibe su propia lente, del tamaño exacto que
+      // tiene en pantalla. La curva se calcula como en un vidrio real: un
+      // bisel convexo que dobla la luz segun la ley de Snell (indice 1.5),
+      // fuerte en el borde y nada en el centro. Rojo, verde y azul se doblan
+      // un poco distinto: de ahi sale el destello de color del filo.
+      (function () {
+        var piezas = Array.prototype.slice.call(document.querySelectorAll('.vidrio'));
+        var lentes = document.getElementById('vidrioLentes');
+        if (!piezas.length || !lentes) return;
+
+        // >>> EDITA AQUI el caracter del vidrio.
+        var INDICE = 1.5;    // cuanto dobla la luz (1 = nada, 1.5 = vidrio)
+        var BISEL = 17;      // ancho del borde curvo, en px
+        var GROSOR = 26;     // mas grueso = dobla mas
+        var COLOR = 0.13;    // separacion de color en el borde (0 = sin color)
+        var DESENFOQUE = 2;  // px; poco, para que se note la curva
+
+        // Desplazamiento (px) a cada distancia del borde, 0 = borde.
+        function perfil() {
+          var tabla = [];
+          for (var i = 0; i <= 64; i++) {
+            var t = Math.min(0.999, Math.max(0.004, i / 64));
+            var resto = 1 - Math.pow(1 - t, 4);
+            var alto = Math.pow(resto, 0.25);
+            var pendiente = Math.pow(1 - t, 3) * Math.pow(resto, -0.75) * (GROSOR / BISEL);
+            var entra = Math.atan(pendiente);
+            var sale = Math.asin(Math.sin(entra) / INDICE);
+            tabla.push(Math.tan(entra - sale) * (alto * GROSOR + 6));
+          }
+          return tabla;
+        }
+        var curva = perfil();
+        var tope = Math.max.apply(null, curva);
+
+        function lente(pieza, n) {
+          var w = pieza.offsetWidth;
+          var h = pieza.offsetHeight;
+          if (!w || !h) return; // la home sigue oculta (conejo)
+          var medida = w + 'x' + h;
+          if (pieza.getAttribute('data-lente') === medida) return;
+          pieza.setAttribute('data-lente', medida);
+
+          var D = 2; // el doble de puntos: curva limpia en pantallas retina
           var lienzo = document.createElement('canvas');
-          lienzo.width = w;
-          lienzo.height = h;
+          lienzo.width = w * D;
+          lienzo.height = h * D;
           var ctx = lienzo.getContext('2d');
-          var datos = ctx.createImageData(w, h);
+          var datos = ctx.createImageData(w * D, h * D);
           var radio = h / 2;
-          for (var y = 0; y < h; y++) {
-            for (var x = 0; x < w; x++) {
-              var cx = Math.max(radio, Math.min(w - radio, x + 0.5)); // punto del eje mas cercano
-              var dx = x + 0.5 - cx;
-              var dy = y + 0.5 - radio;
+          for (var y = 0; y < h * D; y++) {
+            for (var x = 0; x < w * D; x++) {
+              var px = (x + 0.5) / D;
+              var py = (y + 0.5) / D;
+              var dx = px - Math.max(radio, Math.min(w - radio, px)); // desde el eje de la capsula
+              var dy = py - radio;
               var d = Math.sqrt(dx * dx + dy * dy) || 1;
-              var fuerza = Math.pow(Math.min(1, d / radio), 4);
-              var i = (y * w + x) * 4;
-              datos.data[i] = 128 - (dx / d) * fuerza * 127;
-              datos.data[i + 1] = 128 - (dy / d) * fuerza * 127;
+              var t = Math.max(0, radio - d) / BISEL;
+              var fuerza = t >= 1 ? 0 : curva[Math.round(t * 64)] / tope;
+              var i = (y * w * D + x) * 4;
+              datos.data[i] = 127.5 - (dx / d) * fuerza * 127;
+              datos.data[i + 1] = 127.5 - (dy / d) * fuerza * 127;
               datos.data[i + 2] = 128;
               datos.data[i + 3] = 255;
             }
           }
           ctx.putImageData(datos, 0, 0);
-          var mapa = document.getElementById('vidrioMapa');
-          mapa.setAttribute('href', lienzo.toDataURL());
-          mapa.setAttribute('width', w);
-          mapa.setAttribute('height', h);
-          selector.classList.add('con-refraccion');
+
+          var id = 'lente' + n + '-' + medida; // id nuevo por medida: evita el filtro en cache
+          var canal = function (nombre, factor, matriz) {
+            return '<feDisplacementMap in="SourceGraphic" in2="mapa" scale="' + (tope * 2 * factor).toFixed(2) +
+              '" xChannelSelector="R" yChannelSelector="G" result="d' + nombre + '"/>' +
+              '<feColorMatrix in="d' + nombre + '" values="' + matriz + ' 0 0 0 1 0" result="' + nombre + '"/>';
+          };
+          var viejo = lentes.querySelector('[data-n="' + n + '"]');
+          if (viejo) viejo.remove();
+          lentes.insertAdjacentHTML('beforeend',
+            '<filter id="' + id + '" data-n="' + n + '" filterUnits="userSpaceOnUse" x="0" y="0" width="' + w + '" height="' + h +
+            '" color-interpolation-filters="sRGB">' +
+            '<feImage href="' + lienzo.toDataURL() + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="mapa"/>' +
+            canal('r', 1 - COLOR, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0') +
+            canal('g', 1, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0') +
+            canal('b', 1 + COLOR, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0') +
+            '<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>' +
+            '</filter>');
+          pieza.style.setProperty('--optica', 'url(#' + id + ') blur(' + DESENFOQUE + 'px)');
         }
 
-        // El tamaño real solo existe cuando la home deja de estar oculta.
-        if (typeof ResizeObserver !== 'undefined') {
-          new ResizeObserver(function () { moverGota(false); refractar(); }).observe(selector);
+        // Solo Chrome/Edge aceptan filtros SVG en backdrop-filter; los demas
+        // se quedan con el vidrio esmerilado del CSS.
+        if (window.chrome && typeof ResizeObserver !== 'undefined') {
+          piezas.forEach(function (pieza, n) {
+            new ResizeObserver(function () { lente(pieza, n); }).observe(pieza);
+          });
         }
-        mostrar(vistaDelHash(), false);
+
+        // La luz del filo mira hacia el cursor, y el brillo interior lo sigue.
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          var cursor = null;
+          window.addEventListener('pointermove', function (e) {
+            if (!cursor) {
+              requestAnimationFrame(function () {
+                piezas.forEach(function (pieza) {
+                  var c = pieza.getBoundingClientRect();
+                  if (!c.width) return;
+                  var angulo = Math.atan2(cursor.y - (c.top + c.height / 2), cursor.x - (c.left + c.width / 2));
+                  pieza.style.setProperty('--luz', (angulo * 180 / Math.PI + 90).toFixed(1) + 'deg');
+                  pieza.style.setProperty('--mx', (cursor.x - c.left).toFixed(0) + 'px');
+                  pieza.style.setProperty('--my', (cursor.y - c.top).toFixed(0) + 'px');
+                });
+                cursor = null;
+              });
+            }
+            cursor = { x: e.clientX, y: e.clientY };
+          }, { passive: true });
+        }
       })();
 
       // ====== REVELADO DEL MANIFIESTO ======

@@ -639,10 +639,7 @@ superior en liquid glass con Personal y Business; Business muestra un menú nuev
 como la sección de Trabajos pero para empresas y negocios.
 
 - **Selector** (`#selector`, `.vidrio`, script "SELECTOR" en `index.html`): fijo
-  arriba, junto al menú en escritorio y en su propia fila (alineado con BY KNOX) en
-  <=1100px. En Chrome/Edge el borde refracta (filtro SVG `#vidrioLente`, mapa hecho
-  en canvas); en Safari/Firefox es vidrio con blur. El vidrio oscurece o aclara el
-  fondo según `data-tema` para que siempre se lea.
+  arriba (el material y la posición se rehicieron en la duodécima pasada).
 - **Vistas:** `#vistaPersonal` (toda la home de antes) y `#vistaNegocio`; el cierre es
   compartido. Dirección: `index.html#main` / `index.html#business` (las dos saltan el
   conejo). `#home[data-vista]` dice cuál está activa; Business va siempre en arena.
@@ -652,3 +649,21 @@ como la sección de Trabajos pero para empresas y negocios.
 - **Arreglos:** correo cortado en Contacto (móvil); fotos borrosas y sin "See projects"
   en Trabajos (táctil); "scroll" montado sobre el pie de foto (móvil); botón de menú
   perdido sobre la foto blanca (ahora va en un círculo de vidrio, solo en la home).
+
+### Duodécima pasada: selector al centro + vidrio rehecho (2026-12-24)
+El usuario: "quiero el botón en la mitad y el liquid glass más lindo y pulido, busca
+referencias". Referencias: "Meet Liquid Glass" (Apple, WWDC25) para el comportamiento;
+`rdev/liquid-glass-react` y `shuding/liquid-glass` (GitHub) para la óptica. No se copió
+código: se reescribió en vanilla.
+
+- **Posición:** arriba al centro en todos los tamaños. El wordmark baja una fila y su
+  tamaño (`--word-size`, ahora en `.home`) también depende del alto de la pantalla, para
+  que BY KNOX y el nombre no queden bajo la foto en portátiles bajitos.
+- **Material (`.vidrio`):** tinte del mismo color de la página (sobre fondo liso solo se
+  ven los filos), filo de luz de 1px que sigue al cursor (`--luz`), brillo interior.
+  Script "VIDRIO": una lente SVG por pieza, con bisel convexo y ley de Snell, y los tres
+  canales de color separados en el borde. Se ajusta con INDICE, BISEL, GROSOR, COLOR y
+  DESENFOQUE. Solo Chrome/Edge; en Safari/Firefox queda vidrio esmerilado.
+- **Gota:** cápsula clara del mismo vidrio (antes un bloque sólido de color opuesto).
+  Quieta es casi sólida; al cambiar se levanta (`.is-viva`), viaja y rebota.
+- Respeta `prefers-reduced-motion` y `prefers-reduced-transparency`.
