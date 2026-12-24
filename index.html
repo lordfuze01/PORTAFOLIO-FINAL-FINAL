@@ -17,7 +17,7 @@
     <!-- Si volvemos desde una subpagina (#main), marcamos ANTES de pintar nada
          para que la pantalla blanca del conejo no aparezca (evita el flash). -->
     <script>
-      if (location.hash === '#main') {
+      if (location.hash === '#main' || location.hash === '#business') {
         document.documentElement.classList.add('skip-intro');
       }
     </script>
@@ -742,6 +742,9 @@
       @media (max-width: 640px) {
         .hero__head { flex-direction: column; gap: 0.8rem; }
         .hero__cover { height: 44vh; }
+        /* En celular la pista y el pie de foto no caben en la misma linea:
+           la pista sube un renglon para no montarse. */
+        .hero__hint { bottom: 3rem; white-space: nowrap; }
       }
       /* En moviles: menos margen lateral en el resto de la intro */
       @media (max-width: 560px) {
@@ -876,6 +879,182 @@
         letter-spacing: 0.08em;
         margin: clamp(1rem, 3vh, 2rem) 0 0;
       }
+      /* ==================================================================
+         VIDRIO (liquid glass): material del selector Personal / Business y
+         del circulo del boton de menu en la home. Ademas de desenfocar lo
+         que pasa por detras, lo oscurece (o lo aclara, en tema claro): asi
+         el texto y el icono se leen igual sobre la foto blanca del casco
+         que sobre el marron. En Chrome/Edge el borde tambien refracta el
+         fondo como una lente (.con-refraccion, ver "SELECTOR" en el script);
+         en Safari/Firefox queda el vidrio sin esa curva.
+         ================================================================== */
+      .vidrio {
+        --vidrio-tinte: rgba(33, 27, 24, 0.42);
+        --vidrio-luz: 0.62;
+        --vidrio-filo: rgba(255, 255, 255, 0.55);
+        --vidrio-filo-bajo: rgba(255, 255, 255, 0.2);
+        background: var(--vidrio-tinte);
+        -webkit-backdrop-filter: blur(9px) saturate(170%) brightness(var(--vidrio-luz));
+        backdrop-filter: blur(9px) saturate(170%) brightness(var(--vidrio-luz));
+        box-shadow:
+          inset 0 1px 0.5px var(--vidrio-filo),
+          inset 0 -1px 0.5px var(--vidrio-filo-bajo),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+          inset 0 8px 14px -8px rgba(255, 255, 255, 0.28),
+          0 8px 26px rgba(10, 8, 7, 0.22);
+        transition: background-color 0.5s ease, box-shadow 0.5s ease;
+      }
+      .home[data-tema="claro"] .vidrio {
+        --vidrio-tinte: rgba(255, 252, 250, 0.62);
+        --vidrio-luz: 1;
+        --vidrio-filo: rgba(255, 255, 255, 0.95);
+        --vidrio-filo-bajo: rgba(33, 27, 24, 0.16);
+      }
+
+      /* ---- Selector Personal / Business ---- */
+      .selector {
+        position: fixed;
+        z-index: 50;             /* bajo el panel del menu (55) y su boton (60) */
+        top: clamp(1.2rem, 3vw, 2rem);
+        right: calc(clamp(1.2rem, 3vw, 2rem) + 46px + 0.7rem);
+        display: flex;
+        padding: 4px;
+        border-radius: 999px;
+      }
+      .selector.con-refraccion {
+        backdrop-filter: url(#vidrioLente) blur(3px) saturate(170%) brightness(var(--vidrio-luz));
+      }
+      .selector__opcion {
+        position: relative;
+        z-index: 1;
+        height: 38px;
+        padding: 0 1.15rem;
+        border: 0;
+        border-radius: 999px;
+        background: none;
+        color: var(--bone);
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 0.35s ease;
+      }
+      .selector__opcion[aria-pressed="true"] { color: var(--bg-final); }
+      .selector__opcion:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      /* La gota: se estira al arrancar y se asienta en la opcion elegida. */
+      .selector__gota {
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 0;
+        width: 0;
+        border-radius: 999px;
+        background: var(--bone);
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 2px 8px rgba(10, 8, 7, 0.22);
+        pointer-events: none;
+        transition: background-color 0.5s ease;
+      }
+      /* Pantallas medianas y celular: el selector va en su propia fila,
+         alineado con el wordmark, y el wordmark baja para no quedar debajo.
+         (En un celular acostado no hay alto para esa fila: sigue a la derecha.) */
+      @media (max-width: 1100px) and (min-height: 501px) {
+        .selector { right: auto; left: clamp(1.4rem, 3vw, 2.6rem); }
+        .hero__head { padding-top: 4.2rem; }
+      }
+
+      /* Celular acostado: wordmark un poco menor, para no tocar el selector. */
+      @media (max-width: 950px) and (max-height: 500px) {
+        .home__word { --word-size: 11.5vw; }
+      }
+
+      /* ==================================================================
+         VISTA BUSINESS: el menu de trabajos para empresas y negocios.
+         Mismo wordmark en el mismo sitio que la vista personal, sobre
+         arena. >>> Los proyectos salen de proyectos.js: aparece todo el que
+         tenga  negocio: true. Los demas textos, en el HTML (#vistaNegocio).
+         ================================================================== */
+      #vistaPersonal[hidden], #vistaNegocio[hidden] { display: none; }
+      html.cambia-vista, html.cambia-vista body { transition: background-color 0.6s ease; }
+      .negocio__head { padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.4rem, 3vw, 2.6rem) clamp(2.5rem, 7vh, 4.5rem); }
+      @media (max-width: 1100px) and (min-height: 501px) {
+        .negocio__head { padding-top: calc(clamp(1.4rem, 3vw, 2.6rem) + 4.2rem); }
+      }
+      .negocio .home__word, .negocio .home__name { color: var(--bone); }
+      /* Los servicios ya salen arriba, en grande: el pie no los repite. */
+      .home[data-vista="negocio"] .cierre__servicios { display: none; }
+      .negocio__lista { list-style: none; border-top: 1px solid var(--line); }
+      .negocio__lista li { border-bottom: 1px solid var(--line); }
+      .negocio__fila {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto 1.2em;
+        align-items: baseline;
+        gap: 0.3rem 1.5rem;
+        padding: clamp(1.1rem, 3.2vh, 1.9rem) clamp(1.4rem, 3vw, 2.6rem);
+        color: var(--bone);
+        text-decoration: none;
+        transition: color 0.35s ease;
+      }
+      /* Al pasar el cursor la fila se llena de tinta desde abajo. */
+      .negocio__fila::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--bone);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .negocio__fila > * { position: relative; }
+      .negocio__nombre {
+        font-size: clamp(1.45rem, 4.3vw, 4rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .negocio__tipo { font-size: clamp(0.92rem, 1.3vw, 1.1rem); color: var(--ash); transition: color 0.35s ease; }
+      .negocio__flecha { font-size: 1.3rem; text-align: right; }
+      @media (hover: hover) and (pointer: fine) {
+        .negocio__fila:hover { color: var(--bg-final); }
+        .negocio__fila:hover::before { transform: scaleY(1); }
+        .negocio__fila:hover .negocio__nombre { transform: translateX(0.3em); }
+        .negocio__fila:hover .negocio__tipo { color: var(--bg-final); }
+      }
+      .negocio__fila:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+      .negocio__servicios {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        gap: 1.6rem 3rem;
+        padding: clamp(4rem, 12vh, 7rem) clamp(1.4rem, 3vw, 2.6rem);
+        color: var(--bone);
+      }
+      .negocio__servicios h2 {
+        font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        max-width: 14ch;
+      }
+      .negocio__servicios ul {
+        list-style: none;
+        columns: 2;
+        column-gap: 2rem;
+        font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+        line-height: 1.75;
+      }
+      @media (max-width: 640px) {
+        .negocio__fila { grid-template-columns: minmax(0, 1fr) 1.2em; }
+        .negocio__tipo { grid-row: 2; }
+        .negocio__flecha { grid-column: 2; grid-row: 1; }
+        .negocio__servicios { grid-template-columns: 1fr; }
+        .negocio__servicios ul { columns: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html.cambia-vista, html.cambia-vista body,
+        .negocio__fila, .negocio__fila::before, .negocio__nombre { transition: none; }
+      }
+
       /* =========================================================
          MENU LATERAL — boton toggle + panel deslizante (compartido
          con pagina.css, ver docs/superpowers/specs/2026-07-09-menu-lateral-design.md)
@@ -892,6 +1071,21 @@
         border: 0;
         cursor: pointer;
         padding: 10px;
+      }
+      /* Solo en la home: el icono va sobre un circulo de vidrio, porque aqui
+         no hay barra detras y sobre la parte blanca de la foto se perdia. */
+      .menu-toggle.vidrio {
+        background: var(--vidrio-tinte);
+        top: clamp(1.2rem, 3vw, 2rem);
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+      }
+      .menu-toggle.vidrio[aria-expanded="true"] {
+        background: none;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
       }
       .menu-toggle__icon { position: relative; width: 26px; height: 18px; display: block; }
       .menu-toggle__icon span {
@@ -1024,10 +1218,19 @@
            seccion lo tape -- dentro del hero quedaba en la capa de la foto y
            la galeria y los links le pasaban por encima. Es position:fixed,
            asi que el lugar en el HTML no cambia donde se ve. -->
-      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
+      <button type="button" id="menuToggle" class="menu-toggle vidrio" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
 
+      <!-- SELECTOR: cambia entre la vista personal y la de empresas. La
+           logica esta en el script, buscar "SELECTOR". -->
+      <div class="selector vidrio" id="selector" role="group" aria-label="Choose a view">
+        <span class="selector__gota" aria-hidden="true"></span>
+        <button type="button" class="selector__opcion" data-vista="personal" aria-pressed="true">Personal</button>
+        <button type="button" class="selector__opcion" data-vista="negocio" aria-pressed="false">Business</button>
+      </div>
+
+      <div id="vistaPersonal">
       <!-- ================================================================
            >>> COLORES AL HACER SCROLL <<<
            Solo dos colores: marron (taupe) y blanco (arena). Cada seccion
@@ -1166,7 +1369,36 @@
         </a>
       </section>
 
+      </div><!-- /vistaPersonal -->
+
       <!-- ================================================================
+           VISTA BUSINESS: menu de trabajos para empresas y negocios.
+           >>> Los PROYECTOS no se editan aqui: en proyectos.js, pon
+               negocio: true  en cada proyecto que deba aparecer.
+           ================================================================ -->
+      <div id="vistaNegocio" class="negocio" hidden>
+        <header class="negocio__head">
+          <h1 class="home__word">BY KNOX</h1>
+          <p class="home__name">For companies and businesses</p>
+        </header>
+        <nav aria-label="Business projects">
+          <ul class="negocio__lista" id="negocioLista"></ul>
+        </nav>
+        <section class="negocio__servicios" aria-labelledby="negocioServicios">
+          <h2 id="negocioServicios">What I can do for your business</h2>
+          <ul>
+            <li>Creative direction</li>
+            <li>Graphic design</li>
+            <li>Audiovisual</li>
+            <li>Photography</li>
+            <li>Editorial</li>
+            <li>Industrial design</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           (El cierre es el mismo para las dos vistas, Personal y Business.)
            CIERRE (footer): el "siguiente paso" del visitante interesado.
            >>> Los TEXTOS se editan aqui mismo. Cada fila con
            data-cierre-fila se revela en cascada al llegar con el scroll.
@@ -1224,10 +1456,19 @@
       </div>
     </div>
 
+    <!-- Lente del vidrio del selector: el script le pone el mapa. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="vidrioLente" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="vidrioMapa" x="0" y="0" result="mapa" preserveAspectRatio="none" />
+        <feDisplacementMap in="SourceGraphic" in2="mapa" scale="34" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
     <!-- Librerias locales (funcionan sin internet) -->
     <script src="./lib/lottie.min.js"></script>
     <script src="./lib/gsap.min.js"></script>
     <script src="./menu.js"></script>
+    <script src="./proyectos.js"></script>
 
     <!-- Animacion del conejo incrustada -->
     <script>
@@ -1242,7 +1483,7 @@
 
       // Si volvemos desde una subpagina (index.html#main) saltamos el conejo
       // y vamos directo a la home.
-      if (location.hash === '#main') {
+      if (location.hash === '#main' || location.hash === '#business') {
         irAlMenu();
       } else {
         reproducirIntro();
@@ -1253,7 +1494,7 @@
       // a una subpagina y despues le da "atras" del navegador, vuelve aqui
       // con #main ya puesto y no se repite el conejo.
       function marcarHashMain() {
-        if (location.hash !== '#main') {
+        if (location.hash !== '#main' && location.hash !== '#business') {
           history.replaceState(null, '', location.pathname + '#main');
         }
       }
@@ -1264,7 +1505,7 @@
         home.style.display = 'block';
         marcarHashMain();
         gsap.set('.home__word, .home__name', { opacity: 1, y: 0 });
-        gsap.set('.menu-toggle', { opacity: 1, y: 0 });
+        gsap.set('.menu-toggle, .selector', { opacity: 1, y: 0 });
         gsap.set('.hero__cover', { opacity: 1 });
         actualizarHero();
       }
@@ -1273,15 +1514,15 @@
       function animarHome() {
         gsap.set('.home__word', { y: 40, opacity: 0 });
         gsap.set('.home__name', { y: 24, opacity: 0 });
-        gsap.set('.menu-toggle', { y: 12, opacity: 0 });
+        gsap.set('.menu-toggle, .selector', { y: 12, opacity: 0 });
         gsap.set('.hero__cover', { opacity: 0 });
         gsap.timeline({ delay: 0.15 })
           // 1) El wordmark BY KNOX sube y aparece.
           .to('.home__word', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' })
           // 1b) Debajo, el nombre de quien es KNOX, con la misma entrada.
           .to('.home__name', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, '-=0.6')
-          // 2) El boton de menu aparece.
-          .to('.menu-toggle', { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.5')
+          // 2) El boton de menu y el selector aparecen.
+          .to('.menu-toggle, .selector', { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.5')
           // 3) La foto de portada aparece.
           .to('.hero__cover', { opacity: 1, duration: 1.1, ease: 'power2.out' }, '-=0.7');
       }
@@ -1301,6 +1542,7 @@
         // Altura REAL de la zona pegada (en px) -> robusto en movil aunque
         // la barra de direcciones cambie el alto del viewport.
         var vpH = heroSticky.clientHeight;
+        if (!vpH) return; // vista personal oculta (Business)
         var total = hero.offsetHeight - vpH;         // recorrido mientras esta "pegada"
         var top = hero.getBoundingClientRect().top;
         var scrolled = Math.min(Math.max(-top, 0), total);
@@ -1406,9 +1648,11 @@
           pendiente = false;
           if (!home.offsetParent) return;
           var y = window.scrollY;
-          var rgb = PALETA[secciones[0].nombre].rgb;
-          var nombre = secciones[0].nombre;
-          for (var i = 1; i < secciones.length; i++) {
+          // La vista Business va entera en arena, sin cambio de color.
+          var enNegocio = home.getAttribute('data-vista') === 'negocio';
+          var nombre = enNegocio ? 'arena' : secciones[0].nombre;
+          var rgb = PALETA[nombre].rgb;
+          for (var i = 1; i < secciones.length && !enNegocio; i++) {
             var s = secciones[i];
             if (s.nombre === secciones[i - 1].nombre) continue; // mismo color: no hay cambio
             var t = (y + altoPantalla * EMPIEZA - s.top) / (altoPantalla * (EMPIEZA - TERMINA));
@@ -1455,6 +1699,138 @@
         if (typeof ResizeObserver !== 'undefined') new ResizeObserver(remedir).observe(home);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(remedir);
         remedir();
+      })();
+
+      // ====== SELECTOR: vista Personal / Business ======
+      // Cambia que vista de la home se ve. La direccion queda en #main o en
+      // #business, asi que se puede compartir el link directo a Business y
+      // el "atras" del navegador vuelve a la vista de la que se salio.
+      (function () {
+        var home = document.getElementById('home');
+        var selector = document.getElementById('selector');
+        var personal = document.getElementById('vistaPersonal');
+        var negocio = document.getElementById('vistaNegocio');
+        var lista = document.getElementById('negocioLista');
+        if (!home || !selector || !personal || !negocio || !lista) return;
+        var gota = selector.querySelector('.selector__gota');
+        var opciones = Array.prototype.slice.call(selector.querySelectorAll('.selector__opcion'));
+        var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Filas del menu de Business, desde proyectos.js.
+        (window.PROYECTOS || []).filter(function (p) { return p.negocio; }).forEach(function (p) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.className = 'negocio__fila';
+          a.href = 'trabajos-' + p.categoria + '.html#' + p.id;
+          [['negocio__nombre', p.nombre], ['negocio__tipo', p.tipo], ['negocio__flecha', '→']].forEach(function (par) {
+            var span = document.createElement('span');
+            span.className = par[0];
+            span.textContent = par[1];
+            if (par[1] === '→') span.setAttribute('aria-hidden', 'true');
+            a.appendChild(span);
+          });
+          li.appendChild(a);
+          lista.appendChild(li);
+        });
+
+        function vistaDelHash() { return location.hash === '#business' ? 'negocio' : 'personal'; }
+
+        // Lleva la gota a la opcion elegida; animada, se estira hacia alla.
+        function moverGota(animar) {
+          var op = selector.querySelector('[aria-pressed="true"]');
+          if (!op.offsetWidth) return; // la home sigue oculta (conejo)
+          var x = op.offsetLeft;
+          var ancho = op.offsetWidth;
+          gsap.killTweensOf(gota);
+          if (!animar || menosMovimiento) { gsap.set(gota, { x: x, width: ancho, scaleY: 1 }); return; }
+          var desde = gsap.getProperty(gota, 'x');
+          var izquierda = Math.min(desde, x);
+          var derecha = Math.max(desde + gota.offsetWidth, x + ancho);
+          gsap.timeline()
+            .to(gota, { x: izquierda, width: derecha - izquierda, scaleY: 0.88, duration: 0.2, ease: 'power2.in' })
+            .to(gota, { x: x, width: ancho, scaleY: 1, duration: 0.5, ease: 'power4.out' });
+        }
+
+        var limpiar = 0;
+        function mostrar(vista, animar) {
+          if (home.getAttribute('data-vista') === vista) return;
+          var esNegocio = vista === 'negocio';
+          if (animar) {
+            document.documentElement.classList.add('cambia-vista'); // funde el fondo
+            clearTimeout(limpiar);
+            limpiar = setTimeout(function () { document.documentElement.classList.remove('cambia-vista'); }, 700);
+          }
+          home.setAttribute('data-vista', vista);
+          personal.hidden = esNegocio;
+          negocio.hidden = !esNegocio;
+          opciones.forEach(function (o) {
+            o.setAttribute('aria-pressed', String(o.getAttribute('data-vista') === vista));
+          });
+          moverGota(animar);
+          window.scrollTo(0, 0);
+          actualizarHero();
+          window.dispatchEvent(new Event('resize')); // color, franjas y galeria se vuelven a medir
+          if (animar && !menosMovimiento && esNegocio) {
+            gsap.fromTo(lista.children, { opacity: 0, y: 36 },
+              { opacity: 1, y: 0, duration: 0.8, ease: 'power4.out', stagger: 0.07, clearProps: 'opacity,transform' });
+          }
+        }
+
+        opciones.forEach(function (o) {
+          o.addEventListener('click', function () {
+            var vista = o.getAttribute('data-vista');
+            history.replaceState(null, '', vista === 'negocio' ? '#business' : '#main');
+            mostrar(vista, true);
+          });
+        });
+        // "Home" en el menu lateral lleva a #main: vuelve a Personal y cierra.
+        window.addEventListener('hashchange', function () {
+          mostrar(vistaDelHash(), true);
+          var boton = document.getElementById('menuToggle');
+          if (boton && boton.getAttribute('aria-expanded') === 'true') boton.click();
+        });
+
+        // Refraccion: mapa que empuja el fondo hacia adentro cerca del borde,
+        // como una lente. Solo Chrome/Edge aceptan filtros SVG en
+        // backdrop-filter; los demas se quedan con el vidrio normal.
+        function refractar() {
+          if (!window.chrome) return;
+          var w = selector.offsetWidth;
+          var h = selector.offsetHeight;
+          if (!w || !h) return;
+          var lienzo = document.createElement('canvas');
+          lienzo.width = w;
+          lienzo.height = h;
+          var ctx = lienzo.getContext('2d');
+          var datos = ctx.createImageData(w, h);
+          var radio = h / 2;
+          for (var y = 0; y < h; y++) {
+            for (var x = 0; x < w; x++) {
+              var cx = Math.max(radio, Math.min(w - radio, x + 0.5)); // punto del eje mas cercano
+              var dx = x + 0.5 - cx;
+              var dy = y + 0.5 - radio;
+              var d = Math.sqrt(dx * dx + dy * dy) || 1;
+              var fuerza = Math.pow(Math.min(1, d / radio), 4);
+              var i = (y * w + x) * 4;
+              datos.data[i] = 128 - (dx / d) * fuerza * 127;
+              datos.data[i + 1] = 128 - (dy / d) * fuerza * 127;
+              datos.data[i + 2] = 128;
+              datos.data[i + 3] = 255;
+            }
+          }
+          ctx.putImageData(datos, 0, 0);
+          var mapa = document.getElementById('vidrioMapa');
+          mapa.setAttribute('href', lienzo.toDataURL());
+          mapa.setAttribute('width', w);
+          mapa.setAttribute('height', h);
+          selector.classList.add('con-refraccion');
+        }
+
+        // El tamaño real solo existe cuando la home deja de estar oculta.
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(function () { moverGota(false); refractar(); }).observe(selector);
+        }
+        mostrar(vistaDelHash(), false);
       })();
 
       // ====== REVELADO DEL MANIFIESTO ======

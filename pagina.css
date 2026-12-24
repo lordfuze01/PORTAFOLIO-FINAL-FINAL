@@ -241,6 +241,15 @@ em { font-style: italic; color: var(--accent); }
      height explicito mande. */
   .cat-hero__col { flex: none; height: 100dvh; border-right: 0; border-bottom: 1px solid var(--line); }
   .cat-hero__col:last-child { border-bottom: 0; }
+  /* Sin cursor no hay hover que aclare la foto: se muestra ya enfocada,
+     con un velo (mas denso detras del texto), y con el "See projects" siempre visible. */
+  .cat-hero__glass {
+    background: radial-gradient(75% 24% at 50% 50%, rgba(33, 27, 24, 0.9), rgba(33, 27, 24, 0.38));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .cat-hero__label { font-size: clamp(2.2rem, 9vw, 3.4rem); }
+  .cat-hero__cta { opacity: 1; transform: none; color: var(--fg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -338,7 +347,8 @@ em { font-style: italic; color: var(--accent); }
     align-items: flex-start;
     gap: 0.35rem;
   }
-  .contact-row__value { font-size: clamp(1.5rem, 8vw, 2.2rem); }
+  /* 6vw: el correo completo cabe en una linea desde 320px de ancho. */
+  .contact-row__value { font-size: clamp(1rem, 6vw, 2.2rem); max-width: 100%; overflow-wrap: anywhere; }
   /* Header: la marca y el menu se separan bien en pantallas chicas */
   .site-header { gap: 0.4rem 1.2rem; padding: 1.1rem clamp(1.1rem, 5vw, 2rem); }
 }

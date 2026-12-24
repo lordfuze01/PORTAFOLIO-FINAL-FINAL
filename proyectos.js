@@ -24,6 +24,9 @@
 //     arriba de las fotos, al abrir el proyecto. Si es de YouTube puede
 //     estar como "No listado", y si el proyecto no tiene fotos, la
 //     miniatura del video es su casilla en el mosaico.
+// >>> PARA QUE SALGA EN LA VISTA BUSINESS de la home (trabajos para
+//     empresas y negocios): agrega  negocio: true.  Quitalo y desaparece
+//     de ahi; en su categoria sigue igual.
 // >>> El sitio esta en INGLES: nombre, tipo, descripcion y ficha van en
 //     ingles.
 // ==================================================================
@@ -32,6 +35,7 @@ window.PROYECTOS = [
   {
     // >>> PENDIENTE: tipo, descripcion, ficha y fotos reales.
     id: 'galopea',
+    negocio: true,
     categoria: 'grafico',
     nombre: 'Galopea Visual Identity',
     tipo: 'Visual identity',
@@ -47,6 +51,7 @@ window.PROYECTOS = [
   {
     // >>> PENDIENTE: tipo, descripcion, ficha y fotos reales.
     id: 'monchispets',
+    negocio: true,
     categoria: 'grafico',
     nombre: 'Monchispets Creative Direction',
     tipo: 'Creative direction',
@@ -64,6 +69,7 @@ window.PROYECTOS = [
   {
     // >>> PENDIENTE: tipo, descripcion, ficha y fotos reales.
     id: 'siicor',
+    negocio: true,
     categoria: 'estrategia',
     nombre: 'SIICOR 2 Renewal',
     tipo: 'Strategy',
@@ -79,6 +85,7 @@ window.PROYECTOS = [
   {
     // >>> PENDIENTE: tipo, descripcion, ficha y fotos reales.
     id: 'unlock-your-wings',
+    negocio: true,
     categoria: 'estrategia',
     nombre: 'Unlock Your Wings',
     tipo: 'Strategy',

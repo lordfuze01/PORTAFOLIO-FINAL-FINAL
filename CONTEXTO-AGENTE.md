@@ -632,3 +632,23 @@ página y haz una que sí vaya acorde", y en las franjas dejar solo "Graphic".
   `img-src https://i.ytimg.com` y `frame-src https://www.youtube.com`.
 - `.vista__video`: ancho `min(100%, (100svh − márgenes) × 16/9)`, centrado, para que
   en pantallas anchas el video nunca pase del alto de la ventana.
+
+### Undécima pasada: selector Personal / Business + arreglos móviles (2026-12-24)
+Pedido del usuario: corregir los fallos de la auditoría y, en la home, un botón
+superior en liquid glass con Personal y Business; Business muestra un menú nuevo,
+como la sección de Trabajos pero para empresas y negocios.
+
+- **Selector** (`#selector`, `.vidrio`, script "SELECTOR" en `index.html`): fijo
+  arriba, junto al menú en escritorio y en su propia fila (alineado con BY KNOX) en
+  <=1100px. En Chrome/Edge el borde refracta (filtro SVG `#vidrioLente`, mapa hecho
+  en canvas); en Safari/Firefox es vidrio con blur. El vidrio oscurece o aclara el
+  fondo según `data-tema` para que siempre se lea.
+- **Vistas:** `#vistaPersonal` (toda la home de antes) y `#vistaNegocio`; el cierre es
+  compartido. Dirección: `index.html#main` / `index.html#business` (las dos saltan el
+  conejo). `#home[data-vista]` dice cuál está activa; Business va siempre en arena.
+- **Proyectos de Business:** los que tengan `negocio: true` en `proyectos.js`. Hoy:
+  Galopea, Monchispets, SIICOR 2 y Unlock Your Wings. **Selección propia, pendiente
+  de que el usuario la confirme.** Cada fila abre el proyecto en su categoría.
+- **Arreglos:** correo cortado en Contacto (móvil); fotos borrosas y sin "See projects"
+  en Trabajos (táctil); "scroll" montado sobre el pie de foto (móvil); botón de menú
+  perdido sobre la foto blanca (ahora va en un círculo de vidrio, solo en la home).
