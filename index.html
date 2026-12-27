@@ -17,7 +17,8 @@
     <!-- Si volvemos desde una subpagina (#main), marcamos ANTES de pintar nada
          para que la pantalla blanca del conejo no aparezca (evita el flash). -->
     <script>
-      if (location.hash === '#main' || location.hash === '#business') {
+      if (location.hash === '#business') location.replace('business.html');
+      if (location.hash === '#main') {
         document.documentElement.classList.add('skip-intro');
       }
     </script>
@@ -35,7 +36,7 @@
 
         /* ---- Colores de la seccion "Manifiesto" (intro inferior) ---- */
         --bone: #EDE7E4;                       /* tinta clara de PANTONE 2474 C */
-        --ash:  #8C7C73;                       /* gris del riel/meta, misma familia */
+        --ash:  #9A8B82;                       /* gris del riel/meta, misma familia */
         --line: rgba(237, 231, 228, 0.16);     /* hairlines / lineas finas */
         --accent: #788F98;                     /* PANTONE 3526 C -- unico acento (10%) */
 
@@ -164,7 +165,7 @@
         --bone: #211B18;                     /* tinta: el taupe del sitio */
         --ash:  #6A5D56;                     /* metadatos, legible sobre arena */
         --line: rgba(33, 27, 24, 0.18);      /* hairlines del mismo material que la tinta */
-        --bg-final: #EDE7E4;                 /* texto sobre franjas oscuras (flow-menu) */
+        --bg-final: #EDE7E4;                 /* texto sobre fondos de tinta */
       }
       /* El lightbox siempre es oscuro (fondo taupe al 92%), aunque se abra
          mientras la pagina esta en tema claro: sus botones no se invierten. */
@@ -175,9 +176,8 @@
       /* Cuando el fondo cruza de oscuro a claro (o al reves), la tinta
          cambia de tema: esto la funde en vez de hacerla saltar. (Los links
          que ya tenian su propia transicion de color la conservan.) */
-      .intro__title, .roles__text, .flow-menu, .flow-menu__item,
-      .behance__eyebrow, .behance__title, .masonry-list .item-img,
-      .cierre, .status, .cierre__servicios, .cierre__datos {
+      .intro__title, .obra__titulo, .franjas li, .franja, .behance__title,
+      .masonry-list .item-img, .cierre, .status, .cierre__datos {
         transition: color 0.5s ease, border-color 0.5s ease;
       }
 
@@ -207,7 +207,7 @@
         gap: 2rem;
       }
       .home__word {
-        /* El tamaño (--word-size) se define en .home, junto al selector:
+        /* El tamaño (--word-size) se define en .home:
            lo usa tambien .home__name para alinearse. */
         color: var(--titulo-color);
                 font-size: var(--word-size);
@@ -255,6 +255,19 @@
         will-change: filter, transform;
       }
 
+      /* Sombra solo en la esquina del credito: sin ella se pierde cuando la foto se
+         aclara. No va a lo ancho para no apagar a Knox, que se sienta en ese borde. */
+      .hero__cover::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: min(100%, 40rem);
+        height: 11rem;
+        background: radial-gradient(ellipse at 100% 100%, rgba(33, 27, 24, 0.9) 40%, rgba(33, 27, 24, 0) 70%);
+        pointer-events: none;
+      }
+
       /* Pie de foto en la imagen principal */
       .hero__caption {
         position: absolute;
@@ -264,7 +277,7 @@
         margin: 0;
         color: #F6F4F3;
         font-family: 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
-        font-weight: 300;                 /* delgada */
+        font-weight: 400;
         font-size: clamp(0.72rem, 1.3vw, 0.95rem);
         letter-spacing: 0.12em;
         text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
@@ -330,217 +343,25 @@
       .intro__title .line { padding-bottom: 0.08em; }  /* respiro para colas (g, y) */
 
       /* ==================================================================
-         Indice de enlaces: "flowing menu" a todo el ancho (rompe el max-width
-         del contenedor con margenes negativos, medidos por JS). Vive suelto
-         en <main> -- ya no dentro de .intro -- justo antes de "Fragmentos
-         del trabajo". Cada fila es un link grande centrado; al pasar el
-         cursor entra una franja clara con el texto en marquee (scroll
-         horizontal infinito), desde el borde (arriba/abajo) mas cercano al
-         cursor.
-         ================================================================== */
-      .flow-menu {
-        /* Respiro propio ahora que no hereda el "gap" de .intro. */
-        margin: clamp(2.5rem, 6vh, 4rem) 0;
-        /* Ancho y margen reales los fija el JS (mide el offset real contra
-           el viewport): un calc(50% - 50vw) puramente en CSS no queda
-           exacto dentro del padding del contenedor. */
-        border-top: 1px solid var(--line);
-      }
-      .flow-menu__item { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
-      .flow-menu__link {
-        position: relative;
-        z-index: 2;
-        display: block;
-        text-align: center;
-        color: var(--bone);
-        text-decoration: none;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        font-size: clamp(1.8rem, 6vw, 4.5rem);
-        padding: clamp(1rem, 3.5vh, 1.8rem) 1rem;
-        transition: color 0.3s ease;
-      }
-      .flow-menu__link:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
-
-      /* Franja que entra desde arriba/abajo, oculta hasta que JS la mueve.
-         z-index por encima del link: al entrar debe TAPAR el texto blanco
-         estatico, no quedar detras de el. */
-      .flow-menu__marquee {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        overflow: hidden;
-        background: var(--bone);
-        pointer-events: none;
-      }
-      .flow-menu__marquee-inner-wrap { height: 100%; overflow: hidden; }
-      .flow-menu__marquee-inner { display: flex; align-items: center; height: 100%; width: max-content; will-change: transform; }
-      .flow-menu__marquee-part {
-        display: flex;
-        align-items: center;
-        white-space: nowrap;
-        color: var(--bg-final);
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        font-size: clamp(1.8rem, 6vw, 4.5rem);
-        padding: 0 1.2rem;
-      }
-      /* Scroll horizontal infinito por CSS (no depende de un tween de JS que
-         se pueda matar/recrear en cada resize): el ancho de una "parte" se
-         pasa por --part-width y la animacion se repite para siempre. */
-      .flow-menu__marquee-inner[data-flow-inner] {
-        animation: flow-menu-marquee var(--marquee-duration, 15s) linear infinite;
-      }
-      @keyframes flow-menu-marquee {
-        to { transform: translateX(calc(-1 * var(--part-width, 0px))); }
-      }
-
-      /* ==================================================================
-         Seccion "ROLES" — 3 franjas de texto en marquee horizontal
-         continuo (inspirado en el componente ScrollVelocity de React Bits
-         que paso el usuario como referencia, portado a CSS/JS vanilla sin
-         Framer Motion ni build). Cada franja repite su texto en loop
-         infinito por una animacion CSS nativa (mismo mecanismo ya probado
-         del flow-menu: duplicar copias hasta cubrir el ancho + @keyframes
-         infinite con --part-width/--marquee-duration) -- así el movimiento
-         corre en el compositor del navegador, no depende de que el hilo
-         principal este libre cada frame. Filas alternas corren en
-         direcciones opuestas (animation-direction: reverse por nth-child).
-         La velocidad SI reacciona en vivo al scroll, pero solo tocando
-         `playbackRate` de cada animacion (Web Animations API) -- no hay
-         ninguna lectura de layout (offsetWidth, getBoundingClientRect) en
-         el loop de scroll, que era lo que hacia que se sintiera trabado.
-         Logica completa mas abajo, buscar "ROLES:" en el script.
-         Tipografia: Roboto Flex Variable (misma fuente autohospedada que
-         usaba knox.html, ver lib/roboto-flex-variable.woff2) llevada a
-         peso maximo y bien condensada, para imitar una tipografia alta y
-         negrita tipo Aalto sin sumar una fuente nueva al sitio.
-         ================================================================== */
-      @font-face {
-        font-family: 'Roboto Flex Variable';
-        src: url('./lib/roboto-flex-variable.woff2') format('woff2');
-        font-weight: 100 1000;
-        font-stretch: 25% 151%;
-        font-display: swap;
-      }
-      .roles {
-        padding: clamp(3rem, 8vh, 6rem) 0;
-        display: flex;
-        flex-direction: column;
-        /* Sin espacio entre filas: el padding-top de cada texto (el aire
-           para las tildes) ya las separa, apretadas como en la referencia. */
-        gap: 0;
-      }
-      /* Sin JS (o con "menos movimiento"): una sola copia por fila,
-         centrada, sin animar -- por eso el fade de entrada lo pone el JS
-         via estilo inline (mas abajo), nunca por defecto en CSS: asi el
-         contenido nunca queda invisible si el JS no llega a correr. */
-      .roles__row {
-        display: flex;
-        justify-content: center;
-        overflow: hidden;
-        width: 100%;
-      }
-      .roles.is-animated .roles__row { justify-content: flex-start; }
-      /* Quieta (menos movimiento o sin JS): a este tamaño "Realizador
-         grafico" no cabe en una linea, asi que se parte en dos en vez de
-         cortarse por los lados. */
-      .roles:not(.is-animated) .roles__text {
-        display: block;
-        white-space: normal;
-        text-align: center;
-        line-height: 1.05;   /* la tilde de la segunda linea no pisa a la primera */
-      }
-      .roles__track {
-        display: flex;
-        width: max-content;
-        will-change: transform;
-      }
-      .roles.is-animated .roles__track {
-        animation: roles-marquee var(--marquee-duration, 18s) linear infinite;
-      }
-      /* Filas 2 y 4 (impares en indice 0-based) al reves -- alternan con la 1 y 3. */
-      .roles.is-animated .roles__row:nth-child(2n) .roles__track { animation-direction: reverse; }
-      @keyframes roles-marquee {
-        to { transform: translateX(calc(-1 * var(--part-width, 0px))); }
-      }
-      .roles__text {
-        display: flex;
-        align-items: baseline;
-        white-space: nowrap;
-        margin: 0;
-        /* Sin separador: la frase se repite pegada a si misma (solo un
-           espacio via padding), infinite scroll liso. */
-        /* padding-top: aire para la tilde de la Á de "grafico" -- la fila
-           tiene overflow:hidden y con este interlineado tan apretado la
-           cortaba por arriba. */
-        padding: 0.1em 0.3em 0;
-        font-family: 'Roboto Flex Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-        font-weight: 800;
-        /* Letra alta y angosta como la de russellnumo.nl: ancho minimo del
-           Roboto Flex (wdth 25) y tamaño optico de titular (opsz 144).
-           El letter-spacing POSITIVO es a proposito: con tracking negativo
-           las letras de este peso se montan y dejan una rayita clara entre
-           una y otra al renderizar. */
-        font-variation-settings: 'wght' 880, 'wdth' 25, 'opsz' 144;
-        text-transform: uppercase;
-        font-size: clamp(3.6rem, 17vw, 15rem);
-        line-height: 0.92;
-        letter-spacing: 0.02em;
-        color: var(--bone);
-      }
-
-      /* ==================================================================
-         Seccion "BEHANCE": eyebrow + titulo + boton al portafolio completo.
-         Mismo aire centrado que el Cierre. Reemplaza la antigua seccion de
+         Seccion "BEHANCE": titulo + galeria + enlace al portafolio completo.
+         Reemplaza la antigua seccion de
          video ("corto") mientras no hay una pieza grabada.
          >>> Los TEXTOS se editan en el HTML, dentro de <section id="behance">.
          ================================================================== */
-      .behance {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: clamp(1.5rem, 4vh, 2.5rem);
-        padding: clamp(2.5rem, 7vh, 4.5rem) clamp(1.4rem, 6vw, 4rem) clamp(3rem, 8vh, 5rem);
-      }
-      /* Cabecera silenciosa de la galeria: eyebrow + titulo, mismo aire
-         centrado del resto de la home. Una sola "fila" para el reveal. */
-      .behance__head { display: grid; gap: 0.8rem; }
-      .behance__eyebrow {
-        color: var(--ash);
-        font-size: 0.8rem;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
-        margin: 0;
-      }
-      .behance__title {
-        color: var(--bone);
-        font-size: clamp(1.5rem, 4.2vw, 2.8rem);
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
-        margin: 0;
-      }
+      .behance { position: relative; padding: var(--aire) var(--m); }
+      .behance__title { color: var(--bone); margin: 0 0 clamp(2rem, 5vh, 3rem); }
       /* Mascara del titulo: respiro abajo para que no se corten la g y la j
          (el margen negativo lo compensa y el alto no cambia). */
       .behance__title .line { padding-bottom: 0.12em; margin-bottom: -0.12em; }
-      .behance__btn { margin-top: clamp(0.4rem, 1.5vh, 0.8rem); }
-      .specular-button--lg.behance__btn {
-        font-size: clamp(1.3rem, 2.2vw, 1.6rem);
-        padding: clamp(20px, 2.4vw, 28px) clamp(44px, 5vw, 60px);
-      }
-      .behance__btn .arrow { display: inline-block; transition: transform 0.35s ease; }
-      .behance__btn:hover .arrow { transform: translateX(6px); }
+      .behance .enlace { margin-top: clamp(2rem, 5vh, 3rem); }
 
       /* ---- Galeria "Masonry": puerto vanilla (sin React) del componente
          Masonry de React Bits. Los <div class="item-wrapper"> se ubican
          con GSAP (position:absolute; JS calcula x/y/ancho/alto). ---- */
       .masonry-list {
         position: relative;
-        width: 100%;
-        max-width: 1100px;
+        width: calc(100% + 16px);
+        margin: 0 -8px;   /* las fotos traen 8px de aire a cada lado */
       }
       .masonry-list .item-wrapper {
         position: absolute;
@@ -637,107 +458,6 @@
       .lightbox__nav--prev { left: clamp(0.6rem, 2vw, 1.6rem); }
       .lightbox__nav--next { right: clamp(0.6rem, 2vw, 1.6rem); }
 
-      /* ---- Boton "specular": brillo WebGL que recorre el borde y sigue el
-         cursor (lib/ogl.min.js). Puerto a JS vanilla del componente
-         SpecularButton (React Bits); logica en el <script type="module">
-         mas abajo. Si no hay WebGL2 o se pidio menos movimiento, el boton
-         se queda con este mismo estilo, solo sin el brillo animado. ---- */
-      .specular-button {
-        --sb-radius: 18px;
-        --sb-tint: #F6F4F3;
-        --sb-tint-opacity: 0;
-        --sb-blur: 0px;
-        --sb-text-color: #F6F4F3;
-
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: none;
-        margin: 0;
-        font-family: inherit;
-        font-weight: 500;
-        letter-spacing: 0.01em;
-        line-height: 1;
-        text-decoration: none;
-        color: var(--sb-text-color);
-        background: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100%), transparent);
-        border-radius: var(--sb-radius);
-        backdrop-filter: blur(var(--sb-blur));
-        -webkit-backdrop-filter: blur(var(--sb-blur));
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.04),
-          0 8px 24px rgba(0, 0, 0, 0.25);
-        cursor: pointer;
-        outline: none;
-        transition: transform 0.15s ease, color 0.5s ease;
-      }
-      /* Brillo de respaldo 100% CSS: un anillo que gira alrededor del boton.
-         No depende de WebGL ni de JS -- se ve siempre, en cualquier
-         navegador. El brillo WebGL (lib/ogl.min.js, mas abajo) se dibuja
-         encima y reacciona al cursor cuando esta disponible. */
-      @property --sb-angle {
-        syntax: '<angle>';
-        initial-value: 0deg;
-        inherits: false;
-      }
-      .specular-button::before {
-        content: "";
-        position: absolute;
-        inset: -1px;
-        z-index: 0;
-        border-radius: inherit;
-        padding: 1px;
-        background: conic-gradient(
-          from var(--sb-angle),
-          transparent 0deg,
-          transparent 250deg,
-          rgba(255, 255, 255, 0.85) 300deg,
-          transparent 345deg
-        );
-        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        animation: sb-spin 3.5s linear infinite;
-        pointer-events: none;
-      }
-      @keyframes sb-spin {
-        to { --sb-angle: 360deg; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .specular-button::before { animation: none; --sb-angle: 35deg; }
-      }
-      /* Sobre fondo claro (Behance va sobre arena): texto y anillo de
-         respaldo en taupe -- en blanco se perdian sobre la arena. El brillo
-         WebGL cambia igual, en el script del boton (lineColorClaro). */
-      .home[data-tema="claro"] .specular-button { --sb-text-color: #211B18; }
-      .home[data-tema="claro"] .specular-button::before {
-        background: conic-gradient(
-          from var(--sb-angle),
-          transparent 0deg,
-          transparent 250deg,
-          rgba(33, 27, 24, 0.75) 300deg,
-          transparent 345deg
-        );
-      }
-      .specular-button:active { transform: scale(0.97); }
-      .specular-button:focus-visible {
-        outline: 2px solid color-mix(in srgb, var(--sb-text-color) 60%, transparent);
-        outline-offset: 3px;
-      }
-      .specular-button--sm { font-size: 0.85rem; padding: 10px 22px; }
-      .specular-button--md { font-size: 1rem; padding: 14px 30px; }
-      .specular-button--lg { font-size: 1.15rem; padding: 18px 40px; }
-      /* Canvas fuera del borde para que el brillo pueda sangrar hacia afuera */
-      .specular-button__fx {
-        position: absolute;
-        inset: -20px;
-        pointer-events: none;
-        z-index: 1;
-      }
-      .specular-button__fx canvas { display: block; width: 100%; height: 100%; }
-      .specular-button__label { position: relative; z-index: 2; }
-
       @media (max-width: 640px) {
         .hero__head { flex-direction: column; gap: 0.8rem; }
         .hero__cover { height: 44vh; }
@@ -751,32 +471,15 @@
       }
 
       /* ==================================================================
-         CIERRE (footer): disponibilidad + servicios +
-         datos de contacto. TODO CENTRADO, sin serif (mismo aire que la
-         Introduccion). >>> Los TEXTOS se editan en el HTML, en <footer id="cierre">.
+         CIERRE (footer): disponibilidad + contacto, sobre el mismo margen
+         izquierdo de todo el sitio. >>> Los TEXTOS se editan en el HTML, en
+         <footer id="cierre">.
          ================================================================== */
-      .cierre {
-        position: relative;
-        border-top: 1px solid var(--line);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: clamp(1.1rem, 3vh, 1.8rem);
-        padding: clamp(4rem, 12vh, 7rem) clamp(1.4rem, 6vw, 4rem) clamp(2.2rem, 6vh, 3.5rem);
-      }
+      .cierre { position: relative; border-top: 1px solid var(--line); padding: var(--aire) var(--m) var(--m); }
 
-      /* Disponibilidad: punto que "respira" + texto (mismo patron que
-         pagina.css para que se vea igual en contacto.html). El punto es
-         inline: si el texto se parte en varias lineas, queda pegado a la
-         primera palabra en vez de flotar a la izquierda. */
-      .status {
-        display: inline-block;
-        color: var(--ash);
-        font-size: 0.8rem;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-      }
+      /* Disponibilidad: punto que "respira" + texto. A la derecha queda el aire de
+         Knox, que termina la pagina parado en la linea de Hablemos. */
+      .status { color: var(--ash); padding-right: calc(var(--knox) + 1rem); text-wrap: balance; }
       .status__dot {
         display: inline-block;
         width: 8px;
@@ -795,34 +498,21 @@
         .status__dot { animation: none; }
       }
 
-      /* ---- Fila de cierre: el ultimo paso del visitante ----
-         Misma familia que el flow-menu (fila a todo el ancho con
-         hairlines), pero resuelta al reves: alli la franja de arena
-         corre en marquee y tantea; aqui llega entera y se queda: al
-         pasar el cursor la fila se prende -- el fondo pasa a arena y el
-         texto a taupe. Sale del padding lateral del
-         .cierre hasta el borde real de la ventana: como ese padding es
-         un valor unico, se puede negar exacto y no hace falta el JS que
-         si necesita el flow-menu. */
+      /* ---- Fila de cierre: el ultimo paso del visitante. A todo el ancho; al
+         pasar el cursor se prende (fondo de tinta, texto claro). ---- */
       .cierre__cta {
-        align-self: stretch;
-        margin: clamp(1rem, 3vh, 2rem) calc(-1 * clamp(1.4rem, 6vw, 4rem));
+        margin: 1.8rem calc(-1 * var(--m));
         display: block;
         border-top: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
         background: transparent;
         color: var(--bone);
-        text-align: center;
         text-decoration: none;
         font-weight: 800;
-        /* 13vw (no 10vw): con 10vw el CTA crecia tan lento que en un celular
-           quedaba apenas 1.4x el flow-menu y no leia como el paso final. El
-           piso de 2.6rem se queda igual para que en pantallas de 320px el
-           texto siga cabiendo en una linea. */
-        font-size: clamp(2.6rem, 13vw, 7.5rem);
+        font-size: clamp(2.2rem, 5.5vw, 5rem);
         line-height: 1;
         letter-spacing: -0.03em;
-        padding: clamp(1.6rem, 5vh, 3rem) 1rem;
+        padding: 0.45em var(--m);
         transition:
           background 0.45s cubic-bezier(0.16, 1, 0.3, 1),
           color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
@@ -845,17 +535,9 @@
         .cierre__cta .arrow { transition: none; }
       }
 
-      .cierre__servicios {
-        color: var(--ash);
-        font-size: clamp(0.85rem, 1.6vw, 1rem);
-        letter-spacing: 0.06em;
-        max-width: 60ch;
-        margin: 0;
-      }
       .cierre__datos {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
         gap: 0.5rem 1rem;
         color: var(--ash);
         font-size: 0.92rem;
@@ -870,411 +552,30 @@
       /* El cierre ahora va sobre arena: el hover no puede aclarar el link
          (se perderia) y el pie legal sube a un gris que si se lee ahi. */
       .home[data-tema="claro"] .cierre__datos a:hover { color: var(--accent); }
-      .home[data-tema="claro"] .cierre__legal { color: var(--ash); }
+      .home[data-tema="claro"] .cierre__legal { color: #6A5D56; }
       .cierre__datos a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
       .cierre__legal {
-        color: #766860;
+        color: #A3968F;
         font-size: 0.78rem;
         letter-spacing: 0.08em;
         margin: clamp(1rem, 3vh, 2rem) 0 0;
       }
-      /* ==================================================================
-         VIDRIO (liquid glass): selector Personal / Business y circulo del
-         menu en la home. Capas, de atras hacia adelante:
-         1) backdrop-filter: el fondo se dobla en el bisel, con un poco de
-            separacion de color (en Chrome/Edge; el filtro lo arma el script
-            "VIDRIO"). Safari/Firefox: vidrio esmerilado, sin la curva.
-         2) Negro muy transparente, igual en las dos vistas: deja pasar el
-            fondo (--tinte es cuanto negro, --brillo cuanto lo oscurece) y
-            aun asi el texto blanco se lee hasta sobre la foto blanca.
-            >>> Mas transparente = bajar --tinte y subir --brillo.
-         3) ::before, el filo: 1px de luz que entra por una esquina y sale
-            por la opuesta. El angulo (--luz) sigue al cursor.
-         4) ::after, brillo interior que se enciende bajo el cursor.
-         ================================================================== */
-      .vidrio {
-        --bone: #F6F4F3;         /* texto e icono siempre claros sobre el negro */
-        --tinte: rgba(10, 8, 7, 0.34);
-        --brillo: 0.56;
-        --velo: rgba(255, 255, 255, 0.07);
-        --filo: 255, 255, 255;
-        --filo-suave: 0.16;
-        --filo-fuerte: 0.85;
-        --sombra: rgba(8, 6, 5, 0.32);
-        --optica: blur(6px);
-        --luz: -40deg;
-        background:
-          linear-gradient(180deg, var(--velo), transparent 60%),
-          var(--tinte);
-        -webkit-backdrop-filter: var(--optica) saturate(165%) brightness(var(--brillo));
-        backdrop-filter: var(--optica) saturate(165%) brightness(var(--brillo));
-        box-shadow:
-          inset 0 0 10px rgba(var(--filo), calc(var(--filo-suave) * 0.7)),
-          0 1px 2px var(--sombra),
-          0 12px 32px -10px var(--sombra);
-        transition: background-color 0.5s ease, box-shadow 0.5s ease,
-          scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-      /* Sobre fondo claro lleva mas negro: con el mismo tinte se veia gris. */
-      .home[data-tema="claro"] .vidrio {
-        --tinte: rgba(10, 8, 7, 0.52);
-        --brillo: 0.5;
-      }
-      .home[data-tema="claro"] .selector__gota { --gota: rgba(255, 255, 255, 0.15); }
-      .vidrio::before,
-      .vidrio::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        pointer-events: none;
-      }
-      .vidrio::before {
-        padding: 1px;
-        background: conic-gradient(
-          from var(--luz),
-          rgba(var(--filo), var(--filo-fuerte)) 0deg,
-          rgba(var(--filo), var(--filo-suave)) 70deg,
-          rgba(var(--filo), var(--filo-suave)) 120deg,
-          rgba(var(--filo), calc(var(--filo-fuerte) * 0.7)) 180deg,
-          rgba(var(--filo), var(--filo-suave)) 250deg,
-          rgba(var(--filo), var(--filo-suave)) 300deg,
-          rgba(var(--filo), var(--filo-fuerte)) 360deg
-        );
-        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-      }
-      .vidrio::after {
-        background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.28), transparent);
-        opacity: 0;
-        transition: opacity 0.45s ease;
-      }
-      @media (hover: hover) and (pointer: fine) {
-        .vidrio:hover::after { opacity: 1; }
-      }
-      .vidrio:active::after { opacity: 1; }
-      .vidrio:active { scale: 0.96; }
-
-      /* ---- Selector Personal / Business: arriba, al centro ---- */
-      .selector {
-        position: fixed;
-        z-index: 50;             /* bajo el panel del menu (55) y su boton (60) */
-        top: clamp(1.2rem, 3vw, 2rem);
-        left: 0;
-        right: 0;
-        /* Largo y delgado. En celular se encoge para no tocar el menu. */
-        width: clamp(160px, 100vw - 10rem, 300px);
-        margin-inline: auto;
-        display: flex;
-        padding: 3px;
-        border-radius: 999px;
-        touch-action: pan-y;     /* arrastrar de lado mueve la gota, no la pagina */
-        user-select: none;
-        -webkit-user-select: none;
-      }
-      .selector__opcion {
-        position: relative;
-        z-index: 1;
-        flex: 1 1 0;
-        height: 32px;
-        padding: 0;
-        border: 0;
-        border-radius: 999px;
-        background: none;
-        color: var(--bone);
-        font: inherit;
-        font-size: 0.9rem;
-        font-weight: 600;
-        letter-spacing: -0.005em;
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .selector__opcion:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-      /* Es delgado a la vista, pero el dedo tiene 48px de alto para acertar. */
-      .selector__opcion::before { content: ''; position: absolute; inset: -8px 0; }
-      @media (max-width: 360px) {
-        .selector__opcion { font-size: 0.85rem; }
-      }
-      /* La gota: una capsula de vidrio mas clara. Quieta es casi solida;
-         mientras viaja (.is-viva) se vuelve transparente, crece por fuera
-         del riel y muestra sus filos, como una gota de verdad. */
-      .selector__gota {
-        --gota: rgba(255, 255, 255, 0.1);
-        --gota-filo: rgba(255, 255, 255, 0.5);
-        position: absolute;
-        top: 3px;
-        bottom: 3px;
-        left: 0;
-        width: 0;
-        border-radius: 999px;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 70%), var(--gota);
-        box-shadow:
-          inset 0 1px 0.5px var(--gota-filo),
-          inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.14),
-          0 1px 2px rgba(8, 6, 5, 0.16),
-          0 4px 12px -2px rgba(8, 6, 5, 0.2);
-        pointer-events: none;
-        transition: background-color 0.4s ease, box-shadow 0.4s ease;
-      }
-      .selector__gota.is-viva {
-        --gota: rgba(255, 255, 255, 0.05);
-        box-shadow:
-          inset 0 1px 1px rgba(255, 255, 255, 0.85),
-          inset 0 -1px 1px rgba(255, 255, 255, 0.45),
-          inset 0 0 9px rgba(255, 255, 255, 0.3),
-          0 2px 4px rgba(8, 6, 5, 0.14),
-          0 10px 22px -4px rgba(8, 6, 5, 0.3);
-      }
-
-      /* Quien pide menos transparencia recibe el material solido. */
-      @media (prefers-reduced-transparency: reduce) {
-        .vidrio { --tinte: #1A1512; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .vidrio, .selector__gota, .vidrio::after { transition: none; }
-        .vidrio:active { scale: none; }
-      }
-
-      /* El selector flota encima de BY KNOX: el wordmark se queda arriba, en
-         su sitio. El tope por alto (31vh) solo actua en pantallas muy bajitas
-         (celular acostado), para que el nombre no quede bajo la foto. */
+      /* El wordmark baja lo que ocupa la franja Personal / Business. */
       .home { --word-size: clamp(2.6rem, min(15vw, 31vh), 14rem); }
-      /* En celular el wordmark es casi tan bajito como el selector y quedaria
-         tapado del todo: ahi si baja una fila. */
-      @media (max-width: 640px) {
-        .hero__head { padding-top: 3.4rem; }
-      }
+      .hero__head { padding-top: 3.2rem; }
 
-      /* ==================================================================
-         VISTA BUSINESS: el menu de trabajos para empresas y negocios.
-         Mismo wordmark en el mismo sitio que la vista personal, sobre
-         arena. >>> Los proyectos salen de proyectos.js: aparece todo el que
-         tenga  negocio: true. Los demas textos, en el HTML (#vistaNegocio).
-         ================================================================== */
-      #vistaPersonal[hidden], #vistaNegocio[hidden] { display: none; }
-      html.cambia-vista, html.cambia-vista body { transition: background-color 0.6s ease; }
-      .negocio__head {
-        padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.4rem, 3vw, 2.6rem) clamp(2.5rem, 7vh, 4.5rem);
-      }
-      @media (max-width: 640px) {
-        .negocio__head { padding-top: calc(clamp(1.4rem, 3vw, 2.6rem) + 3.4rem); }
-      }
-      .negocio .home__word, .negocio .home__name { color: var(--bone); }
-      /* Los servicios ya salen arriba, en grande: el pie no los repite. */
-      .home[data-vista="negocio"] .cierre__servicios { display: none; }
-      .negocio__lista { list-style: none; border-top: 1px solid var(--line); }
-      .negocio__lista li { border-bottom: 1px solid var(--line); }
-      .negocio__fila {
-        position: relative;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto 1.2em;
-        align-items: baseline;
-        gap: 0.3rem 1.5rem;
-        padding: clamp(1.1rem, 3.2vh, 1.9rem) clamp(1.4rem, 3vw, 2.6rem);
-        color: var(--bone);
-        text-decoration: none;
-        transition: color 0.35s ease;
-      }
-      /* Al pasar el cursor la fila se llena de tinta desde abajo. */
-      .negocio__fila::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: var(--bone);
-        transform: scaleY(0);
-        transform-origin: bottom;
-        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .negocio__fila > * { position: relative; }
-      .negocio__nombre {
-        font-size: clamp(1.45rem, 4.3vw, 4rem);
-        font-weight: 700;
-        line-height: 1.08;
-        letter-spacing: -0.025em;
-        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .negocio__tipo { font-size: clamp(0.92rem, 1.3vw, 1.1rem); color: var(--ash); transition: color 0.35s ease; }
-      .negocio__flecha { font-size: 1.3rem; text-align: right; }
-      @media (hover: hover) and (pointer: fine) {
-        .negocio__fila:hover { color: var(--bg-final); }
-        .negocio__fila:hover::before { transform: scaleY(1); }
-        .negocio__fila:hover .negocio__nombre { transform: translateX(0.3em); }
-        .negocio__fila:hover .negocio__tipo { color: var(--bg-final); }
-      }
-      .negocio__fila:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
-      .negocio__servicios {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-        gap: 1.6rem 3rem;
-        padding: clamp(4rem, 12vh, 7rem) clamp(1.4rem, 3vw, 2.6rem);
-        color: var(--bone);
-      }
-      .negocio__servicios h2 {
-        font-size: clamp(1.5rem, 2.6vw, 2.3rem);
-        font-weight: 700;
-        line-height: 1.12;
-        letter-spacing: -0.02em;
-        max-width: 14ch;
-      }
-      .negocio__servicios ul {
-        list-style: none;
-        columns: 2;
-        column-gap: 2rem;
-        font-size: clamp(1.05rem, 1.7vw, 1.4rem);
-        line-height: 1.75;
-      }
-      @media (max-width: 640px) {
-        .negocio__fila { grid-template-columns: minmax(0, 1fr) 1.2em; }
-        .negocio__tipo { grid-row: 2; }
-        .negocio__flecha { grid-column: 2; grid-row: 1; }
-        .negocio__servicios { grid-template-columns: 1fr; }
-        .negocio__servicios ul { columns: 1; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html.cambia-vista, html.cambia-vista body,
-        .negocio__fila, .negocio__fila::before, .negocio__nombre { transition: none; }
-      }
-
-      /* =========================================================
-         MENU LATERAL — boton toggle + panel deslizante (compartido
-         con pagina.css, ver docs/superpowers/specs/2026-07-09-menu-lateral-design.md)
-         ========================================================= */
-      .menu-toggle {
-        position: fixed;
-        top: calc(clamp(1.2rem, 3vw, 2rem) + 14px);
-        right: clamp(1.2rem, 3vw, 2rem);
-        z-index: 60;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: none;
-        border: 0;
-        cursor: pointer;
-        padding: 10px;
-      }
-      /* Solo en la home: el icono va sobre un circulo de vidrio, porque aqui
-         no hay barra detras y sobre la parte blanca de la foto se perdia. */
-      .menu-toggle.vidrio {
-        background: linear-gradient(180deg, var(--velo), transparent 60%), var(--tinte);
-        top: clamp(1.2rem, 3vw, 2rem);
-        width: 38px;             /* mismo alto que el selector */
-        height: 38px;
-        border-radius: 50%;
-      }
-      .menu-toggle.vidrio .menu-toggle__icon { flex: none; transform: scale(0.72); }
-      .menu-toggle.vidrio .menu-toggle__icon::after { content: ''; position: absolute; inset: -24px -20px; }  /* zona para el dedo */
-      .menu-toggle.vidrio[aria-expanded="true"] {
-        background: none;
-        box-shadow: none;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-      }
-      .menu-toggle.vidrio[aria-expanded="true"]::before,
-      .menu-toggle.vidrio[aria-expanded="true"]::after { display: none; }
-      .menu-toggle__icon { position: relative; width: 26px; height: 18px; display: block; }
-      .menu-toggle__icon span {
-        position: absolute;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        border-radius: 1px;
-        background: var(--bone);
-        transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.25s ease, background 0.25s ease;
-      }
-      .menu-toggle__icon span:nth-child(1) { top: 0; }
-      .menu-toggle__icon span:nth-child(2) { top: 8px; }
-      .menu-toggle__icon span:nth-child(3) { top: 16px; }
-      .menu-toggle:hover .menu-toggle__icon span { background: #F6F4F3; }
-      /* Sobre secciones claras el icono ya es taupe (hereda --bone del tema);
-         el hover no debe aclararlo hasta perderse sobre la arena. */
+      /* El menu esta en sitio.css. Aqui solo su color cuando el fondo es arena. */
       .home[data-tema="claro"] .menu-toggle[aria-expanded="false"]:hover .menu-toggle__icon span { background: var(--bone); }
-      /* Menu abierto: la X queda sobre el panel, que siempre es oscuro. */
       .menu-toggle[aria-expanded="true"] .menu-toggle__icon span { background: #EDE7E4; }
-      .menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-      .menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(2) { opacity: 0; }
-      .menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-      .menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-      .menu-toggle.sin-anillo-foco:focus-visible { outline: none; }
-
-      .menu-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 55;
-        background: rgba(33, 27, 24, 0.6);
-      }
-      .menu-overlay[hidden] { display: none; }
-
-      .menu-panel {
-        position: absolute;
-        top: 0;
-        right: 0;
-        height: 100%;
-        height: 100dvh;
-        width: min(420px, 92vw);
-        background: var(--bg-final);
-        border-left: 1px solid var(--line);
-        padding: clamp(5rem, 12vh, 7rem) clamp(1.6rem, 4vw, 2.4rem) clamp(2rem, 6vh, 3rem);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        will-change: transform;
-      }
-
-      .menu-panel__list { list-style: none; }
-      .menu-panel__item { border-bottom: 1px solid var(--line); }
-      .menu-panel__item:first-child { border-top: 1px solid var(--line); }
-
-      .menu-panel__link {
-        display: block;
-        padding: clamp(0.9rem, 2.4vh, 1.3rem) 0;
-        text-decoration: none;
-        color: var(--bone);
-        font-size: clamp(1.5rem, 4vw, 2.1rem);
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        transition: color 0.25s ease;
-      }
-      .menu-panel__link .line { overflow: hidden; display: block; }
-      .menu-panel__link .line > span { display: block; will-change: transform; }
-      .menu-panel__num {
-        display: inline-block;
-        color: var(--ash);
-        font-size: 0.5em;
-        font-weight: 500;
-        letter-spacing: 0.06em;
-        margin-right: 0.5em;
-        vertical-align: middle;
-      }
-      .menu-panel__link:hover,
-      .menu-panel__link.is-active { color: #F6F4F3; }
-      .menu-panel__link.is-active .menu-panel__num { color: var(--bone); }
-      .menu-panel__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-      .menu-panel__link.sin-anillo-foco:focus-visible { outline: none; }
-
-      .menu-panel__contact {
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-        padding-top: clamp(1.2rem, 3vh, 1.8rem);
-        border-top: 1px solid var(--line);
-      }
-      .menu-panel__contact a {
-        color: var(--ash);
-        text-decoration: none;
-        font-size: 0.92rem;
-        letter-spacing: 0.02em;
-        transition: color 0.25s ease;
-      }
-      .menu-panel__contact a:hover { color: var(--bone); }
-      .menu-panel__contact a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-      @media (max-width: 640px) {
-        .menu-panel { width: 100vw; border-left: 0; }
-      }
     </style>
+    <link rel="stylesheet" href="./sitio.css" />
+    <script src="./barra.js"></script>
   </head>
   <body>
+    <!-- Knox, el acompanante (sitio.js). Va de primero para que la transicion
+         entre paginas lo encuentre. -->
+    <div class="companero" aria-hidden="true"></div>
+
     <!-- Pantalla de bienvenida con el conejo -->
     <div id="launch" class="launch">
       <div id="loader" class="launch__loader">0%</div>
@@ -1303,27 +604,25 @@
            seccion lo tape -- dentro del hero quedaba en la capa de la foto y
            la galeria y los links le pasaban por encima. Es position:fixed,
            asi que el lugar en el HTML no cambia donde se ve. -->
-      <button type="button" id="menuToggle" class="menu-toggle vidrio" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
+      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
 
-      <!-- SELECTOR: cambia entre la vista personal y la de empresas. La
-           logica esta en el script, buscar "SELECTOR". -->
-      <div class="selector vidrio" id="selector" role="group" aria-label="Choose a view">
-        <span class="selector__gota" aria-hidden="true"></span>
-        <button type="button" class="selector__opcion" data-vista="personal" aria-pressed="true">Personal</button>
-        <button type="button" class="selector__opcion" data-vista="negocio" aria-pressed="false">Business</button>
-      </div>
+      <!-- Franja Personal / Business (estilos en sitio.css). -->
+      <nav class="barra" aria-label="Personal / Business">
+        <a href="index.html#main" aria-current="page">Personal<i class="barra__raya" aria-hidden="true"></i></a>
+        <a href="business.html">Business</a>
+      </nav>
+      <button type="button" class="idioma" id="idioma"></button>
 
-      <div id="vistaPersonal">
-      <!-- ================================================================
+            <!-- ================================================================
            >>> COLORES AL HACER SCROLL <<<
            Solo dos colores: marron (taupe) y blanco (arena). Cada seccion
            trae data-color="taupe" | "arena" y el fondo se funde de uno al
            otro mientras bajas (script "COLOR POR SECCION"). Hoy: marron
-           hasta el manifiesto ("Las mejores cosas... la observacion") y
-           blanco desde las franjas hasta el final. Para mover el cambio,
-           cambia solo esa palabra en la seccion que quieras. En arena el
+           hasta el hilo, blanco en proyectos, marron en el dogma y blanco en
+           galeria y cierre. Para mover el cambio, cambia solo esa palabra en
+           la seccion que quieras. En arena el
            texto pasa a taupe solo.
            ================================================================ -->
 
@@ -1340,37 +639,10 @@
 
           <figure class="hero__cover" id="cover">
             <img src="./foto-portada.jpg" alt="BY KNOX" fetchpriority="high" decoding="async" />
-            <figcaption class="hero__caption">Mordiendo el polvo collection</figcaption>
+            <figcaption class="hero__caption" data-es="Colección Mordiendo el polvo">Mordiendo el polvo collection</figcaption>
           </figure>
 
-          <div class="hero__hint" id="scrollHint">↓ scroll</div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           Seccion "ROLES": 3 franjas en marquee horizontal continuo, una
-           disciplina cada una (inspirado en ScrollVelocity de React Bits:
-           filas alternas corren en direcciones opuestas, la velocidad
-           reacciona en vivo al scroll). Logica en el <script> mas abajo,
-           buscar "ROLES:". Sin foto -- solo el texto, mas grande.
-           >>> Los TEXTOS se editan aqui mismo, dentro de cada .roles__text
-               (una sola copia -- el resto las clona el JS en tiempo real).
-           ================================================================ -->
-      <section class="roles" id="roles" aria-label="Disciplines" data-color="taupe">
-        <div class="roles__row" data-roles-row>
-          <div class="roles__track" data-roles-track>
-            <h3 class="roles__text">Service Designer</h3>
-          </div>
-        </div>
-        <div class="roles__row" data-roles-row>
-          <div class="roles__track" data-roles-track>
-            <h3 class="roles__text">Filmmaker</h3>
-          </div>
-        </div>
-        <div class="roles__row" data-roles-row>
-          <div class="roles__track" data-roles-track>
-            <h3 class="roles__text">Graphic</h3>
-          </div>
+          <div class="hero__hint" id="scrollHint" data-es="↓ baja">↓ scroll</div>
         </div>
       </section>
 
@@ -1382,6 +654,7 @@
                  <span class="line"><span>tu frase aqui</span></span>
              (asi cada una se revela por separado al bajar).
            - Para poner una palabra en CURSIVA usa <em>palabra</em>.
+           - El ingles va en el HTML y el espanol en data-es del mismo elemento.
            - Puedes agregar o quitar lineas copiando/borrando un <span class="line">.
            ================================================================ -->
       <section class="intro" id="intro" data-color="taupe">
@@ -1391,35 +664,66 @@
              letra es el original (no se agranda); lo que llena el ancho es
              que cada linea trae MAS PALABRAS, no letras mas grandes. -->
         <h2 class="intro__title">
-          <span class="line"><span>The best things are always born from the same sources:</span></span>
-          <span class="line"><span><em>curiosity</em> and <em>observation</em>.</span></span>
+          <span class="line"><span data-es="Las mejores cosas siempre nacen de las mismas fuentes:">The best things are always born from the same sources:</span></span>
+          <span class="line"><span><em data-es="la curiosidad">curiosity</em> <span data-es="y">and</span> <em data-es="la observación">observation</em>.</span></span>
         </h2>
       </section>
 
-      <!-- Indice de enlaces: flowing menu a todo el ancho. Vive suelto aqui
-           (no dentro de .intro) justo antes de "Fragmentos del trabajo". -->
-      <nav class="flow-menu" id="flowMenu" aria-label="Site links" data-color="arena">
-        <div class="flow-menu__item" data-flow-item>
-          <a class="flow-menu__link" href="trabajos.html">See work</a>
-          <div class="flow-menu__marquee" data-flow-marquee>
-            <div class="flow-menu__marquee-inner-wrap">
-              <div class="flow-menu__marquee-inner" data-flow-inner>
-                <div class="flow-menu__marquee-part">See work</div>
-              </div>
-            </div>
+      <!-- ================================================================
+           MI CABEZA (estilos en sitio.css, mente.js): el hilo que se enreda y se tensa.
+           >>> TEXTOS: ingles en el HTML, espanol en data-es. Los pasos son la
+               lista; las palabras del enredo, los .nodo (en celular salen
+               las primeras cinco).
+           ================================================================ -->
+      <section class="mente" id="mente" data-color="taupe" aria-labelledby="tituloMente">
+        <div class="mente__escena">
+          <svg class="mente__lienzo" aria-hidden="true"><path /></svg>
+          <div class="mente__palabras" aria-hidden="true">
+            <div class="nodo"><span>3D</span></div>
+            <div class="nodo"><span data-es="servicios">services</span></div>
+            <div class="nodo"><span data-es="marca">brand</span></div>
+            <div class="nodo"><span>video</span></div>
+            <div class="nodo"><span data-es="foto">photo</span></div>
+            <div class="nodo"><span>editorial</span></div>
+            <div class="nodo"><span data-es="velocidad">speed</span></div>
+            <div class="nodo"><span data-es="un conejo">a rabbit</span></div>
           </div>
-        </div>
-        <div class="flow-menu__item" data-flow-item>
-          <a class="flow-menu__link" href="contacto.html">Contact</a>
-          <div class="flow-menu__marquee" data-flow-marquee>
-            <div class="flow-menu__marquee-inner-wrap">
-              <div class="flow-menu__marquee-inner" data-flow-inner>
-                <div class="flow-menu__marquee-part">Contact</div>
-              </div>
-            </div>
+          <div class="mente__cabeza">
+            <h2 class="titulo" id="tituloMente" data-es="Mi cabeza no va en línea recta">My head doesn't run in a straight line</h2>
+            <p data-es="Soy neurodivergente. Hago de todo porque, para mí, todo se conecta.">I'm neurodivergent. I do a bit of everything because, to me, everything connects.</p>
           </div>
+          <div class="mente__aire"></div>
+          <ol class="mente__pasos">
+            <li><h3 data-es="Sale la idea">An idea shows up</h3><p data-es="Llega sin avisar. La agarro antes de que se vaya.">It arrives unannounced. I grab it before it leaves.</p></li>
+            <li><h3 data-es="Primeros acercamientos">First attempts</h3><p data-es="Pruebo, me devuelvo y vuelvo a probar. Todavía nada está mal.">I try, go back and try again. Nothing is wrong yet.</p></li>
+            <li><h3>Brainstorming</h3><p data-es="Todo entra: una foto, una máscara, un servicio, un conejo.">Everything gets in: a photo, a mask, a service, a rabbit.</p></li>
+            <li><h3 data-es="Me distraigo">I get distracted</h3><p data-es="Y muchas veces vuelvo con la pieza que faltaba.">And I often come back with the missing piece.</p></li>
+            <li><h3 data-es="Se conecta">It connects</h3><p data-es="Escojo, corto y dirijo, hasta que el enredo es una sola idea.">I choose, cut and direct until the tangle is a single idea.</p></li>
+          </ol>
         </div>
-      </nav>
+      </section>
+
+      <!-- PROYECTOS: las mismas franjas de trabajos.html (sitio.js). -->
+      <section class="obra" id="obra" data-color="arena" aria-labelledby="tituloObra">
+        <h2 class="titulo obra__titulo" id="tituloObra" data-es="Y de ahí sale esto">And this is what comes out</h2>
+        <ul class="franjas"></ul>
+      </section>
+
+      <!-- DOGMA: la misma linea de Business. Arriba, la cita de Dune (Frank
+           Herbert, 1965; la version en espanol es traduccion propia). Abajo, el
+           dogma de Knox, que es lo grande. El enlace lleva a Business. -->
+      <section class="dogma" id="dogma" data-color="taupe" aria-label="Dogma">
+        <div class="dogma__arriba">
+          <figure>
+            <blockquote data-es="“Una vez los hombres entregaron su pensamiento a las máquinas, con la esperanza de que eso los haría libres. Pero eso solo permitió que otros hombres con máquinas los esclavizaran.”">“Once men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them.”</blockquote>
+            <figcaption>Frank Herbert, <cite>Dune</cite></figcaption>
+          </figure>
+        </div>
+        <div class="dogma__abajo">
+          <p class="dogma__lema" data-es="Las máquinas no piensan por nosotros, solo nos ayudan a llevar nuestras ideas a la realidad.">Machines don't think for us, they only help us bring our ideas to life.</p>
+          <a class="enlace" href="business.html" data-es="Mira en qué sí ayudan">See where they do help</a>
+        </div>
+      </section>
 
       <!-- ================================================================
            Seccion "BEHANCE": enlace al portafolio completo. Reemplaza la
@@ -1429,61 +733,25 @@
            - Para poner una palabra en CURSIVA usa <em>palabra</em>.
            ================================================================ -->
       <section class="behance" id="behance" data-color="arena">
-        <div class="behance__head" data-behance-fila>
-          <p class="behance__eyebrow">Archive</p>
-          <!-- El titulo sube desde abajo al entrar (mascara .line). -->
-          <h2 class="behance__title"><span class="line"><span>Finger on the shutter</span></span></h2>
-        </div>
+        <!-- El titulo sube desde abajo al entrar (mascara .line). -->
+        <h2 class="titulo behance__title"><span class="line"><span data-es="El dedo en el obturador">Finger on the shutter</span></span></h2>
         <!-- >>> GALERIA: los items estan en `behanceGalleryItems`, mas abajo
              (en el <script type="module"> junto al del boton). Cada foto
              abre un lightbox (#masonryLightbox, mas abajo) al hacer clic;
              para agregar mas fotos, sumalas a imagenes/masonry/ y a ese
              array (ver comentario junto a `behanceGalleryItems`). -->
-        <div class="masonry-list" id="behanceGallery" aria-label="Work gallery"></div>
+        <div class="masonry-list" id="behanceGallery" role="group" aria-label="Work gallery"></div>
         <div class="lightbox" id="masonryLightbox" aria-hidden="true">
           <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">‹</button>
           <img class="lightbox__img" alt="" />
           <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">›</button>
           <button class="lightbox__close" type="button" aria-label="Close">×</button>
         </div>
-        <a class="specular-button specular-button--lg behance__btn" data-behance-fila
-           href="https://www.behance.net/santiagenciso1" target="_blank" rel="noopener"
-           data-specular-button>
-          <span class="specular-button__fx" aria-hidden="true"></span>
-          <span class="specular-button__label">See Behance <span class="arrow">→</span></span>
-        </a>
+        <a class="enlace" href="https://www.behance.net/santiagenciso1" target="_blank" rel="noopener"
+           data-behance-fila data-es="Ver más en Behance">See more on Behance</a>
       </section>
 
-      </div><!-- /vistaPersonal -->
-
       <!-- ================================================================
-           VISTA BUSINESS: menu de trabajos para empresas y negocios.
-           >>> Los PROYECTOS no se editan aqui: en proyectos.js, pon
-               negocio: true  en cada proyecto que deba aparecer.
-           ================================================================ -->
-      <div id="vistaNegocio" class="negocio" hidden>
-        <header class="negocio__head">
-          <h1 class="home__word">BY KNOX</h1>
-          <p class="home__name">For companies and businesses</p>
-        </header>
-        <nav aria-label="Business projects">
-          <ul class="negocio__lista" id="negocioLista"></ul>
-        </nav>
-        <section class="negocio__servicios" aria-labelledby="negocioServicios">
-          <h2 id="negocioServicios">What I can do for your business</h2>
-          <ul>
-            <li>Creative direction</li>
-            <li>Graphic design</li>
-            <li>Audiovisual</li>
-            <li>Photography</li>
-            <li>Editorial</li>
-            <li>Industrial design</li>
-          </ul>
-        </section>
-      </div>
-
-      <!-- ================================================================
-           (El cierre es el mismo para las dos vistas, Personal y Business.)
            CIERRE (footer): el "siguiente paso" del visitante interesado.
            >>> Los TEXTOS se editan aqui mismo. Cada fila con
            data-cierre-fila se revela en cascada al llegar con el scroll.
@@ -1491,17 +759,14 @@
       <footer class="cierre" id="cierre" data-color="arena">
         <p class="status" data-cierre-fila>
           <span class="status__dot" aria-hidden="true"></span>
-          Available for projects — Bogotá / remote
+          <span data-es="Disponible para proyectos, en Bogotá o remoto">Available for projects, in Bogotá or remote</span>
         </p>
         <!-- >>> EL PASO FINAL: la fila que lleva a contacto. Es el objetivo
              de toda la home; si se toca, no quitarle tamaño ni sacarla del
              ancho completo. -->
         <a class="cierre__cta" href="contacto.html" data-cierre-fila>
-          <span class="line"><span>Let's talk <span class="arrow" aria-hidden="true">→</span></span></span>
+          <span class="line"><span><span data-es="Hablemos">Let's talk</span> <span class="arrow" aria-hidden="true">→</span></span></span>
         </a>
-        <p class="cierre__servicios" data-cierre-fila>
-          Creative direction · Graphic design · Audiovisual · Photography · Editorial · Industrial design
-        </p>
         <p class="cierre__datos" data-cierre-fila>
           <a href="mailto:sencisoballesta@gmail.com">sencisoballesta@gmail.com</a>
           <span aria-hidden="true">·</span>
@@ -1519,17 +784,17 @@
           <ol class="menu-panel__list">
             <li class="menu-panel__item">
               <a class="menu-panel__link is-active" href="index.html#main">
-                <span class="line"><span><span class="menu-panel__num">01</span>Home</span></span>
+                <span class="line"><span><span class="menu-panel__num">01</span><span data-es="Inicio">Home</span></span></span>
               </a>
             </li>
             <li class="menu-panel__item">
               <a class="menu-panel__link" href="trabajos.html">
-                <span class="line"><span><span class="menu-panel__num">02</span>Work</span></span>
+                <span class="line"><span><span class="menu-panel__num">02</span><span data-es="Proyectos">Work</span></span></span>
               </a>
             </li>
             <li class="menu-panel__item">
               <a class="menu-panel__link" href="contacto.html">
-                <span class="line"><span><span class="menu-panel__num">03</span>Contact</span></span>
+                <span class="line"><span><span class="menu-panel__num">03</span><span data-es="Contacto">Contact</span></span></span>
               </a>
             </li>
           </ol>
@@ -1541,14 +806,10 @@
       </div>
     </div>
 
-    <!-- Lentes del vidrio: los filtros los arma el script "VIDRIO". -->
-    <svg id="vidrioLentes" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"></svg>
-
-    <!-- Librerias locales (funcionan sin internet) -->
     <script src="./lib/lottie.min.js"></script>
     <script src="./lib/gsap.min.js"></script>
-    <script src="./menu.js"></script>
     <script src="./proyectos.js"></script>
+    <script src="./sitio.js"></script>
 
     <!-- Animacion del conejo incrustada -->
     <script>
@@ -1563,7 +824,7 @@
 
       // Si volvemos desde una subpagina (index.html#main) saltamos el conejo
       // y vamos directo a la home.
-      if (location.hash === '#main' || location.hash === '#business') {
+      if (location.hash === '#main') {
         irAlMenu();
       } else {
         reproducirIntro();
@@ -1574,7 +835,7 @@
       // a una subpagina y despues le da "atras" del navegador, vuelve aqui
       // con #main ya puesto y no se repite el conejo.
       function marcarHashMain() {
-        if (location.hash !== '#main' && location.hash !== '#business') {
+        if (location.hash !== '#main') {
           history.replaceState(null, '', location.pathname + '#main');
         }
       }
@@ -1585,24 +846,25 @@
         home.style.display = 'block';
         marcarHashMain();
         gsap.set('.home__word, .home__name', { opacity: 1, y: 0 });
-        gsap.set('.menu-toggle, .selector', { opacity: 1, y: 0 });
+        gsap.set('.menu-toggle, .barra, .idioma', { opacity: 1, y: 0 });
         gsap.set('.hero__cover', { opacity: 1 });
         actualizarHero();
       }
 
-      // Animacion de entrada de la home (estilo NEXOLA).
-      function animarHome() {
+      // Animacion de entrada de la home (estilo NEXOLA). Con la linea, la foto ya
+      // esta puesta: la destapa ella.
+      function animarHome(conLinea) {
         gsap.set('.home__word', { y: 40, opacity: 0 });
         gsap.set('.home__name', { y: 24, opacity: 0 });
-        gsap.set('.menu-toggle, .selector', { y: 12, opacity: 0 });
-        gsap.set('.hero__cover', { opacity: 0 });
-        gsap.timeline({ delay: 0.15 })
+        gsap.set('.menu-toggle, .barra, .idioma', { y: 12, opacity: 0 });
+        gsap.set('.hero__cover', { opacity: conLinea ? 1 : 0 });
+        gsap.timeline({ delay: conLinea ? 0.65 : 0.15 })
           // 1) El wordmark BY KNOX sube y aparece.
           .to('.home__word', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' })
           // 1b) Debajo, el nombre de quien es KNOX, con la misma entrada.
           .to('.home__name', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, '-=0.6')
-          // 2) El boton de menu y el selector aparecen.
-          .to('.menu-toggle, .selector', { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.5')
+          // 2) El boton de menu y la franja aparecen.
+          .to('.menu-toggle, .barra, .idioma', { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.5')
           // 3) La foto de portada aparece.
           .to('.hero__cover', { opacity: 1, duration: 1.1, ease: 'power2.out' }, '-=0.7');
       }
@@ -1728,11 +990,9 @@
           pendiente = false;
           if (!home.offsetParent) return;
           var y = window.scrollY;
-          // La vista Business va entera en arena, sin cambio de color.
-          var enNegocio = home.getAttribute('data-vista') === 'negocio';
-          var nombre = enNegocio ? 'arena' : secciones[0].nombre;
+          var nombre = secciones[0].nombre;
           var rgb = PALETA[nombre].rgb;
-          for (var i = 1; i < secciones.length && !enNegocio; i++) {
+          for (var i = 1; i < secciones.length; i++) {
             var s = secciones[i];
             if (s.nombre === secciones[i - 1].nombre) continue; // mismo color: no hay cambio
             var t = (y + altoPantalla * EMPIEZA - s.top) / (altoPantalla * (EMPIEZA - TERMINA));
@@ -1781,272 +1041,12 @@
         remedir();
       })();
 
-      // ====== SELECTOR: vista Personal / Business ======
-      // Cambia que vista de la home se ve. La direccion queda en #main o en
-      // #business, asi que se puede compartir el link directo a Business y
-      // el "atras" del navegador vuelve a la vista de la que se salio.
-      (function () {
-        var home = document.getElementById('home');
-        var selector = document.getElementById('selector');
-        var personal = document.getElementById('vistaPersonal');
-        var negocio = document.getElementById('vistaNegocio');
-        var lista = document.getElementById('negocioLista');
-        if (!home || !selector || !personal || !negocio || !lista) return;
-        var gota = selector.querySelector('.selector__gota');
-        var opciones = Array.prototype.slice.call(selector.querySelectorAll('.selector__opcion'));
-        var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // Filas del menu de Business, desde proyectos.js.
-        (window.PROYECTOS || []).filter(function (p) { return p.negocio; }).forEach(function (p) {
-          var li = document.createElement('li');
-          var a = document.createElement('a');
-          a.className = 'negocio__fila';
-          a.href = 'trabajos-' + p.categoria + '.html#' + p.id;
-          [['negocio__nombre', p.nombre], ['negocio__tipo', p.tipo], ['negocio__flecha', '→']].forEach(function (par) {
-            var span = document.createElement('span');
-            span.className = par[0];
-            span.textContent = par[1];
-            if (par[1] === '→') span.setAttribute('aria-hidden', 'true');
-            a.appendChild(span);
-          });
-          li.appendChild(a);
-          lista.appendChild(li);
-        });
-
-        function vistaDelHash() { return location.hash === '#business' ? 'negocio' : 'personal'; }
-
-        // Lleva la gota a la opcion elegida; animada, se estira hacia alla.
-        function moverGota(animar) {
-          var op = selector.querySelector('[aria-pressed="true"]');
-          if (!op.offsetWidth) return; // la home sigue oculta (conejo)
-          var x = op.offsetLeft;
-          var ancho = op.offsetWidth;
-          gsap.killTweensOf(gota);
-          gota.classList.remove('is-viva');
-          if (!animar || menosMovimiento) { gsap.set(gota, { x: x, width: ancho, scaleX: 1, scaleY: 1 }); return; }
-          // Se levanta (crece y se vuelve vidrio), viaja estirada y se
-          // asienta con un rebote corto.
-          gota.classList.add('is-viva');
-          gsap.timeline()
-            .to(gota, { scaleX: 1.14, scaleY: 1.24, duration: 0.18, ease: 'power2.out' }, 0)
-            .to(gota, { x: x, width: ancho, duration: 0.55, ease: 'back.out(1.25)' }, 0.06)
-            .to(gota, { scaleX: 1.24, scaleY: 1.1, duration: 0.14, ease: 'sine.inOut' }, 0.16)
-            .call(function () { gota.classList.remove('is-viva'); }, null, 0.4)
-            .to(gota, { scaleX: 1, scaleY: 1, duration: 0.75, ease: 'elastic.out(1, 0.55)' }, 0.32);
-        }
-
-        var limpiar = 0;
-        function mostrar(vista, animar) {
-          if (home.getAttribute('data-vista') === vista) return;
-          var esNegocio = vista === 'negocio';
-          if (animar) {
-            document.documentElement.classList.add('cambia-vista'); // funde el fondo
-            clearTimeout(limpiar);
-            limpiar = setTimeout(function () { document.documentElement.classList.remove('cambia-vista'); }, 700);
-          }
-          home.setAttribute('data-vista', vista);
-          personal.hidden = esNegocio;
-          negocio.hidden = !esNegocio;
-          opciones.forEach(function (o) {
-            o.setAttribute('aria-pressed', String(o.getAttribute('data-vista') === vista));
-          });
-          moverGota(animar);
-          window.scrollTo(0, 0);
-          actualizarHero();
-          window.dispatchEvent(new Event('resize')); // color, franjas y galeria se vuelven a medir
-          if (animar && !menosMovimiento && esNegocio) {
-            gsap.fromTo(lista.children, { opacity: 0, y: 36 },
-              { opacity: 1, y: 0, duration: 0.8, ease: 'power4.out', stagger: 0.07, clearProps: 'opacity,transform' });
-          }
-        }
-
-        function elegir(vista) {
-          history.replaceState(null, '', vista === 'negocio' ? '#business' : '#main');
-          mostrar(vista, true);
-        }
-        opciones.forEach(function (o) {
-          o.addEventListener('click', function () {
-            if (arrastro) return; // ese clic es el final de un arrastre
-            elegir(o.getAttribute('data-vista'));
-          });
-        });
-
-        // Slider: la gota se puede arrastrar; al soltarla cae en la opcion
-        // mas cercana. Un toque sin mover sigue siendo un clic normal.
-        var agarre = null;
-        var arrastro = false;
-        selector.addEventListener('pointerdown', function (e) {
-          if (e.button) return;
-          arrastro = false;
-          agarre = { id: e.pointerId, desde: e.clientX, gota: Number(gsap.getProperty(gota, 'x')) };
-        });
-        selector.addEventListener('pointermove', function (e) {
-          if (!agarre || e.pointerId !== agarre.id) return;
-          var delta = e.clientX - agarre.desde;
-          if (!arrastro) {
-            if (Math.abs(delta) < 5) return;
-            arrastro = true;
-            selector.setPointerCapture(e.pointerId);
-            gsap.killTweensOf(gota);
-            gota.classList.add('is-viva');
-            if (!menosMovimiento) gsap.to(gota, { scaleX: 1.08, scaleY: 1.2, duration: 0.25, ease: 'power2.out' });
-          }
-          var x = Math.max(opciones[0].offsetLeft, Math.min(opciones[1].offsetLeft, agarre.gota + delta));
-          gsap.set(gota, { x: x });
-        });
-        function soltar(e) {
-          if (!agarre || e.pointerId !== agarre.id) return;
-          agarre = null;
-          if (!arrastro) return;
-          var medio = (opciones[0].offsetLeft + opciones[1].offsetLeft) / 2;
-          var destino = opciones[Number(gsap.getProperty(gota, 'x')) > medio ? 1 : 0].getAttribute('data-vista');
-          if (e.type === 'pointercancel' || destino === home.getAttribute('data-vista')) moverGota(true);
-          else elegir(destino);
-          setTimeout(function () { arrastro = false; }, 0); // despues del clic que dispara soltar
-        }
-        selector.addEventListener('pointerup', soltar);
-        selector.addEventListener('pointercancel', soltar);
-        // "Home" en el menu lateral lleva a #main: vuelve a Personal y cierra.
-        window.addEventListener('hashchange', function () {
-          mostrar(vistaDelHash(), true);
-          var boton = document.getElementById('menuToggle');
-          if (boton && boton.getAttribute('aria-expanded') === 'true') boton.click();
-        });
-
-        // El tamaño real solo existe cuando la home deja de estar oculta.
-        if (typeof ResizeObserver !== 'undefined') {
-          new ResizeObserver(function () { moverGota(false); }).observe(selector);
-        }
-        mostrar(vistaDelHash(), false);
-      })();
-
-      // ====== VIDRIO: refraccion, separacion de color y luz del filo ======
-      // Cada pieza .vidrio recibe su propia lente, del tamaño exacto que
-      // tiene en pantalla. La curva se calcula como en un vidrio real: un
-      // bisel convexo que dobla la luz segun la ley de Snell (indice 1.5),
-      // fuerte en el borde y nada en el centro. Rojo, verde y azul se doblan
-      // un poco distinto: de ahi sale el destello de color del filo.
-      (function () {
-        var piezas = Array.prototype.slice.call(document.querySelectorAll('.vidrio'));
-        var lentes = document.getElementById('vidrioLentes');
-        if (!piezas.length || !lentes) return;
-
-        // >>> EDITA AQUI el caracter del vidrio.
-        var INDICE = 1.5;    // cuanto dobla la luz (1 = nada, 1.5 = vidrio)
-        var BISEL = 15;      // ancho del borde curvo, en px
-        var GROSOR = 26;     // mas grueso = dobla mas
-        var COLOR = 0.07;    // separacion de color en el borde (0 = sin color)
-        var DESENFOQUE = 1.2; // px; poco, para que se note la curva
-
-        // Desplazamiento (px) a cada distancia del borde, 0 = borde.
-        function perfil() {
-          var tabla = [];
-          for (var i = 0; i <= 64; i++) {
-            var t = Math.min(0.999, Math.max(0.004, i / 64));
-            var resto = 1 - Math.pow(1 - t, 4);
-            var alto = Math.pow(resto, 0.25);
-            var pendiente = Math.pow(1 - t, 3) * Math.pow(resto, -0.75) * (GROSOR / BISEL);
-            var entra = Math.atan(pendiente);
-            var sale = Math.asin(Math.sin(entra) / INDICE);
-            tabla.push(Math.tan(entra - sale) * (alto * GROSOR + 6));
-          }
-          return tabla;
-        }
-        var curva = perfil();
-        var tope = Math.max.apply(null, curva);
-
-        function lente(pieza, n) {
-          var w = pieza.offsetWidth;
-          var h = pieza.offsetHeight;
-          if (!w || !h) return; // la home sigue oculta (conejo)
-          var medida = w + 'x' + h;
-          if (pieza.getAttribute('data-lente') === medida) return;
-          pieza.setAttribute('data-lente', medida);
-
-          var D = 2; // el doble de puntos: curva limpia en pantallas retina
-          var lienzo = document.createElement('canvas');
-          lienzo.width = w * D;
-          lienzo.height = h * D;
-          var ctx = lienzo.getContext('2d');
-          var datos = ctx.createImageData(w * D, h * D);
-          var radio = h / 2;
-          for (var y = 0; y < h * D; y++) {
-            for (var x = 0; x < w * D; x++) {
-              var px = (x + 0.5) / D;
-              var py = (y + 0.5) / D;
-              var dx = px - Math.max(radio, Math.min(w - radio, px)); // desde el eje de la capsula
-              var dy = py - radio;
-              var d = Math.sqrt(dx * dx + dy * dy) || 1;
-              var t = Math.max(0, radio - d) / BISEL;
-              var fuerza = t >= 1 ? 0 : curva[Math.round(t * 64)] / tope;
-              var i = (y * w * D + x) * 4;
-              datos.data[i] = 127.5 - (dx / d) * fuerza * 127;
-              datos.data[i + 1] = 127.5 - (dy / d) * fuerza * 127;
-              datos.data[i + 2] = 128;
-              datos.data[i + 3] = 255;
-            }
-          }
-          ctx.putImageData(datos, 0, 0);
-
-          var id = 'lente' + n + '-' + medida; // id nuevo por medida: evita el filtro en cache
-          var canal = function (nombre, factor, matriz) {
-            return '<feDisplacementMap in="SourceGraphic" in2="mapa" scale="' + (tope * 2 * factor).toFixed(2) +
-              '" xChannelSelector="R" yChannelSelector="G" result="d' + nombre + '"/>' +
-              '<feColorMatrix in="d' + nombre + '" values="' + matriz + ' 0 0 0 1 0" result="' + nombre + '"/>';
-          };
-          var viejo = lentes.querySelector('[data-n="' + n + '"]');
-          if (viejo) viejo.remove();
-          lentes.insertAdjacentHTML('beforeend',
-            '<filter id="' + id + '" data-n="' + n + '" filterUnits="userSpaceOnUse" x="0" y="0" width="' + w + '" height="' + h +
-            '" color-interpolation-filters="sRGB">' +
-            '<feImage href="' + lienzo.toDataURL() + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="mapa"/>' +
-            canal('r', 1 - COLOR, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0') +
-            canal('g', 1, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0') +
-            canal('b', 1 + COLOR, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0') +
-            '<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>' +
-            '</filter>');
-          pieza.style.setProperty('--optica', 'url(#' + id + ') blur(' + DESENFOQUE + 'px)');
-        }
-
-        // Solo Chrome/Edge aceptan filtros SVG en backdrop-filter; los demas
-        // se quedan con el vidrio esmerilado del CSS.
-        if (window.chrome && typeof ResizeObserver !== 'undefined') {
-          piezas.forEach(function (pieza, n) {
-            new ResizeObserver(function () { lente(pieza, n); }).observe(pieza);
-          });
-        }
-
-        // La luz del filo mira hacia el cursor, y el brillo interior lo sigue.
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          var cursor = null;
-          window.addEventListener('pointermove', function (e) {
-            if (!cursor) {
-              requestAnimationFrame(function () {
-                piezas.forEach(function (pieza) {
-                  var c = pieza.getBoundingClientRect();
-                  if (!c.width) return;
-                  var angulo = Math.atan2(cursor.y - (c.top + c.height / 2), cursor.x - (c.left + c.width / 2));
-                  pieza.style.setProperty('--luz', (angulo * 180 / Math.PI + 90).toFixed(1) + 'deg');
-                  pieza.style.setProperty('--mx', (cursor.x - c.left).toFixed(0) + 'px');
-                  pieza.style.setProperty('--my', (cursor.y - c.top).toFixed(0) + 'px');
-                });
-                cursor = null;
-              });
-            }
-            cursor = { x: e.clientX, y: e.clientY };
-          }, { passive: true });
-        }
-      })();
-
       // ====== REVELADO DEL MANIFIESTO ======
       // El titular (envuelto en .line por frase) sube desde abajo al entrar
       // en pantalla, en cascada. Mismo mecanismo GSAP + IntersectionObserver
-      // que el resto del sitio. El flow-menu (Ver trabajos / Contacto) ya no
-      // vive dentro de #intro -- se busca aparte por id y se revela con su
-      // propio observer cuando le toca a el (mas abajo en la pagina).
+      // que el resto del sitio.
       (function () {
         var intro = document.getElementById('intro');
-        var enlaces = document.getElementById('flowMenu');
         if (typeof gsap === 'undefined') return;
         // Respeta a quien pide menos movimiento: mostramos todo sin animar.
         var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2072,27 +1072,6 @@
             io.observe(intro);
           }
         }
-
-        if (enlaces) {
-          if (menosMovimiento) {
-            gsap.set(enlaces, { opacity: 1, y: 0 });
-          } else {
-            gsap.set(enlaces, { opacity: 0, y: 18 });
-            var reproducidoEnlaces = false;
-            var ioEnlaces = new IntersectionObserver(
-              function (entradas) {
-                entradas.forEach(function (e) {
-                  if (!e.isIntersecting || reproducidoEnlaces) return;
-                  reproducidoEnlaces = true;
-                  gsap.to(enlaces, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' });
-                  ioEnlaces.disconnect();
-                });
-              },
-              { threshold: 0.25 }
-            );
-            ioEnlaces.observe(enlaces);
-          }
-        }
       })();
 
       // ====== MANIFIESTO: las palabras se "encienden" con el scroll ======
@@ -2115,7 +1094,7 @@
         // (entra tambien a los <em> y a los .line; los espacios quedan igual).
         function envolverPalabras(nodo) {
           Array.prototype.slice.call(nodo.childNodes).forEach(function (hijo) {
-            if (hijo.nodeType === 1) { envolverPalabras(hijo); return; }
+            if (hijo.nodeType === 1) { if (hijo.className !== 'palabra') envolverPalabras(hijo); return; }
             if (hijo.nodeType !== 3 || !hijo.textContent.trim()) return;
             var trozo = document.createDocumentFragment();
             hijo.textContent.split(/(\s+)/).forEach(function (parte) {
@@ -2129,14 +1108,18 @@
             nodo.replaceChild(trozo, hijo);
           });
         }
-        envolverPalabras(titulo);
-
-        var palabras = Array.prototype.slice.call(titulo.querySelectorAll('.palabra'));
-        var total = palabras.length;
-        if (!total) return;
+        var palabras, total, ultimas;
+        function preparar() {
+          envolverPalabras(titulo);
+          palabras = Array.prototype.slice.call(titulo.querySelectorAll('.palabra'));
+          total = palabras.length;
+          ultimas = [];
+        }
+        preparar();
+        // sitio.js cambia el texto y borra los spans: se vuelven a armar.
+        document.addEventListener('idioma', function () { preparar(); remedir(); });
         var inicio = 0;
         var fin = 1;
-        var ultimas = [];
         var pendiente = false;
 
         // El encendido empieza cuando el titular asoma al 85% de la pantalla
@@ -2186,164 +1169,6 @@
         remedir();
       })();
 
-      // ====== ROLES: marquee horizontal continuo, velocidad ligada al scroll ======
-      // Inspirado en el componente ScrollVelocity de React Bits que paso el
-      // usuario como referencia, pero implementado distinto a proposito: la
-      // primera version movia cada fila a mano en un loop de scroll leyendo
-      // offsetWidth de cada fila EN CADA FRAME -- eso fuerza un recalculo de
-      // layout constante (forced reflow) y es justo lo que se sentia
-      // "trabado" al hacer scroll. Esta version usa el mismo mecanismo ya
-      // probado del flow-menu (duplicar copias + @keyframes infinite nativo,
-      // que corre en el compositor del navegador) para el movimiento base, y
-      // el scroll SOLO toca playbackRate de esas animaciones -- cero
-      // lecturas de layout en el loop.
-      (function () {
-        var seccion = document.getElementById('roles');
-        if (!seccion) return;
-        var filas = Array.prototype.slice.call(seccion.querySelectorAll('[data-roles-row]'));
-        if (!filas.length) return;
-        var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // Entrada: cada franja se destapa de abajo hacia arriba (clip-path)
-        // mientras sube un poco, en cascada -- igual que las lineas del hero
-        // de russellnumo.nl. El estado oculto inicial lo pone el JS mismo
-        // (nunca el CSS): si el script no llega a correr, las franjas se ven
-        // completas de una vez en vez de quedar invisibles para siempre.
-        if (!menosMovimiento && typeof gsap !== 'undefined') {
-          gsap.set(filas, { clipPath: 'inset(100% 0% 0% 0%)', y: 40 });
-          var io = new IntersectionObserver(
-            function (entradas) {
-              entradas.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                gsap.to(filas, {
-                  clipPath: 'inset(0% 0% 0% 0%)',
-                  y: 0,
-                  duration: 0.9,
-                  ease: 'power4.out',
-                  stagger: 0.12,
-                  onComplete: function () { gsap.set(filas, { clearProps: 'clipPath,transform' }); },
-                });
-                io.disconnect();
-              });
-            },
-            { threshold: 0.2 }
-          );
-          io.observe(seccion);
-        }
-
-        if (menosMovimiento) return; // una sola copia por fila, centrada y quieta (CSS)
-
-        seccion.classList.add('is-animated');
-
-        var DURACION_BASE = 16;  // segundos por vuelta completa, en reposo
-        var SUAVIZADO = 0.1;     // que tan rapido "atrapa" la velocidad real del scroll
-        var SCROLL_REF = 1400;   // px/s de scroll que cuentan como referencia
-        var IMPULSO_MAX = 4;     // cuanto puede llegar a multiplicar la velocidad esa referencia
-        var LENTO_HOVER = 0.12;  // fraccion de la velocidad con el cursor encima de una franja
-
-        function lerp(a, b, t) { return a + (b - a) * t; }
-
-        // Direccion de cada fila (par/impar) ya la resuelve el CSS
-        // (animation-direction: reverse por nth-child) -- aqui solo hay que
-        // medir cuanto mide una copia del texto para que el loop sea
-        // perfecto, sin costuras.
-        var pistas = filas.map(function (fila) {
-          var track = fila.querySelector('[data-roles-track]');
-          var original = track.querySelector('.roles__text');
-
-          function medir() {
-            var anchoParte = original.offsetWidth;
-            if (!anchoParte) return;
-            var necesarias = Math.max(4, Math.ceil((fila.offsetWidth * 2.5) / anchoParte) + 2);
-            var actuales = track.querySelectorAll('.roles__text').length;
-            for (var n = actuales; n < necesarias; n++) {
-              var copia = original.cloneNode(true);
-              copia.setAttribute('aria-hidden', 'true'); // solo la original es contenido real
-              track.appendChild(copia);
-            }
-            while (track.querySelectorAll('.roles__text').length > necesarias) {
-              track.removeChild(track.lastElementChild);
-            }
-            track.style.setProperty('--part-width', anchoParte + 'px');
-            track.style.setProperty('--marquee-duration', DURACION_BASE + 's');
-          }
-          medir();
-
-          var pista = { track: track, medir: medir, animacion: null, encima: false, frenoHover: 1 };
-          // Con el cursor encima, la franja casi se detiene para poder leerla
-          // (como en la referencia); al salir recupera su velocidad.
-          fila.addEventListener('mouseenter', function () { pista.encima = true; });
-          fila.addEventListener('mouseleave', function () { pista.encima = false; });
-          return pista;
-        });
-
-        // Recalcula si cambia el ancho de la ventana, y tambien cuando
-        // terminen de cargar las fuentes (Roboto Flex es font-display:swap;
-        // si se mide antes con la fuente de respaldo, la fila queda con
-        // menos copias de las que necesita y aparecen huecos al girar).
-        window.addEventListener('resize', function () {
-          pistas.forEach(function (p) { p.medir(); });
-        });
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(function () {
-            pistas.forEach(function (p) { p.medir(); });
-          });
-        }
-        // #home arranca en display:none mientras corre el conejo (ver
-        // "FLOWING MENU" mas abajo) -- este script corre ANTES de que se
-        // muestre, asi que la primera medicion de arriba da anchoParte 0 y
-        // medir() se sale sin fijar --part-width (por eso no se movia nada:
-        // el keyframe quedaba animando hacia translateX(0px)). Igual que ya
-        // hace el flow-menu, se observa #home con ResizeObserver para volver
-        // a medir en el momento exacto en que deja de estar oculto.
-        if (typeof ResizeObserver !== 'undefined') {
-          var home = document.getElementById('home');
-          if (home) {
-            new ResizeObserver(function () {
-              pistas.forEach(function (p) { p.medir(); });
-            }).observe(home);
-          }
-        }
-
-        var direccionGlobal = 1;
-        var velocidadSuave = 0;
-        var ultimoScrollY = window.scrollY;
-        var ultimoTiempo = performance.now();
-
-        function frame() {
-          var ahora = performance.now();
-          var dt = Math.min((ahora - ultimoTiempo) / 1000, 0.05);
-          ultimoTiempo = ahora;
-
-          var deltaScroll = window.scrollY - ultimoScrollY;
-          ultimoScrollY = window.scrollY;
-          var velocidadInstante = dt > 0 ? deltaScroll / dt : 0; // px/s: + baja, - sube
-          velocidadSuave = lerp(velocidadSuave, velocidadInstante, SUAVIZADO);
-
-          var impulso = (velocidadSuave / SCROLL_REF) * IMPULSO_MAX;
-          if (impulso > 0) direccionGlobal = 1;
-          else if (impulso < 0) direccionGlobal = -1;
-
-          // Multiplicador unico para las 3 filas: como cada una ya arranca
-          // en su propia direccion via CSS, aplicar el mismo factor a todas
-          // conserva la alternancia y ademas invierte a todas juntas cuando
-          // cambia la direccion del scroll.
-          var factor = direccionGlobal * (1 + Math.abs(impulso));
-
-          pistas.forEach(function (p) {
-            if (!p.animacion) {
-              var anims = p.track.getAnimations ? p.track.getAnimations() : [];
-              p.animacion = anims[0] || null;
-            }
-            p.frenoHover = lerp(p.frenoHover, p.encima ? LENTO_HOVER : 1, 0.08);
-            if (p.animacion) p.animacion.playbackRate = factor * p.frenoHover;
-          });
-
-          requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-      })();
-
       // ====== REVELADO DEL CIERRE (footer) ======
       // Cada fila del footer sube y aparece en cascada al entrar en pantalla
       // (mismo patron GSAP + IntersectionObserver del manifiesto).
@@ -2381,137 +1206,9 @@
         io.observe(cierre);
       })();
 
-      // ====== FLOWING MENU: fila a todo el ancho + marquee al pasar el cursor ======
-      // 1) Ancho completo: rompe el max-width:1000px + padding de .intro
-      //    midiendo el offset real contra el viewport (un calc(50% - 50vw)
-      //    en CSS no da exacto porque .intro tiene padding). Corre siempre,
-      //    en todos los dispositivos.
-      // 2) Efecto marquee al pasar el cursor: por fila, una franja clara
-      //    sube (o baja) desde el borde mas cercano y el texto se desplaza
-      //    en loop horizontal infinito (GSAP). Solo con puntero fino y sin
-      //    "menos movimiento"; en tactil o reduced-motion las filas quedan
-      //    estaticas (igual de anchas y clicables, solo sin el efecto).
-      (function () {
-        var flowMenu = document.getElementById('flowMenu');
-        var home = document.getElementById('home');
-        if (!flowMenu || !home) return;
-
-        // Refrescos que dependen del ancho de cada fila (repeticiones del
-        // marquee): se registran mas abajo y se llaman DESPUES de fijar el
-        // ancho completo, nunca antes (si no, calculan contra el ancho viejo
-        // y angosto, y el marquee queda con muy pocas copias / se ve fijo).
-        var refrescosDependientesDelAncho = [];
-
-        function ajustarAnchoCompleto() {
-          // Mientras #home sigue "display:none" (se ve el conejo) esto mide
-          // todo en cero; se ignora y se reintenta cuando #home se muestre.
-          if (!flowMenu.offsetParent) return;
-          flowMenu.style.width = '';
-          flowMenu.style.marginLeft = '';
-          var offset = flowMenu.getBoundingClientRect().left;
-          // clientWidth (no innerWidth): innerWidth incluye el ancho de la
-          // scrollbar vertical: usarlo como ancho de la fila la hacia mas
-          // ancha que el area visible real y generaba scroll horizontal.
-          flowMenu.style.width = document.documentElement.clientWidth + 'px';
-          flowMenu.style.marginLeft = (-offset) + 'px';
-        }
-
-        function refrescarTodo() {
-          ajustarAnchoCompleto();
-          refrescosDependientesDelAncho.forEach(function (fn) { fn(); });
-        }
-
-        refrescarTodo();
-        window.addEventListener('resize', refrescarTodo);
-        // #home pasa de display:none a block cuando termina el conejo (o de
-        // entrada, si venimos con #main): ese cambio no dispara "resize",
-        // asi que se observa directamente para recalcular en ese momento.
-        if (typeof ResizeObserver !== 'undefined') {
-          new ResizeObserver(refrescarTodo).observe(home);
-        }
-
-        if (typeof gsap === 'undefined') return;
-
-        // Oculta las franjas via GSAP desde el arranque (no por CSS): asi
-        // GSAP es dueño del transform desde el inicio y no "dobla" el
-        // desplazamiento al mezclarlo despues con un transform de CSS.
-        var marquees = flowMenu.querySelectorAll('[data-flow-marquee]');
-        gsap.set(marquees, { yPercent: 101 });
-
-        var tienePuntero = window.matchMedia('(pointer: fine)').matches;
-        var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!tienePuntero || menosMovimiento) return;
-
-        var VELOCIDAD = 15; // segundos que tarda en pasar un ancho de texto
-
-        flowMenu.querySelectorAll('[data-flow-item]').forEach(function (item) {
-          var marquee = item.querySelector('[data-flow-marquee]');
-          var inner = item.querySelector('[data-flow-inner]');
-          var parteOriginal = inner.querySelector('.flow-menu__marquee-part');
-
-          // Duplica la parte original hasta cubrir ~2x el ancho de la fila,
-          // para que el loop nunca deje un hueco (mismo criterio que el
-          // componente de referencia, adaptado sin React).
-          function calcularRepeticiones() {
-            var anchoParte = parteOriginal.offsetWidth;
-            if (!anchoParte) return;
-            var necesarias = Math.ceil((item.offsetWidth * 2) / anchoParte) + 2;
-            necesarias = Math.max(4, necesarias);
-
-            var actuales = inner.querySelectorAll('.flow-menu__marquee-part').length;
-            for (var i = actuales; i < necesarias; i++) {
-              inner.appendChild(parteOriginal.cloneNode(true));
-            }
-            while (inner.querySelectorAll('.flow-menu__marquee-part').length > necesarias) {
-              inner.removeChild(inner.lastElementChild);
-            }
-          }
-
-          // El scroll horizontal lo mueve una animacion CSS (@keyframes
-          // flow-menu-marquee, infinite): solo hay que decirle cuanto mide
-          // una "parte" (--part-width) y a que velocidad. Al no depender de
-          // un tween de JS que se mata y recrea en cada resize/observer, no
-          // se puede quedar "pegada" a medio loop: la animacion nativa del
-          // navegador sigue corriendo sola para siempre.
-          function iniciarScroll() {
-            var anchoParte = parteOriginal.offsetWidth;
-            inner.style.setProperty('--part-width', anchoParte + 'px');
-            inner.style.setProperty('--marquee-duration', VELOCIDAD + 's');
-          }
-
-          refrescosDependientesDelAncho.push(function () {
-            calcularRepeticiones();
-            iniciarScroll();
-          });
-
-          function bordeCercano(clientY) {
-            var r = item.getBoundingClientRect();
-            var y = clientY - r.top;
-            return y < r.height / 2 ? 'top' : 'bottom';
-          }
-
-          item.addEventListener('mouseenter', function (e) {
-            var borde = bordeCercano(e.clientY);
-            gsap.timeline({ defaults: { duration: 0.6, ease: 'expo.out' } })
-              .set(marquee, { yPercent: borde === 'top' ? -101 : 101 }, 0)
-              .to(marquee, { yPercent: 0 }, 0);
-          });
-          item.addEventListener('mouseleave', function (e) {
-            var borde = bordeCercano(e.clientY);
-            gsap.to(marquee, { yPercent: borde === 'top' ? -101 : 101, duration: 0.6, ease: 'expo.out' });
-          });
-        });
-
-        // Los items se registraron DESPUES del primer refrescarTodo() de
-        // arriba (que corrio antes de que existiera este forEach), asi que
-        // se llama una vez mas ahora para que el marquee nazca ya con el
-        // ancho final.
-        refrescarTodo();
-      })();
-
       // ====== REVELADO DE "BEHANCE" ======
       // Mismo patron GSAP + IntersectionObserver que el Cierre: cada fila
-      // (eyebrow, titulo, boton) sube y aparece en cascada al llegar con
+      // (titulo, galeria, enlace) sube y aparece en cascada al llegar con
       // el scroll.
       (function () {
         var behance = document.getElementById('behance');
@@ -2576,6 +1273,7 @@
           },
           onComplete: function () {
             loader.textContent = '100%';
+            if (window.companero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { entrarConLinea(); return; }
             // El contador y la nota se desvanecen junto con el conejo.
             gsap.to([loader, nota], { opacity: 0, duration: 0.5, ease: 'power2.in', delay: 0.35 });
             // El conejo se desvanece...
@@ -2599,6 +1297,7 @@
                 marcarHashMain();
                 animarHome();
                 actualizarHero();
+                if (window.companero) companero.llegar();
               },
             });
           },
@@ -2609,225 +1308,54 @@
           // 2) Se mantiene grande mientras PARPADEA.
           //    (1.5s: tiempo justo para leer la nota de abajo.)
           .to(bunny, { scale: 1.3, duration: 1.5 })
-          // 3) Despues del parpadeo se hace CHIQUITO.
-          .to(bunny, { scale: 0.8, duration: 0.6, ease: 'power2.inOut' });
+          // 3) Despues del parpadeo se hace CHIQUITO: del tamaño del acompanante.
+          .to(bunny, { scale: medidaKnox().escala, duration: 0.5, ease: 'power2.inOut' });
       }
-    </script>
 
-    <!-- ============================================================
-         BOTON "SPECULAR" (Behance): brillo WebGL que recorre el borde
-         y sigue el cursor. Puerto a JS vanilla del componente
-         SpecularButton (React Bits) -- sin React, sin build. La libreria
-         WebGL es lib/ogl.min.js (ogl, solo Renderer/Program/Mesh/
-         Triangle/Color, empaquetada con esbuild).
-         Si el navegador no tiene WebGL2 o se pidio menos movimiento,
-         el boton se queda con su estilo (glass + borde), sin el brillo.
-         ============================================================ -->
-    <script type="module">
-      import { Renderer, Program, Mesh, Triangle, Color } from './lib/ogl.min.js';
+      // Donde queda y cuanto mide el conejo de la animacion cuando es igual de
+      // grande que el acompanante (sitio.js). El dibujo es el mismo: 1 unidad
+      // de sitio.js son 2.2286 del Lottie.
+      function medidaKnox() {
+        var ancho = document.querySelector('.companero').offsetWidth;
+        var s = Math.min(bunny.clientWidth / 3840, bunny.clientHeight / 2160);
+        var escala = ancho / (489 * 2.2286 * s);
+        return {
+          escala: escala,
+          w: ancho,
+          x: bunny.offsetLeft + bunny.clientWidth / 2 - 1.1 * s * escala,
+          y: launch.getBoundingClientRect().top + bunny.offsetTop + bunny.clientHeight / 2 + 367.7 * s * escala,
+        };
+      }
 
-      var PAD = 20;
-      var VERT = `#version 300 es
-in vec2 position;
-void main() {
-  gl_Position = vec4(position, 0.0, 1.0);
-}
-`;
-      var FRAG = `#version 300 es
-precision highp float;
-
-uniform vec2 uCenter;
-uniform vec2 uHalfSize;
-uniform float uRadius;
-uniform float uAngle;
-uniform float uPx;
-uniform vec3 uLineColor;
-uniform vec3 uBaseColor;
-uniform float uIntensity;
-uniform float uShineSize;
-uniform float uShineFade;
-uniform float uThickness;
-uniform float uBaseWidth;
-
-out vec4 fragColor;
-
-float sdRoundedRect(vec2 p, vec2 b, float r) {
-  vec2 q = abs(p) - b + r;
-  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-}
-
-float shapeSDF(vec2 p) { return sdRoundedRect(p, uHalfSize, uRadius); }
-
-float gaussianLine(float d, float sigma) {
-  float x = d / (sigma + 1e-6);
-  float k = mix(1.0, 1.6, smoothstep(0.0, 1.5, x));
-  return exp(-k * x * x);
-}
-
-void main() {
-  vec2 p = gl_FragCoord.xy - uCenter;
-  float d = shapeSDF(p);
-  vec2 L = vec2(cos(uAngle), sin(uAngle));
-
-  float base = (1.0 - smoothstep(0.0, uBaseWidth, abs(d))) * 0.45;
-
-  vec2 nEll = normalize(p / (uHalfSize * uHalfSize) + 1e-6);
-  float phi = acos(clamp(abs(dot(nEll, L)), 0.0, 1.0));
-  float rim = 1.0 - smoothstep(uShineSize - uShineFade, uShineSize + uShineFade + 1e-4, phi);
-  float line = gaussianLine(d, uThickness);
-  float edgeClamp = 1.0 - smoothstep(0.5 * uPx, 3.0 * uPx, abs(d));
-  float hi = line * rim * edgeClamp * uIntensity;
-
-  vec3 col = uBaseColor * base + uLineColor * hi;
-  float a = clamp(base + hi, 0.0, 1.0);
-  fragColor = vec4(col, a);
-}
-`;
-
-      function initSpecularButton(btn, opts) {
-        var fx = btn.querySelector('.specular-button__fx');
-        if (!fx) return;
-
-        var dpr = window.devicePixelRatio || 1;
-        var renderer;
-        try {
-          renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr: dpr });
-        } catch (e) {
-          return; // Sin WebGL2: el boton se queda con su estilo, sin el brillo.
-        }
-        var gl = renderer.gl;
-        gl.clearColor(0, 0, 0, 0);
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-        var geometry = new Triangle(gl);
-        if (geometry.attributes.uv) delete geometry.attributes.uv;
-
-        var program = new Program(gl, {
-          vertex: VERT,
-          fragment: FRAG,
-          uniforms: {
-            uCenter: { value: [0, 0] },
-            uHalfSize: { value: [1, 1] },
-            uRadius: { value: 0 },
-            uAngle: { value: 2.4 },
-            uPx: { value: dpr },
-            uLineColor: { value: [1, 1, 1] },
-            uBaseColor: { value: [0.32, 0.32, 0.32] },
-            uIntensity: { value: 1 },
-            uShineSize: { value: 0.17 },
-            uShineFade: { value: 0.7 },
-            uThickness: { value: 1 },
-            uBaseWidth: { value: dpr },
+      // La linea sube por la pantalla blanca y destapa la pagina. Knox deja de ser
+      // una animacion: pasa a negativo donde lo cruza y sale lanzado.
+      function entrarConLinea() {
+        var p = medidaKnox();
+        var linea = { y: window.innerHeight };
+        home.style.display = 'block';
+        marcarHashMain();
+        animarHome(true);
+        actualizarHero();
+        launch.style.zIndex = 100;
+        // De la animacion solo queda la palabra KNOX; el conejo ya es el otro.
+        bunny.querySelectorAll('svg path').forEach(function (t) {
+          if (t.getBoundingClientRect().top < p.y - 4) t.style.visibility = 'hidden';
+        });
+        companero.esperar(p);
+        gsap.to(linea, {
+          y: 0,
+          duration: 0.95,
+          ease: 'power2.inOut',
+          onUpdate: function () {
+            launch.style.clipPath = 'inset(0 0 ' + (window.innerHeight - linea.y) + 'px 0)';
+            companero.telon(linea.y);
           },
-        });
-
-        var mesh = new Mesh(gl, { geometry: geometry, program: program });
-        fx.appendChild(gl.canvas);
-
-        var sizeRef = { w: 1, h: 1 };
-        function resize() {
-          var rect = btn.getBoundingClientRect();
-          sizeRef.w = rect.width;
-          sizeRef.h = rect.height;
-          renderer.setSize(rect.width + PAD * 2, rect.height + PAD * 2);
-          program.uniforms.uCenter.value = [(PAD + rect.width / 2) * dpr, (PAD + rect.height / 2) * dpr];
-          program.uniforms.uHalfSize.value = [(rect.width / 2) * dpr, (rect.height / 2) * dpr];
-        }
-        var ro = new ResizeObserver(resize);
-        ro.observe(btn);
-        resize();
-
-        // El brillo apunta hacia el cursor (en toda la pagina) y aparece al
-        // acercarse (radio "proximity"); lejos del boton, hace un giro lento.
-        var pointerAngle = null;
-        var proximityT = 0;
-        function onPointerMove(e) {
-          var rect = btn.getBoundingClientRect();
-          var cx = rect.left + rect.width / 2;
-          var cy = rect.top + rect.height / 2;
-          var dx = Math.max(rect.left - e.clientX, 0, e.clientX - rect.right);
-          var dy = Math.max(rect.top - e.clientY, 0, e.clientY - rect.bottom);
-          var dist = Math.hypot(dx, dy);
-          if (dist === 0) {
-            var nx = (e.clientX - cx) / (rect.width / 2);
-            var ny = (cy - e.clientY) / (rect.height / 2);
-            pointerAngle = Math.atan2(2 / rect.height, -2 / rect.width) + nx * 0.3 + ny * 0.15;
-          } else {
-            pointerAngle = Math.atan2(cy - e.clientY, e.clientX - cx);
-          }
-          var t = Math.max(0, 1 - dist / Math.max(opts.proximity, 1));
-          proximityT = t * t * (3 - 2 * t);
-        }
-        window.addEventListener('pointermove', onPointerMove);
-
-        var angle = 2.4;
-        var idleAngle = 2.4;
-        var bright = 0;
-        var last = performance.now();
-        var lineC = new Color();
-        var baseC = new Color();
-        // Tema de la home (lo pone "COLOR POR SECCION"): sobre fondo claro el
-        // brillo va en taupe, porque uno blanco no se veria sobre la arena.
-        var homeTema = document.getElementById('home');
-
-        function update(now) {
-          requestAnimationFrame(update);
-          var dt = Math.min((now - last) / 1000, 0.05);
-          last = now;
-
-          idleAngle += opts.speed * dt;
-          var steer = opts.followMouse && pointerAngle != null && (!opts.autoAnimate || proximityT > 0);
-          var target = steer ? pointerAngle : idleAngle;
-          var diff = ((target - angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-          angle += diff * (1 - Math.exp(-dt * 7));
-
-          var brightTarget = opts.autoAnimate ? 1 : proximityT;
-          bright += (brightTarget - bright) * (1 - Math.exp(-dt * 8));
-
-          var claro = homeTema && homeTema.getAttribute('data-tema') === 'claro';
-          lineC.set(claro ? opts.lineColorClaro : opts.lineColor);
-          baseC.set(claro ? opts.baseColorClaro : opts.baseColor);
-          program.uniforms.uAngle.value = angle;
-          program.uniforms.uRadius.value = Math.min(opts.radius, Math.min(sizeRef.w, sizeRef.h) / 2) * dpr;
-          program.uniforms.uLineColor.value = [lineC.r, lineC.g, lineC.b];
-          program.uniforms.uBaseColor.value = [baseC.r, baseC.g, baseC.b];
-          program.uniforms.uIntensity.value = opts.intensity * bright;
-          program.uniforms.uShineSize.value = (opts.shineSize * Math.PI) / 180;
-          program.uniforms.uShineFade.value = (opts.shineFade * Math.PI) / 180;
-          program.uniforms.uThickness.value = opts.thickness * dpr;
-          renderer.render({ scene: mesh });
-        }
-        requestAnimationFrame(update);
-      }
-
-      var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!menosMovimiento && window.WebGL2RenderingContext) {
-        document.querySelectorAll('[data-specular-button]').forEach(function (btn) {
-          try {
-            initSpecularButton(btn, {
-              radius: 18,
-              lineColor: '#ffffff',
-              baseColor: '#525252',
-              lineColorClaro: '#211B18',
-              baseColorClaro: '#8C7C73',
-              intensity: 1,
-              shineSize: 10,
-              shineFade: 40,
-              thickness: 1,
-              speed: 0.35,
-              followMouse: true,
-              proximity: 260,
-              autoAnimate: true,
-            });
-          } catch (e) {
-            console.error('specular button init failed', e);
-          }
+          onComplete: function () { launch.style.display = 'none'; },
         });
       }
     </script>
 
-    <!-- Script independiente (no depende de ogl ni del boton de arriba):
+    <!-- Script independiente :
          si el brillo WebGL falla por lo que sea, la galeria de abajo
          igual se inicializa. -->
     <script type="module">
@@ -2988,5 +1516,6 @@ void main() {
       var behanceGalleryEl = document.getElementById('behanceGallery');
       if (behanceGalleryEl) initMasonry(behanceGalleryEl, behanceGalleryItems);
     </script>
+    <script src="./mente.js"></script>
   </body>
 </html>

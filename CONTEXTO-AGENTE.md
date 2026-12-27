@@ -1,7 +1,7 @@
 # Contexto para el agente — Portafolio BY KNOX
 
 > Archivo de traspaso. Léelo antes de trabajar en este proyecto para no re-descubrir todo.
-> Última actualización: 2026-09-22.
+> Última actualización: 2026-12-27.
 
 ## Qué es
 
@@ -21,30 +21,15 @@ JavaScript, sin framework ni build. El logo/mascota es un **conejo** (animación
 
 ## Estructura de archivos
 
-- `index.html` — intro del conejo (Lottie) + landing con scroll + manifiesto (incluye
-  el "quién es Knox", ver más abajo) + sección de 3 disciplinas gigantes (`#roles`).
-  El fondo cambia de color por sección al hacer scroll (`data-color`, ver "Quinta
-  pasada"). **Todo el CSS y JS va inline en este archivo** (dentro de `<style>` y `<script>`).
-- ~~`knox.html`~~ — retirada (2026-09-22), ver nota abajo.
-- `trabajos.html` — índice de categorías (Gráfico/Estrategia/Audiovisual, ver nota abajo)
-- `trabajos-grafico.html`, `trabajos-estrategia.html`, `trabajos-audiovisual.html` —
-  **mosaico estilo gilhuybrecht.com** de cada categoría; al hacer clic el proyecto se
-  abre encima (ver "Séptima pasada"). Las arma `mosaico.js` a partir de
-  **`proyectos.js`: ahí vive la información y las fotos de cada proyecto, una sola
-  vez** (instrucciones en su comentario de arriba).
-- `especiferal.html`, `mordiendo.html`, `elsabio.html` — ya no tienen contenido:
-  redirigen a `trabajos-<categoría>.html#<id>` para que los links viejos sigan
-  funcionando. ~~`sidebar.js`~~ retirado.
-- `contacto.html` — contacto (con línea de disponibilidad)
-- `pagina.css` — estilos de las páginas internas (trabajos/contacto/proyectos)
-- `menu.js` — comportamiento del menú lateral (compartido por todas las páginas internas)
-- `_headers` — cabeceras de Cloudflare: seguridad (CSP, nosniff, anti-iframe) + cache
-- `.assetsignore` — qué archivos del repo NO se publican en el sitio
-  (docs internos, graphify-out, CLAUDE.md, CONTEXTO-AGENTE.md, conejo.json)
-- `lib/gsap.min.js`, `lib/lottie.min.js` — librerías locales (funcionan sin internet).
-  **Solo está el core de GSAP** (no ScrollTrigger) → para efectos de scroll usar
-  IntersectionObserver + gsap.to (así se hizo la intro).
-- `foto-portada.jpg` — imagen del hero (las fuentes pesadas están en `.gitignore`).
+La lista está en `README.md`. Lo que hay que saber además:
+
+- **Solo está el core de GSAP** (no ScrollTrigger): para efectos de scroll, IntersectionObserver.
+- `index.html` lleva su CSS y su JS inline. Lo común está en `sitio.css` y `sitio.js`.
+- Los originales y lo retirado están en `PORTAFOLIO-originales`, al lado de esta carpeta. No
+  van al repo: ahí está el teardown de Frontera, con presupuesto y proveedores.
+- **Las pasadas de abajo nombran archivos que ya se unieron** (vigésima pasada): `menu`, `idioma`,
+  `knox`, `franjas` y `companero` son hoy `sitio.js` / `sitio.css`; `barra.css` y `mente.css` están
+  en `sitio.css`; `galopea.css` en `pagina.css`; `galopea-piezas.js` al final de `galopea.js`.
 
 ## Estado actual del trabajo
 
@@ -678,3 +663,167 @@ KNOX, más largo y menos alto".
   alto. Ambos tienen una zona táctil invisible más grande.
 - La gota se arrastra (eventos pointer en el script "SELECTOR") y cae en la más cercana.
 - El wordmark volvió a su sitio, debajo del selector; solo baja una fila en <=640px.
+
+### Decimocuarta pasada: Business es su propia pagina (2026-12-27) — rama `business-landing`
+- `business.html` + `business.css` + `business.js`: landing de negocios (marca, direccion
+  creativa, automatizacion con IA). Espanol en el HTML, ingles en `data-en`; boton ES/EN.
+  Las demos usan datos ficticios y lo dicen en pantalla.
+- `barra.css`: franja Personal / Business compartida con la home. Reemplaza el selector de
+  vidrio; se borraron VIDRIO, SELECTOR y `#vistaNegocio` de `index.html`.
+  `index.html#business` redirige a `business.html`.
+- `trabajos.html` es ahora un indice de franjas (`franjas.js`/`.css`), una por proyecto; las
+  paginas de mosaico siguen y abren cada proyecto. Se borro `.cat-hero`.
+- `barra.js` + `barra.css`: transicion en cortina entre Personal y Business (View
+  Transitions entre paginas; necesita servidor, con file:// no corre).
+- Letra de Business reducida a pedido del usuario; la portada calca el BY KNOX de la home.
+
+### Decimoquinta pasada: LA LINEA en Business (2026-12-27) — rama `business-landing`
+- Idea: una linea separa lo que el cliente ve (arena, arriba: identidad, audiovisual) de lo
+  que no (taupe, abajo: cuentas por pagar + RADIAN, cobranza, validadores, liquidez). Viene
+  de la "linea de visibilidad" del service blueprint. Ordena los servicios para que Knox no
+  se lea como todero.
+- Portada `.linea`: dos capas completas; la de atras se recorta con `--pos` (0 arriba, 0.5
+  mitad, 1 abajo). Se arrastra, se toca o se mueve con flechas, y siempre se acomoda en uno
+  de los tres puntos. El conejo es el tirador: sale del logo (`conejo.json` pasado a SVG) y
+  `business.js` lo clona a la capa de atras en negativo.
+- "Las ideas son de las personas" (`.hilo`): la misma linea contando el proceso; arriba lo
+  que hace una persona, abajo (`li.ia`) lo que hace la maquina. Los pasos se corrigieron en
+  la decimosexta pasada.
+- RADIAN: el texto solo habla de eventos y avisos. Base: art. 34, Resolucion DIAN 000085 de
+  2022. No prometer plazos ni beneficios tributarios sin confirmarlo.
+- Ojo: `.vista` es del visor de proyectos en `pagina.css`; aqui se usa `.adelante`.
+- PENDIENTE del usuario: subir fotos de Galopea, Monchispets, SIICOR 2 y Unlock Your Wings.
+
+### Decimosexta pasada: EL HILO une Personal, Proyectos y Business (2026-12-27) — rama `business-landing`
+- El usuario: Personal y Proyectos se sentian desconectados; le gusta el tema de la
+  neurodivergencia; su proceso creativo es humano. **No escribir que usa IA para crear**:
+  la IA solo construye y automatiza. Su dogma: "las maquinas no piensan por nosotros, solo
+  nos ayudan a llevar nuestras ideas a la realidad", con la cita de Frank Herbert (*Dune*).
+- Idea: es la misma linea en todo el sitio. En Personal esta enredada (`#mente`), se tensa y
+  de ahi salen los proyectos (`#obra`); en Business ya va recta.
+- `mente.js`/`mente.css`: escena fija que avanza con el scroll. Se ajusta con PASOS y TENSO.
+  Las palabras (`.nodo`) se acomodan solas para no pisarse; en celular salen 5 y en 320px, 4.
+  Con movimiento reducido queda quieta, con el enredo completo y los pasos en lista.
+- `index.html`: orden nuevo hero, manifiesto, `#mente`, `#obra`, `#dogma`, galeria, cierre.
+  Se quitaron la cinta de roles, el menu "See work / Contact", el boton de vidrio de Behance
+  y la lista de oficios del cierre.
+- `barra.css` guarda lo compartido: `--m`, `--aire`, `.titulo`, `.enlace` y `.idioma`.
+  `knox.js` devuelve el conejo en SVG y `knox.css` trae sus gestos. `trabajos.html` y `contacto.html` ya llevan la franja
+  Personal / Business; se borro `.site-header`.
+- `idioma.js`: ES/EN en home, proyectos, contacto y Business. El HTML trae un idioma y el otro
+  va en `data-es` / `data-en`, solo en elementos sin hijos. Abre en el idioma del navegador y
+  recuerda la eleccion. Los mosaicos y las fichas tambien (ver la decimonovena pasada).
+- `franjas.js`: llena las franjas (cuales salen: ver la decimoseptima pasada). `tipoEs` en `proyectos.js` es el tipo en espanol. Al cerrar un proyecto se vuelve
+  a la pagina de donde se abrio.
+- Servicios de atras: EN CONSTRUCCION, con aviso visible en `#atras`. Se construyen con el
+  usuario en los proximos dias; no presentarlos como terminados.
+
+### Decimoseptima pasada: la linea se dobla, la corazonada y el dogma (2026-12-27) — rama `business-landing`
+- Portada de Business: la linea ahora es un hilo. Knox va en una punta y el resto lo sigue con
+  rebote (`business.js`, TIRON y FRENO); quieta vuelve al corte recto del CSS. Tocar la linea
+  lejos de Knox la hace vibrar. Con movimiento reducido no se dobla.
+- Linea arriba: se quitaron los cuatro servicios especificos a pedido del usuario; queda "Tu
+  cliente no ve que pasa detras / Cobros, facturas, CRM... / Todo ese trabajo se puede facilitar".
+- `#adelante` parte de *The Brand Gap* (Marty Neumeier): la marca como corazonada. La cita en
+  ingles sale de su presentacion del mismo nombre; la version en espanol es traduccion propia.
+  La lamina muestra logo, foto, letra, color y voz de Knox, y `#quitarMarca` se la quita
+  (`.sin-marca`). Es la marca real de Knox: no hay clientes ni resultados inventados.
+- `#dogma` en la home: cita de Dune arriba de la linea, el dogma del usuario grande abajo.
+- Proyectos: `portada: 1..4` en `proyectos.js` decide cuales salen en la home y en Business
+  (Galopea, Mordiendo el polvo, SIICOR 2, Unlock Your Wings, elegidos por el usuario). Reemplaza
+  a `negocio: true` y a `data-max`. En `trabajos.html` siguen todos, con esos de primeros.
+- PENDIENTE del usuario: documento con la informacion y las fotos de los proyectos.
+
+### Decimoctava pasada: Knox, el acompanante (2026-12-27) — rama `business-landing`
+- El usuario: que el conejo no este solo por ahi en Personal, sino que acompane desde que
+  entras hasta que bajas del todo, que salte a Business si pasas alla, y que juegue y rebote.
+- `companero.js` + `companero.css`: UN solo Knox vivo en index, Business, Proyectos y Contacto.
+  Tiene peso (G), y la linea donde cae se hunde y lo devuelve (K, C). Se para en las lineas del
+  diseno: la tabla REPISAS dice donde (cada opcion esta explicada ahi mismo). Para sumarle un
+  sitio, se agrega un renglon. Antes de pararse revisa que no tape letras.
+- Relevo: en el hilo de `#mente` y en la linea de Business le entrega el puesto al Knox de esa
+  escena (`.sin-knox` esconde al que no toca). Siempre se ve uno solo.
+- Juego: tocarlo (salta; seguido, da vueltas), agarrarlo y lanzarlo con el mouse (rebota en las
+  lineas y vuelve), pasar por una franja (va a su linea). Solo: cuatro gracias y se duerme.
+- Entre paginas: al salir deja su rastro en `sessionStorage['knox']` y la otra pagina sigue el
+  mismo salto. `barra.js` pone la cortina (tambien con atras y adelante, gracias a
+  `sessionStorage['zona']`) y `window.cortina` le dice de que color ir a cada lado.
+- Intro: el conejo del logo queda quieto, la linea sube, lo toca y salta a la pagina.
+- OJO: el div `.companero` va SIN id. Un id crea `window.<id>` y tapa la API `window.companero`
+  (eso causaba un destello). Los otros ganchos son `window.lineaViva` y `window.hiloVivo`.
+- Tinta: sobre arena oscura, sobre taupe clara; partida en dos cuando una linea lo cruza. Sobre
+  las fotos la escoge por la luz de la foto (FOTOS). Sobre una franja prendida va al reves.
+- `mente.js`: el enredo ahora mide el espacio real entre el texto y los pasos. Antes, en un
+  iPhone con las barras de Safari (390 x 664), pasaba por encima de la frase.
+- Movimiento reducido: no salta, aparece sentado en cada sitio.
+- Contacto: el correo se salia 17 px de lado entre 641 y 1013 px de ancho; `.contact-row__value`
+  paso de 4.5vw a 4vw.
+- En las fichas de proyecto NO acompana: ahi va quieto, a pedido del usuario (ver la
+  decimonovena pasada).
+- Probado en WebKit (Safari) por ventana: 8 tamanos, ES y EN. Falta Chrome y un celular real.
+
+### Decimonovena pasada: Galopea se arma, Knox sonrie y va quieto en las fichas (2026-12-27) — rama `business-landing`
+- Knox: en "Lo que tu cliente no ve" baja con la pestana escogida, sin contorno blanco. Gestos
+  nuevos con los ojos (`data-gesto` en `knox.css`): feliz, guino, sorpresa y otros.
+- Fichas de proyecto: `.vista__knox` es un Knox quieto y contento. En computador se para al pie de
+  la columna de datos; en celular, sobre el borde de la primera foto. Con menos de 620 px de alto
+  en computador se esconde.
+- Fichas y mosaicos en dos idiomas: `mosaico.js` toma el de `idioma.js`. En `proyectos.js` el
+  espanol va en `descripcionEs`, `altEs` y en el tercer dato de cada fila de la ficha.
+- GALOPEA es una pieza viva (`pieza: 'galopea'` en `proyectos.js`): al bajar, una linea se vuelve
+  perfil, esquina, modulo, arco y piel, y despues los cinco usos de la villa. En el ultimo paso el
+  visitante dibuja su recorrido y los arcos lo siguen. `galopea.js` (WebGL2 propio, sin
+  librerias), `galopea.css` y `galopea-piezas.js` (la geometria, sacada del modelo del usuario).
+  Se cargan solo al abrir esa ficha.
+- Todo lo que dice sale del teardown del usuario. No publicar precios, pesos, proveedores ni
+  tiempos. Los codigos del curso salen del titulo de su Behance.
+- La portada `imagenes/galopea-arco.jpg` es el mismo dibujo en el paso 6: si se cambia la camara
+  (`retrato`) o la piel Leche, hay que sacarla otra vez para que la foto no salte al cargar.
+- Sin WebGL queda la portada. Con movimiento reducido pasa de paso en paso sin animar. Si el
+  telefono suelta la grafica, el dibujo se monta otra vez solo.
+- `clara: true` en una foto: en las franjas no se oscurece y el texto va en tinta.
+- `.vista__media` suma su relleno al `sticky`: por eso `.armado__hoja` va con `top: 0`.
+- PENDIENTE del usuario: fecha, equipo, herramientas, proceso y fotos reales de Galopea (Behance
+  no deja leer la pagina; el diseno "Frontera" esta en su Canva y falta el permiso).
+- Probado en WebKit: 1440, 1280x620, 1024, 768, 390x664 y 360x640, ES y EN. Falta Chrome y un
+  celular real.
+
+### Vigésima pasada: el proceso en las fichas y menos archivos (2026-12-27) — rama `business-landing`
+- El proyecto se llama **Frontera** (Galopea es el festival). El `id` sigue siendo `galopea` para
+  no romper links.
+- `proceso` en `proyectos.js`: capítulos debajo de las fotos de la ficha (texto, lista, fotos o
+  `noche`, dos fotos del mismo encuadre que se comparan arrastrando la línea). No salen en el
+  mosaico ni vuelan. Lo arma `capitulo()` en `mosaico.js`; estilos `.paso` y `.noche`.
+- Frontera: imágenes de la presentación final del equipo. Los créditos 3D de la ficha son
+  obligatorios mientras se usen los renders.
+- SIICOR: pantallas del prototipo tomadas de una copia con nombre inventado. **Nunca publicar
+  nombres de funcionarios ni de entrevistados.** SIICOR 2 es un proyecto de la Corte, no del equipo.
+- Con una ficha abierta el mosaico de atrás se apaga del todo: se cruzaba con los textos.
+- De 20 archivos de código propios a 10. `sitio.js` va después de `proyectos.js`; el acompañante
+  arranca en `DOMContentLoaded`, cuando cada página ya armó sus escenas.
+
+### Vigesimoprimera pasada: fichas por capítulos, 4 proyectos y Knox solo en las portadas (2026-12-27) — rama `business-landing`
+Reemplaza lo que digan las pasadas anteriores sobre `.vista__knox`, `.vista__info`/`.vista__media`,
+`pieza` en el proyecto y `data-portada`.
+- Pedido del usuario: a la izquierda todo el texto, a la derecha lo que ese texto cuenta, y que
+  bajen juntos; menos negrita; solo 4 proyectos; Knox fuera de Proyectos.
+- Solo salen los proyectos con `portada` (el filtro está al final de `proyectos.js`). Los otros
+  cuatro siguen guardados ahí. `elsabio.html` y `especiferal.html` llevan a `trabajos.html`.
+- `.vista` es el único que hace scroll. Cada capítulo es un `.paso` (texto `sticky` y media). Los
+  campos de un capítulo están explicados al comienzo de `proyectos.js`: `pieza`, `noche`, `fotos`
+  y `lamina` (cuadros hechos con texto, para lo que no tiene foto).
+- El armado vive en su capítulo y se carga al acercarse. En computador lo que dice cada paso va a
+  la izquierda (`op.texto` en `galopea.js`); en celular, sobre la hoja.
+- Frontera sigue el orden de la presentación del equipo; SIICOR, el de su investigación.
+- El acompañante (`.companero`) queda solo en `index.html` y `business.html`.
+- PENDIENTE: quién tomó las dos fotos de la Cuadra San Cristóbal. No se encontró; no inventarlo.
+- Probado en WebKit: 1440, 1280x620, 768, 844x390 y 390x664. Falta Chrome y un celular real.
+
+### Vigesimosegunda pasada: audit y fondo partido en las fichas (2026-12-27) — rama `business-landing`
+- Pedido del usuario: audit de contraste y separar más la izquierda de la derecha en proyectos.
+- Fichas: `.vista__panel` es la hoja de arena; la pared es el fondo oscuro de la página. Referentes:
+  Applied Archive Atelier (texto fijo en claro, imágenes al borde) y Core-A (sitio oscuro, ficha en arena).
+- Contraste: `--ash` pasó a #9A8B82 y el pie a #A3968F (no llegaban a 4.5:1). El crédito de la foto
+  de portada lleva una sombra solo en su esquina.
+- Las fotos `lazy` de la ficha se piden una pantalla antes (`pedir` en `mosaico.js`).
+- Falsos positivos de Impeccable: `#hilo` en Business (el fondo es partido) y la nota de la intro.

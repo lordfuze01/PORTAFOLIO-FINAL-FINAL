@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BY KNOX · Para negocios</title>
+  <meta name="description" content="Lo que tu cliente ve y lo que no: identidad de marca, audiovisual y automatización con IA. Desde Bogotá." />
+  <meta property="og:title" content="BY KNOX · Para negocios" />
+  <meta property="og:description" content="Lo que tu cliente ve y lo que no: identidad de marca, audiovisual y automatización con IA." />
+  <meta name="theme-color" content="#211B18" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23211B18'/%3E%3Ctext x='32' y='47' font-family='Helvetica,Arial,sans-serif' font-size='42' font-weight='800' fill='%23EDE7E4' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./pagina.css" />
+  <link rel="stylesheet" href="./sitio.css" />
+  <script src="./barra.js"></script>
+  <link rel="stylesheet" href="./business.css" />
+</head>
+<body class="negocio">
+  <!-- Knox, el acompanante (sitio.js). -->
+  <div class="companero" aria-hidden="true"></div>
+  <nav class="barra" aria-label="Personal / Business">
+    <a href="index.html#main">Personal</a>
+    <a href="business.html" aria-current="page">Business<i class="barra__raya" aria-hidden="true"></i></a>
+  </nav>
+  <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
+    <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+  <button type="button" class="idioma" id="idioma"></button>
+
+  <main>
+    <!-- >>> TEXTOS: el espanol va en el HTML; el ingles, en data-en del mismo elemento. -->
+
+    <!-- LA LINEA: dos capas completas, una encima de la otra. La de atras se
+         recorta por la linea (--pos: 0 arriba, 0.5 mitad, 1 abajo). Knox vive
+         en la linea: business.js lo copia a la capa de atras, en negativo.
+         BY KNOX va en el mismo sitio y tamaño que en la home. -->
+    <header class="linea" id="linea" data-estado="medio">
+      <div class="capa capa--frente claro">
+        <div class="capa__arriba">
+          <h1 class="home__word">BY KNOX</h1>
+          <p class="home__name" data-en="For businesses">Para negocios</p>
+        </div>
+        <div class="capa__abajo frente">
+          <div class="frente__texto">
+            <p class="lema" data-en="Your customer feels your brand before understanding it.">Tu cliente siente tu marca antes de entenderla.</p>
+            <p class="lema__pie" data-en="The name, the colour, the photos, how you reply. It all adds up.">El nombre, el color, las fotos, cómo le contestas. Todo suma.</p>
+          </div>
+          <img src="./foto-portada.jpg" width="2560" height="1707" alt="Motociclista con casco, visto desde abajo contra las nubes" decoding="async" />
+        </div>
+      </div>
+
+      <div class="capa capa--atras">
+        <div class="capa__arriba">
+          <p class="home__word home__word--detras" aria-hidden="true">BY KNOX</p>
+          <p class="lema atras__lema" data-en="Your customer doesn't see what goes on behind.">Tu cliente no ve qué pasa detrás.</p>
+        </div>
+        <div class="capa__abajo tesis">
+          <div class="tesis__lemas">
+            <p class="lema tesis__medio" data-en="What your customer sees, and what they don't.">Lo que tu cliente ve y lo que no.</p>
+            <!-- Sale cuando la linea esta arriba. -->
+            <div class="tesis__atras">
+              <p class="lema lema--suave" data-en="Collections, invoices, CRM, follow-ups, reports.">Cobros, facturas, CRM, seguimiento, reportes.</p>
+              <p class="lema" data-en="All of that work can be made easier.">Todo ese trabajo se puede facilitar.</p>
+            </div>
+          </div>
+          <div class="tesis__pie">
+            <p data-en="I do both: the brand people know you by, and the systems that take work off your plate.">Hago las dos partes: la marca por la que te reconocen y los sistemas que te quitan trabajo de encima.</p>
+            <p class="tesis__enlaces">
+              <a href="#atras" data-en="What they don't see">Lo que no se ve</a>
+              <a href="#adelante" data-en="What they see">Lo que se ve</a>
+              <a href="#hablemos" data-en="Let's talk">Hablemos</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="linea__borde" aria-hidden="true"></div>
+      <div class="tirador" id="tirador" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+           aria-label="Subir o bajar la línea" data-label-en="Raise or lower the line"></div>
+      <p class="dice" aria-hidden="true">
+        <span class="dice__medio" data-en="I'm Knox. Move me.">Soy Knox. Muéveme.</span>
+        <span class="dice__frente" data-en="This is what your customer sees.">Esto es lo que ve tu cliente.</span>
+        <span class="dice__atras" data-en="And this is where it gets done.">Y aquí es donde se hace.</span>
+      </p>
+    </header>
+
+    <section class="auto" id="atras" aria-labelledby="tituloAuto">
+      <h2 id="tituloAuto" data-en="What your customer doesn't see">Lo que tu cliente no ve</h2>
+      <p class="entrada" data-en="AI does the repetitive part. You only hear about it when there is something to decide.">La IA hace la parte repetitiva. Tú solo te enteras cuando hay algo que decidir.</p>
+      <div class="auto__cuerpo">
+        <div>
+          <div class="auto__lista" role="tablist" aria-orientation="vertical" aria-labelledby="tituloAuto">
+            <button role="tab" id="t-pagar" aria-controls="p-pagar" aria-selected="true">
+              <span data-en="Accounts payable and RADIAN">Cuentas por pagar y RADIAN</span>
+              <small data-en="Invoices read themselves. You get told which event is missing and when to pay.">Las facturas se leen solas y te avisan qué evento falta y cuándo hay que pagar.</small>
+            </button>
+            <button role="tab" id="t-cobrar" aria-controls="p-cobrar" aria-selected="false" tabindex="-1">
+              <span data-en="Collections">Cobranza y cartera temprana</span>
+              <small data-en="Kind, well-timed messages, before the debt grows old.">Mensajes amables y a tiempo, antes de que la deuda se envejezca.</small>
+            </button>
+            <button role="tab" id="t-validar" aria-controls="p-validar" aria-selected="false" tabindex="-1">
+              <span data-en="Validators for regulated sectors">Validadores para nichos regulados</span>
+              <small data-en="They check the file against the rules before you send it, and tell you what to fix.">Revisan el archivo contra las reglas antes de que lo envíes y te dicen qué corregir.</small>
+            </button>
+            <button role="tab" id="t-liquidez" aria-controls="p-liquidez" aria-selected="false" tabindex="-1">
+              <span data-en="Liquidity and solvency">Liquidez y solvencia</span>
+              <small data-en="See weeks ahead whether the money will last.">Ver con semanas de anticipación si la plata alcanza.</small>
+            </button>
+          </div>
+          <!-- >>> Servicios en construccion: al terminarlos, quitar este aviso. -->
+          <p class="auto__aviso" data-en="I'm building these right now. If one would help you, message me.">Los estoy construyendo ahora. Si alguno te sirve, escríbeme.</p>
+        </div>
+
+        <div class="escena claro">
+          <div class="escena__panel demo-pagar" role="tabpanel" id="p-pagar" aria-labelledby="t-pagar">
+            <div class="papel">
+              <p class="papel__titulo" data-en="Invoice">Factura</p>
+              <dl>
+                <div><dt data-en="Supplier">Proveedor</dt><dd class="leido" style="--i:0">Papelería Ejemplo S.A.S.</dd></div>
+                <div><dt data-en="Number">Número</dt><dd class="leido" style="--i:1">FE-0482</dd></div>
+                <div><dt data-en="Due">Vence</dt><dd class="leido" style="--i:2">15/01/2027</dd></div>
+                <div><dt>Total</dt><dd class="leido" style="--i:3">$ 1.240.000</dd></div>
+              </dl>
+              <span class="papel__lector" aria-hidden="true"></span>
+            </div>
+            <dl class="eventos">
+              <div class="entra" style="--i:0"><dt data-en="Invoice received">Acuse de recibo</dt><dd data-en="Sent">Enviado</dd></div>
+              <div class="entra" style="--i:1"><dt data-en="Goods received">Recibo del bien</dt><dd data-en="Sent">Enviado</dd></div>
+              <div class="entra eventos__falta" style="--i:2"><dt data-en="Acceptance">Aceptación</dt><dd data-en="Your call">Decides tú</dd></div>
+              <div class="entra" style="--i:3"><dt data-en="Payment">Pago</dt><dd data-en="Jan 15">15 de enero</dd></div>
+            </dl>
+          </div>
+
+          <div class="escena__panel demo-cobrar" role="tabpanel" id="p-cobrar" aria-labelledby="t-cobrar" hidden>
+            <dl class="eventos">
+              <div class="eventos__falta"><dt>Café Ejemplo</dt><dd data-en="Due in 3 days">Vence en 3 días</dd></div>
+              <div><dt>Taller Muestra</dt><dd data-en="Due in 12 days">Vence en 12 días</dd></div>
+              <div><dt>Estudio Prueba</dt><dd data-en="Paid">Al día</dd></div>
+            </dl>
+            <div class="chat">
+              <p class="globo globo--yo" style="--i:0" data-en="Hi! How is everything going? Your invoice FE-0311 is due on Thursday. Shall I send you the payment details?">¡Hola! ¿Cómo va todo? Tu factura FE-0311 vence el jueves. ¿Te mando los datos de pago?</p>
+              <p class="globo" style="--i:1" data-en="Yes please, thanks for the heads-up.">Sí, porfa. Gracias por avisar.</p>
+              <p class="globo globo--yo" style="--i:2" data-en="Of course. Here they are.">Con gusto, ahí van.</p>
+            </div>
+          </div>
+
+          <div class="escena__panel demo-validar" role="tabpanel" id="p-validar" aria-labelledby="t-validar" hidden>
+            <table>
+              <thead><tr><th scope="col" data-en="Record">Registro</th><th scope="col" data-en="Code">Código</th><th scope="col" data-en="Date">Fecha</th><th scope="col" data-en="Check">Revisión</th></tr></thead>
+              <tbody>
+                <tr style="--i:0"><td>001</td><td>A-210</td><td>12/01</td><td class="revisado" data-en="Correct">Correcto</td></tr>
+                <tr style="--i:1"><td>002</td><td>A-214</td><td>12/01</td><td class="revisado" data-en="Correct">Correcto</td></tr>
+                <tr style="--i:2" class="falla"><td>003</td><td>A-190</td><td>13/01</td><td class="revisado" data-en="Expired code">Código vencido</td></tr>
+                <tr style="--i:3"><td>004</td><td>A-233</td><td>13/01</td><td class="revisado" data-en="Correct">Correcto</td></tr>
+                <tr style="--i:4"><td>005</td><td>A-236</td><td>14/01</td><td class="revisado" data-en="Correct">Correcto</td></tr>
+              </tbody>
+            </table>
+            <p class="veredicto" data-en="Fix record 003 and it is ready to send.">Corrige el registro 003 y ya lo puedes enviar.</p>
+          </div>
+
+          <div class="escena__panel demo-liquidez" role="tabpanel" id="p-liquidez" aria-labelledby="t-liquidez" hidden>
+            <p class="veredicto" data-en="Week 6 falls short. If Taller Muestra pays earlier, you are covered.">La semana 6 queda corta. Si Taller Muestra paga antes, alcanza.</p>
+            <div class="caja">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" x2="100" y1="65" y2="65" class="caja__minimo"/>
+                <polyline points="0,10 14.3,25 28.6,17.5 42.9,40 57.1,55 71.4,72.5 85.7,60 100,35" class="caja__saldo"/>
+              </svg>
+              <span class="caja__punto" aria-hidden="true"></span>
+              <span class="caja__nota caja__nota--saldo" data-en="Projected cash">Caja proyectada</span>
+              <span class="caja__nota caja__nota--minimo" data-en="Minimum to operate">Mínimo para operar</span>
+              <span class="caja__nota caja__nota--uno" data-en="Week 1">Semana 1</span>
+              <span class="caja__nota caja__nota--seis" data-en="Week 6">Semana 6</span>
+            </div>
+            <dl class="balance">
+              <div style="--v:1"><dt data-en="What you have">Lo que tienes</dt><dd>$ 42 M</dd></div>
+              <div style="--v:.64"><dt data-en="What you owe">Lo que debes</dt><dd>$ 27 M</dd></div>
+            </dl>
+          </div>
+          <p class="escena__nota" data-en="Example with made-up data.">Ejemplo con datos ficticios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO QUE SI VE: la corazonada. La cita sale de la presentacion de The Brand
+         Gap (Neumeier); la version en espanol es traduccion propia. La lamina
+         demuestra la idea con la marca de Knox: el boton se la quita (.sin-marca). -->
+    <section class="adelante claro" id="adelante" aria-labelledby="tituloVista">
+      <div class="adelante__cabeza">
+        <h2 id="tituloVista" data-en="What your customer does see">Lo que tu cliente sí ve</h2>
+        <figure>
+          <blockquote data-en="“A brand is a person’s gut feeling about a product, service, or organization.”">“Una marca es la corazonada que tiene una persona sobre un producto, un servicio o una organización.”</blockquote>
+          <figcaption>Marty Neumeier, <cite>The Brand Gap</cite></figcaption>
+        </figure>
+      </div>
+
+      <div class="lamina" id="lamina">
+        <div class="lamina__prueba">
+          <p class="lamina__siente" role="status"><span class="con" data-en="It feels like someone.">Se siente como alguien.</span><span class="sin" data-en="It could be anyone.">Podría ser cualquiera.</span></p>
+          <div>
+            <p data-en="That gut feeling comes from everything they see. Try it with mine.">Esa corazonada sale de todo lo que ve. Haz la prueba con la mía.</p>
+            <button type="button" class="lamina__boton" id="quitarMarca"><span class="con" data-en="Take the brand away">Quítale la marca</span><span class="sin" data-en="Give it back">Devuélvesela</span></button>
+          </div>
+        </div>
+        <div class="pieza pieza--logo">
+          <div class="pieza__cuadro" role="img" aria-label="Logo de Knox: un conejo de frente"><span class="con" data-knox></span><span class="sin" aria-hidden="true">Logo</span></div>
+          <h3>Logo</h3>
+          <p data-en="So they spot you from afar.">Para que te reconozcan de lejos.</p>
+        </div>
+        <div class="pieza pieza--foto">
+          <div class="pieza__cuadro"><img src="./imagenes/masonry/masonry-04.jpg" width="1120" height="1600" alt="Dos karts en plena curva, con el fondo barrido por la velocidad" loading="lazy" decoding="async" /></div>
+          <h3 data-en="Photo and video">Foto y video</h3>
+          <p data-en="So they want to be there.">Para que quieran estar ahí.</p>
+        </div>
+        <div class="pieza pieza--letra">
+          <div class="pieza__cuadro" aria-hidden="true"><span>BY KNOX</span></div>
+          <h3 data-en="Type">Letra</h3>
+          <p data-en="So it sounds like you.">Para que suene a ti.</p>
+        </div>
+        <div class="pieza pieza--color">
+          <div class="pieza__cuadro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h3 data-en="Colour">Color</h3>
+          <p data-en="So they place you without reading.">Para que te ubiquen sin leer.</p>
+        </div>
+        <div class="pieza pieza--voz">
+          <div class="pieza__cuadro"><p class="con" data-en="Hi! I'm Knox. How can I help?">¡Hola! Soy Knox. ¿En qué te ayudo?</p><p class="sin" data-en="Dear user, your request has been received.">Estimado usuario, su solicitud fue recibida.</p></div>
+          <h3 data-en="Voice">Voz</h3>
+          <p data-en="So they know who is talking.">Para que sepan quién les habla.</p>
+        </div>
+      </div>
+
+      <div class="adelante__hago">
+        <p data-en="I do that part: brand identity, creative direction, photo and video.">Esa parte la hago yo: identidad de marca, dirección creativa, foto y video.</p>
+        <!-- Los proyectos con  portada  en proyectos.js -->
+        <ul id="proyectosNegocio"></ul>
+      </div>
+    </section>
+
+    <!-- COMO TRABAJO: la misma linea, y el hilo de Personal que se enreda antes
+         de salir derecho. Arriba lo que hace una persona; abajo (class="ia") lo
+         unico que hace la maquina. Si cambia el orden de los pasos hay que
+         rehacer los dos trazos (ancho y celular). -->
+    <section class="proceso claro" id="proceso" aria-labelledby="tituloProceso">
+      <h2 id="tituloProceso" data-en="Ideas come from people">Las ideas son de las personas</h2>
+      <p class="entrada" data-en="Machines don't think for us, they only help us bring our ideas to life.">Las máquinas no piensan por nosotros, solo nos ayudan a llevar nuestras ideas a la realidad.</p>
+      <div class="hilo" id="hilo">
+        <p class="hilo__quien" data-en="A person">Una persona</p>
+        <p class="hilo__quien hilo__quien--ia" data-en="A machine">Una máquina</p>
+        <svg class="hilo__trazo hilo__trazo--h" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.00 10.0L1.50 10.0L3.00 10.0L4.50 10.0L6.00 10.0L7.50 10.0L9.00 10.0L9.31 10.3L9.61 11.1L9.89 12.5L10.13 14.3L10.34 16.4L10.50 18.7L10.62 21.1L10.69 23.4L10.71 25.5L10.69 27.3L10.65 28.7L10.58 29.5L10.50 29.8L10.42 29.5L10.35 28.7L10.31 27.3L10.29 25.5L10.31 23.4L10.38 21.1L10.50 18.7L10.66 16.4L10.87 14.3L11.11 12.5L11.39 11.1L11.69 10.3L12.00 10.0L13.75 10.0L15.50 10.0L17.25 10.0L19.00 10.0L20.75 10.0L22.50 10.0L22.81 10.3L23.11 11.0L23.40 12.3L23.65 13.9L23.87 15.8L24.04 17.9L24.18 20.1L24.27 22.2L24.32 24.1L24.34 25.7L24.33 27.0L24.29 27.7L24.25 28.0L24.21 27.7L24.17 27.0L24.16 25.7L24.18 24.1L24.23 22.2L24.32 20.1L24.46 17.9L24.63 15.8L24.85 13.9L25.10 12.3L25.39 11.0L25.69 10.3L26.00 10.0L26.40 10.0L26.80 10.0L27.20 10.0L27.60 10.4L27.99 11.5L28.34 13.4L28.65 15.8L28.91 18.7L29.11 21.9L29.25 25.1L29.32 28.3L29.33 31.2L29.28 33.6L29.20 35.5L29.08 36.6L28.95 37.0L28.82 36.6L28.70 35.5L28.62 33.6L28.57 31.2L28.58 28.3L28.65 25.1L28.79 21.9L28.99 18.7L29.25 15.8L29.56 13.4L29.91 11.5L30.30 10.4L30.70 10.0L31.10 10.0L31.50 10.0L31.90 10.0L32.39 10.5L32.86 12.1L33.29 14.5L33.66 17.8L33.96 21.6L34.18 25.8L34.31 30.2L34.36 34.4L34.33 38.2L34.23 41.5L34.07 43.9L33.87 45.5L33.65 46.0L33.43 45.5L33.23 43.9L33.07 41.5L32.97 38.2L32.94 34.4L32.99 30.2L33.12 25.8L33.34 21.6L33.64 17.8L34.01 14.5L34.44 12.1L34.91 10.5L35.40 10.0L35.80 10.0L36.20 10.0L36.60 10.0L37.50 10.0L38.40 10.0L39.30 10.0L40.20 10.0L41.10 10.0L42.00 10.0L42.18 10.2L42.55 10.7L43.10 11.4L43.78 12.3L44.55 13.3L45.36 14.3L46.18 15.3L46.96 16.3L47.68 17.2L48.32 18.2L48.86 19.1L49.31 20.0L49.66 20.9L49.92 21.9L50.11 22.9L50.22 24.0L50.26 25.0L50.25 26.0L50.18 27.0L50.15 28.1L50.17 29.2L50.21 30.4L50.27 31.7L50.33 33.0L50.39 34.2L50.43 35.4L50.43 36.6L50.39 37.6L50.30 38.5L50.15 39.3L49.93 39.9L49.65 40.2L49.30 40.4L48.89 40.3L48.43 40.0L47.92 39.5L47.39 38.7L46.83 37.7L46.27 36.5L45.73 35.1L45.23 33.5L44.78 31.8L44.39 30.0L44.10 28.1L43.90 26.1L43.82 24.1L43.86 22.1L44.03 20.2L44.33 18.3L44.76 16.6L45.32 15.0L45.99 13.6L46.77 12.4L47.65 11.4L48.59 10.7L49.58 10.3L50.61 10.1L51.64 10.2L52.64 10.5L53.61 11.2L54.51 12.1L55.32 13.2L56.02 14.6L56.60 16.2L57.04 17.9L57.33 19.8L57.46 21.8L57.43 23.9L57.25 26.0L56.91 28.1L56.44 30.1L55.83 32.1L55.12 34.0L54.31 35.8L53.43 37.4L52.50 38.8L51.54 40.0L50.59 40.9L49.65 41.6L48.75 42.1L47.92 42.4L47.16 42.3L46.50 42.1L45.94 41.6L45.49 40.9L45.16 40.0L44.94 39.0L44.84 37.8L44.85 36.5L44.96 35.1L45.16 33.6L45.43 32.2L45.75 30.7L46.13 29.3L46.52 28.0L46.93 26.7L47.33 25.6L47.72 24.6L48.07 23.8L48.38 23.2L48.64 22.7L48.85 22.4L49.01 22.3L49.11 22.4L49.16 22.7L49.16 23.1L49.13 23.7L49.08 24.4L49.01 25.2L48.94 26.1L48.88 27.0L48.85 28.0L48.86 28.9L48.91 29.8L49.03 30.7L49.20 31.4L49.44 32.1L49.75 32.6L50.13 33.0L50.56 33.2L51.05 33.2L51.59 33.1L52.15 32.8L52.73 32.2L53.31 31.5L53.87 30.7L54.39 29.7L54.86 28.5L55.25 27.3L55.55 26.0L55.75 24.6L55.83 23.2L55.78 21.7L55.60 20.4L55.29 19.1L54.85 17.8L54.28 16.8L53.59 15.8L52.79 15.1L51.91 14.5L50.95 14.2L49.95 14.1L48.91 14.2L47.88 14.6L46.86 15.2L45.89 16.1L44.99 17.2L44.18 18.5L43.48 20.0L42.91 21.7L42.47 23.5L42.19 25.4L42.06 27.5L42.10 29.5L42.28 31.6L42.62 33.7L43.10 35.7L43.70 37.6L44.41 39.4L45.22 41.0L46.09 42.4L47.01 43.6L47.95 44.6L48.89 45.3L49.82 45.8L50.69 46.0L51.51 45.9L52.25 45.5L52.89 44.9L53.44 44.0L53.87 42.9L54.19 41.5L54.39 40.0L54.48 38.3L54.47 36.4L54.36 34.5L54.17 32.5L53.91 30.5L53.59 28.4L53.23 26.4L52.86 24.5L52.47 22.8L52.10 21.1L51.74 19.6L51.42 18.3L51.14 17.2L50.91 16.3L50.73 15.7L50.61 15.3L50.53 15.1L50.51 15.2L50.52 15.5L50.57 16.0L50.64 16.7L50.71 17.5L50.79 18.5L50.84 19.7L50.87 20.9L50.85 22.2L50.78 23.5L50.65 24.8L50.45 26.1L50.19 27.3L49.85 28.5L49.45 29.5L48.98 30.4L48.46 31.2L47.90 31.8L47.31 32.2L46.70 32.5L46.10 32.5L45.54 32.4L45.18 31.8L45.07 30.7L45.23 29.2L45.65 27.5L46.32 25.5L47.20 23.5L48.26 21.5L49.45 19.5L50.70 17.7L51.96 16.0L53.17 14.6L54.28 13.3L55.25 12.3L56.06 11.5L56.67 10.8L57.11 10.4L57.37 10.1L57.50 10.0L60.00 10.0C70 10 70 90 80 90H100"/></svg>
+        <svg class="hilo__trazo hilo__trazo--v" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10.0 0.00L10.0 1.50L10.0 3.00L10.0 4.50L10.0 6.00L10.0 7.50L10.0 9.00L10.3 9.20L11.1 9.39L12.5 9.58L14.3 9.75L16.4 9.91L18.7 10.04L21.1 10.16L23.4 10.25L25.5 10.33L27.3 10.39L28.7 10.43L29.5 10.47L29.8 10.50L29.5 10.53L28.7 10.57L27.3 10.61L25.5 10.67L23.4 10.75L21.1 10.84L18.7 10.96L16.4 11.09L14.3 11.25L12.5 11.42L11.1 11.61L10.3 11.80L10.0 12.00L10.0 13.75L10.0 15.50L10.0 17.25L10.0 19.00L10.0 20.75L10.0 22.50L10.3 22.71L11.0 22.92L12.3 23.12L13.9 23.30L15.8 23.47L17.9 23.63L20.1 23.76L22.2 23.88L24.1 23.97L25.7 24.06L27.0 24.13L27.7 24.19L28.0 24.25L27.7 24.31L27.0 24.37L25.7 24.44L24.1 24.53L22.2 24.62L20.1 24.74L17.9 24.87L15.8 25.03L13.9 25.20L12.3 25.38L11.0 25.58L10.3 25.79L10.0 26.00L10.0 26.40L10.0 26.80L10.0 27.20L10.4 27.45L11.5 27.69L13.4 27.92L15.8 28.13L18.7 28.32L21.9 28.48L25.1 28.62L28.3 28.73L31.2 28.81L33.6 28.86L35.5 28.90L36.6 28.93L37.0 28.95L36.6 28.97L35.5 29.00L33.6 29.04L31.2 29.09L28.3 29.17L25.1 29.28L21.9 29.42L18.7 29.58L15.8 29.77L13.4 29.98L11.5 30.21L10.4 30.45L10.0 30.70L10.0 31.10L10.0 31.50L10.0 31.90L10.5 32.19L12.1 32.47L14.5 32.73L17.8 32.97L21.6 33.17L25.8 33.34L30.2 33.48L34.4 33.58L38.2 33.64L41.5 33.67L43.9 33.68L45.5 33.67L46.0 33.65L45.5 33.63L43.9 33.62L41.5 33.63L38.2 33.66L34.4 33.72L30.2 33.82L25.8 33.96L21.6 34.13L17.8 34.33L14.5 34.57L12.1 34.83L10.5 35.11L10.0 35.40L10.0 35.80L10.0 36.20L10.0 36.60L10.0 37.50L10.0 38.40L10.0 39.30L10.0 40.20L10.0 41.10L10.0 42.00L10.2 42.18L10.7 42.55L11.4 43.10L12.3 43.78L13.3 44.55L14.3 45.36L15.3 46.18L16.3 46.96L17.2 47.68L18.2 48.32L19.1 48.86L20.0 49.31L20.9 49.66L21.9 49.92L22.9 50.11L24.0 50.22L25.0 50.26L26.0 50.25L27.0 50.18L28.1 50.15L29.2 50.17L30.4 50.21L31.7 50.27L33.0 50.33L34.2 50.39L35.4 50.43L36.6 50.43L37.6 50.39L38.5 50.30L39.3 50.15L39.9 49.93L40.2 49.65L40.4 49.30L40.3 48.89L40.0 48.43L39.5 47.92L38.7 47.39L37.7 46.83L36.5 46.27L35.1 45.73L33.5 45.23L31.8 44.78L30.0 44.39L28.1 44.10L26.1 43.90L24.1 43.82L22.1 43.86L20.2 44.03L18.3 44.33L16.6 44.76L15.0 45.32L13.6 45.99L12.4 46.77L11.4 47.65L10.7 48.59L10.3 49.58L10.1 50.61L10.2 51.64L10.5 52.64L11.2 53.61L12.1 54.51L13.2 55.32L14.6 56.02L16.2 56.60L17.9 57.04L19.8 57.33L21.8 57.46L23.9 57.43L26.0 57.25L28.1 56.91L30.1 56.44L32.1 55.83L34.0 55.12L35.8 54.31L37.4 53.43L38.8 52.50L40.0 51.54L40.9 50.59L41.6 49.65L42.1 48.75L42.4 47.92L42.3 47.16L42.1 46.50L41.6 45.94L40.9 45.49L40.0 45.16L39.0 44.94L37.8 44.84L36.5 44.85L35.1 44.96L33.6 45.16L32.2 45.43L30.7 45.75L29.3 46.13L28.0 46.52L26.7 46.93L25.6 47.33L24.6 47.72L23.8 48.07L23.2 48.38L22.7 48.64L22.4 48.85L22.3 49.01L22.4 49.11L22.7 49.16L23.1 49.16L23.7 49.13L24.4 49.08L25.2 49.01L26.1 48.94L27.0 48.88L28.0 48.85L28.9 48.86L29.8 48.91L30.7 49.03L31.4 49.20L32.1 49.44L32.6 49.75L33.0 50.13L33.2 50.56L33.2 51.05L33.1 51.59L32.8 52.15L32.2 52.73L31.5 53.31L30.7 53.87L29.7 54.39L28.5 54.86L27.3 55.25L26.0 55.55L24.6 55.75L23.2 55.83L21.7 55.78L20.4 55.60L19.1 55.29L17.8 54.85L16.8 54.28L15.8 53.59L15.1 52.79L14.5 51.91L14.2 50.95L14.1 49.95L14.2 48.91L14.6 47.88L15.2 46.86L16.1 45.89L17.2 44.99L18.5 44.18L20.0 43.48L21.7 42.91L23.5 42.47L25.4 42.19L27.5 42.06L29.5 42.10L31.6 42.28L33.7 42.62L35.7 43.10L37.6 43.70L39.4 44.41L41.0 45.22L42.4 46.09L43.6 47.01L44.6 47.95L45.3 48.89L45.8 49.82L46.0 50.69L45.9 51.51L45.5 52.25L44.9 52.89L44.0 53.44L42.9 53.87L41.5 54.19L40.0 54.39L38.3 54.48L36.4 54.47L34.5 54.36L32.5 54.17L30.5 53.91L28.4 53.59L26.4 53.23L24.5 52.86L22.8 52.47L21.1 52.10L19.6 51.74L18.3 51.42L17.2 51.14L16.3 50.91L15.7 50.73L15.3 50.61L15.1 50.53L15.2 50.51L15.5 50.52L16.0 50.57L16.7 50.64L17.5 50.71L18.5 50.79L19.7 50.84L20.9 50.87L22.2 50.85L23.5 50.78L24.8 50.65L26.1 50.45L27.3 50.19L28.5 49.85L29.5 49.45L30.4 48.98L31.2 48.46L31.8 47.90L32.2 47.31L32.5 46.70L32.5 46.10L32.4 45.54L31.8 45.18L30.7 45.07L29.2 45.23L27.5 45.65L25.5 46.32L23.5 47.20L21.5 48.26L19.5 49.45L17.7 50.70L16.0 51.96L14.6 53.17L13.3 54.28L12.3 55.25L11.5 56.06L10.8 56.67L10.4 57.11L10.1 57.37L10.0 57.50L10.0 60.00C10 70 90 70 90 80V100"/></svg>
+        <ol>
+          <li><h3 data-en="An idea shows up">Sale la idea</h3><p data-en="From what you tell me and from watching how you work.">De lo que me cuentas y de mirar cómo trabajas.</p></li>
+          <li><h3 data-en="First attempts">Primeros acercamientos</h3><p data-en="Sketches, questions and tests. Nothing final yet.">Bocetos, preguntas y pruebas. Nada definitivo todavía.</p></li>
+          <li><h3>Brainstorming</h3><p data-en="Everything goes on the table, even the odd things.">Todo entra a la mesa, hasta lo raro.</p></li>
+          <li><h3 data-en="It takes shape">Toma forma</h3><p data-en="I choose, cut and direct until one idea is left.">Escojo, corto y dirijo hasta que queda una sola idea.</p></li>
+          <li class="ia"><h3 data-en="It gets built">Se construye</h3><p data-en="This is where machines come in: to build, not to think.">Aquí sí entran las máquinas: a construir, no a pensar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="contacto" id="hablemos">
+      <h2 data-en="What is taking up your time?">¿Qué te está quitando tiempo?</h2>
+      <a class="contacto__cta" id="whatsapp" target="_blank" rel="noopener"
+         href="https://wa.me/573162801718?text=Hola%2C%20quiero%20contarte%20de%20mi%20negocio."
+         data-href-en="https://wa.me/573162801718?text=Hi%2C%20I%20want%20to%20tell%20you%20about%20my%20business."
+         data-en="Message me →">Escríbeme →</a>
+      <p><a href="mailto:sencisoballesta@gmail.com">sencisoballesta@gmail.com</a>&nbsp;· <a href="tel:+573162801718">+57 316 280 1718</a>&nbsp;· Bogotá, Colombia</p>
+    </footer>
+  </main>
+
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <div class="menu-panel" id="menuPanel">
+      <nav aria-label="Main navigation">
+        <ol class="menu-panel__list">
+          <li class="menu-panel__item"><a class="menu-panel__link" href="index.html#main"><span class="line"><span><span class="menu-panel__num">01</span><span data-en="Home">Inicio</span></span></span></a></li>
+          <li class="menu-panel__item"><a class="menu-panel__link" href="trabajos.html"><span class="line"><span><span class="menu-panel__num">02</span><span data-en="Work">Proyectos</span></span></span></a></li>
+          <li class="menu-panel__item"><a class="menu-panel__link" href="contacto.html"><span class="line"><span><span class="menu-panel__num">03</span><span data-en="Contact">Contacto</span></span></span></a></li>
+        </ol>
+      </nav>
+      <div class="menu-panel__contact">
+        <a href="https://www.instagram.com/by_kn0x/" target="_blank" rel="noopener">@by_kn0x</a>
+        <a href="mailto:sencisoballesta@gmail.com">sencisoballesta@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./lib/gsap.min.js"></script>
+  <script src="./proyectos.js"></script>
+  <script src="./sitio.js"></script>
+  <script src="./business.js"></script>
+</body>
+</html>

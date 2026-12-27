@@ -22,7 +22,7 @@
   /* Mismos valores que index.html, para que el menu lateral se vea igual
      en todas las paginas (independiente de --fg/--muted de aqui). */
   --bone: #EDE7E4;
-  --ash:  #8C7C73;
+  --ash:  #9A8B82;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,55 +50,25 @@ em { font-style: italic; color: var(--accent); }
   @view-transition { navigation: none; }
 }
 
-/* ---------- Header / navegacion ---------- */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  padding: 1.4rem clamp(1.25rem, 5vw, 3.5rem);
-  background: rgba(33, 27, 24, 0.72);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.site-header__brand {
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  font-size: 0.95rem;
-  text-decoration: none;
-  white-space: nowrap;
-}
 /* ---------- Contenedor / secciones ---------- */
 .page {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3.5rem) 5rem;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 1.1rem;
+  /* --m y --aire: sitio.css. Mismo margen izquierdo que el resto del sitio;
+     el 3.5rem es lo que ocupa la franja Personal / Business. */
+  padding: calc(3.5rem + var(--aire)) var(--m) var(--aire);
 }
 
 .page__title {
-  font-size: clamp(2.6rem, 9vw, 5.5rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .page__lead {
-  margin-top: 1.6rem;
-  max-width: 60ch;
-  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  margin-top: 1rem;
+  max-width: 44ch;
+  font-size: 1.1rem;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -128,9 +98,7 @@ em { font-style: italic; color: var(--accent); }
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--line);
-  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
-  max-width: var(--max);
-  margin: 0 auto;
+  padding: var(--aire) var(--m) var(--m);
 }
 .site-footer__row {
   display: flex;
@@ -139,11 +107,11 @@ em { font-style: italic; color: var(--accent); }
   align-items: baseline;
   justify-content: space-between;
 }
-.site-footer h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.04em; }
+.site-footer__marca { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.04em; }
 .site-footer a { color: var(--muted); text-decoration: none; transition: color 0.25s; }
 .site-footer a:hover { color: var(--fg); }
 .site-footer__contact { display: flex; flex-direction: column; gap: 0.4rem; text-align: right; }
-.site-footer__legal { margin-top: 2rem; font-size: 0.8rem; color: #766860; }
+.site-footer__legal { margin-top: 2rem; font-size: 0.8rem; color: #A3968F; }
 
 /* ---------- Animacion de entrada ---------- */
 .reveal { opacity: 0; transform: translateY(18px); animation: reveal 0.8s ease forwards; }
@@ -156,106 +124,6 @@ em { font-style: italic; color: var(--accent); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* =========================================================
-   TRABAJOS — hero de categorias (trabajos.html): 3 columnas a pantalla
-   completa (Visual / Estrategia / Industrial), cada una con una foto de
-   fondo (placeholder de imagenes/masonry/ hasta que haya fotos propias
-   por categoria) tapada por un "liquid glass" -- backdrop-filter blur +
-   velo oscuro -- que se aclara al hacer hover, revelando la foto. Toda
-   la columna es un <a>: click entra a la pagina de esa categoria.
-   Sin pointer fino (movil/tactil) no hay hover: se apilan verticales y
-   se quedan en su estado de reposo (glass siempre visible). ---------- */
-.cat-hero {
-  display: flex;
-  width: 100%;
-  height: 100dvh;
-}
-.cat-hero__col {
-  position: relative;
-  flex: 1 1 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  text-decoration: none;
-  border-right: 1px solid var(--line);
-}
-.cat-hero__col:last-child { border-right: 0; }
-.cat-hero__bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  transform: scale(1.06);
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.cat-hero__glass {
-  position: absolute;
-  inset: 0;
-  background: rgba(33, 27, 24, 0.55);
-  backdrop-filter: blur(18px) saturate(120%);
-  -webkit-backdrop-filter: blur(18px) saturate(120%);
-  transition: backdrop-filter 0.6s ease, -webkit-backdrop-filter 0.6s ease, background 0.6s ease;
-}
-.cat-hero__content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-}
-.cat-hero__label {
-  font-size: clamp(1.4rem, 4.5vw, 3.1rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--fg);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.cat-hero__cta {
-  font-size: 0.78rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--muted);
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cat-hero__col:hover .cat-hero__bg { transform: scale(1); }
-  .cat-hero__col:hover .cat-hero__glass {
-    backdrop-filter: blur(2px) saturate(140%);
-    -webkit-backdrop-filter: blur(2px) saturate(140%);
-    background: rgba(33, 27, 24, 0.2);
-  }
-  .cat-hero__col:hover .cat-hero__label { transform: translateY(-4px); }
-  .cat-hero__col:hover .cat-hero__cta { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 820px), (hover: none) {
-  .cat-hero { flex-direction: column; height: auto; }
-  /* flex-basis:0 (del "flex: 1 1 0" de escritorio) le gana a height en el
-     eje principal de un flex column sin alto definido -- las columnas
-     colapsaban al tamaño de su texto. flex:none vuelve a dejar que el
-     height explicito mande. */
-  .cat-hero__col { flex: none; height: 100dvh; border-right: 0; border-bottom: 1px solid var(--line); }
-  .cat-hero__col:last-child { border-bottom: 0; }
-  /* Sin cursor no hay hover que aclare la foto: se muestra ya enfocada,
-     con un velo (mas denso detras del texto), y con el "See projects" siempre visible. */
-  .cat-hero__glass {
-    background: radial-gradient(75% 24% at 50% 50%, rgba(33, 27, 24, 0.9), rgba(33, 27, 24, 0.38));
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .cat-hero__label { font-size: clamp(2.2rem, 9vw, 3.4rem); }
-  .cat-hero__cta { opacity: 1; transform: none; color: var(--fg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cat-hero__bg, .cat-hero__glass, .cat-hero__label, .cat-hero__cta { transition: none; }
-}
-
 /* ---------- Disponibilidad (punto + texto) ----------
    El punto es inline: si el texto se parte en varias lineas, queda pegado
    a la primera palabra en vez de flotar a la izquierda. */
@@ -263,9 +131,6 @@ em { font-style: italic; color: var(--accent); }
   display: inline-block;
   margin-top: 1.4rem;
   color: var(--muted);
-  font-size: 0.8rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
 }
 .status__dot {
   display: inline-block;
@@ -294,11 +159,10 @@ em { font-style: italic; color: var(--accent); }
 .contact-row:last-child { border-bottom: 1px solid var(--line); }
 .contact-row a,
 .contact-row span.value {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+  gap: 0.5rem var(--m);
   text-decoration: none;
   color: var(--fg);
   transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -308,13 +172,10 @@ em { font-style: italic; color: var(--accent); }
 .contact-row a:hover { padding-left: 1.4rem; }
 .contact-row a:hover .contact-row__label { color: var(--accent); }
 .contact-row__label {
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 .contact-row__value {
-  font-size: clamp(1.4rem, 4.5vw, 2.6rem);
+  font-size: clamp(1.4rem, 4vw, 2.6rem); /* 4vw: el correo cabe en su columna */
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -343,137 +204,16 @@ em { font-style: italic; color: var(--accent); }
   /* Contacto: etiqueta arriba y valor abajo (mas limpio en movil) */
   .contact-row a,
   .contact-row span.value {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
   }
   /* 6vw: el correo completo cabe en una linea desde 320px de ancho. */
   .contact-row__value { font-size: clamp(1rem, 6vw, 2.2rem); max-width: 100%; overflow-wrap: anywhere; }
-  /* Header: la marca y el menu se separan bien en pantallas chicas */
-  .site-header { gap: 0.4rem 1.2rem; padding: 1.1rem clamp(1.1rem, 5vw, 2rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { animation: none; opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
-}
-
-/* =========================================================
-   MENU LATERAL — boton toggle + panel deslizante (compartido
-   con index.html, ver docs/superpowers/specs/2026-07-09-menu-lateral-design.md)
-   ========================================================= */
-.menu-toggle {
-  position: fixed;
-  /* Centrado con el texto "KNOX" del .site-header: el padding-top del
-     header es fijo (1.4rem, no cambia con el viewport), asi que este
-     ajuste tampoco necesita clamp(). */
-  top: calc(1.4rem - 7px);
-  right: clamp(1.2rem, 3vw, 2rem);
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  padding: 10px;
-}
-.menu-toggle__icon { position: relative; width: 26px; height: 18px; display: block; }
-.menu-toggle__icon span {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--bone);
-  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.25s ease, background 0.25s ease;
-}
-.menu-toggle__icon span:nth-child(1) { top: 0; }
-.menu-toggle__icon span:nth-child(2) { top: 8px; }
-.menu-toggle__icon span:nth-child(3) { top: 16px; }
-.menu-toggle:hover .menu-toggle__icon span { background: #F6F4F3; }
-.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(2) { opacity: 0; }
-.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-.menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.menu-toggle.sin-anillo-foco:focus-visible { outline: none; }
-
-.menu-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 55;
-  background: rgba(33, 27, 24, 0.6);
-}
-.menu-overlay[hidden] { display: none; }
-
-.menu-panel {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 100%;
-  height: 100dvh;
-  width: min(420px, 92vw);
-  background: var(--bg);
-  border-left: 1px solid var(--line);
-  padding: clamp(5rem, 12vh, 7rem) clamp(1.6rem, 4vw, 2.4rem) clamp(2rem, 6vh, 3rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  will-change: transform;
-}
-
-.menu-panel__list {
-  list-style: none;
-}
-.menu-panel__item { border-bottom: 1px solid var(--line); }
-.menu-panel__item:first-child { border-top: 1px solid var(--line); }
-
-.menu-panel__link {
-  display: block;
-  padding: clamp(0.9rem, 2.4vh, 1.3rem) 0;
-  text-decoration: none;
-  color: var(--bone);
-  font-size: clamp(1.5rem, 4vw, 2.1rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition: color 0.25s ease;
-}
-.menu-panel__link .line { overflow: hidden; display: block; }
-.menu-panel__link .line > span { display: block; will-change: transform; }
-.menu-panel__num {
-  display: inline-block;
-  color: var(--ash);
-  font-size: 0.5em;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  margin-right: 0.5em;
-  vertical-align: middle;
-}
-.menu-panel__link:hover,
-.menu-panel__link.is-active { color: #F6F4F3; }
-.menu-panel__link.is-active .menu-panel__num { color: var(--bone); }
-.menu-panel__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.menu-panel__link.sin-anillo-foco:focus-visible { outline: none; }
-
-.menu-panel__contact {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding-top: clamp(1.2rem, 3vh, 1.8rem);
-  border-top: 1px solid var(--line);
-}
-.menu-panel__contact a {
-  color: var(--ash);
-  text-decoration: none;
-  font-size: 0.92rem;
-  letter-spacing: 0.02em;
-  transition: color 0.25s ease;
-}
-.menu-panel__contact a:hover { color: var(--bone); }
-.menu-panel__contact a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-@media (max-width: 640px) {
-  .menu-panel { width: 100vw; border-left: 0; }
 }
 
 /* =========================================================
@@ -503,8 +243,7 @@ em { font-style: italic; color: var(--accent); }
 .mz-mascara { display: block; overflow: hidden; }
 .mz-sube { display: block; }
 
-/* ---- Cabecera: la misma barra de las demas paginas (.site-header:
-   taupe translucido, blur y hairline abajo) con KNOX a la izquierda,
+/* ---- Cabecera: barra propia de los mosaicos (taupe translucido, blur y hairline abajo) con KNOX a la izquierda,
    las 3 areas al centro y el menu (fijo) a la derecha. Las areas usan
    el lenguaje del sitio: numeradas como el menu lateral (01 / 02 / 03),
    en mayusculas espaciadas como la marca, y al pasar el cursor el
@@ -518,7 +257,7 @@ em { font-style: italic; color: var(--accent); }
   z-index: 25;
   display: flex;
   align-items: center;
-  /* mismo alto que .site-header: 1.4rem arriba y abajo */
+  /* 1.4rem arriba y abajo */
   height: calc(1.4rem * 2 + 1.52rem);
   /* a la derecha queda el espacio del boton del menu (fijo) */
   padding: 0 calc(clamp(1.2rem, 3vw, 2rem) + 46px + 1rem) 0 clamp(1.25rem, 5vw, 3.5rem);
@@ -566,7 +305,7 @@ em { font-style: italic; color: var(--accent); }
   transition: color 0.3s ease;
 }
 .mc-areas__num {
-  font-size: 0.82em;
+  font-size: 0.92em;
   font-weight: 500;
   letter-spacing: 0.06em;
   color: var(--ash);
@@ -701,113 +440,99 @@ html.mz-cargando .mosaico-cargador {
   to { opacity: 0; visibility: hidden; }
 }
 
+/* El boton del menu se invierte segun lo que tenga debajo: las fotos y el
+   dibujo de Galopea pueden ser de fondo claro. */
+.mosaico-pagina .menu-toggle { mix-blend-mode: difference; }
+
 /* ---- Vista del proyecto: se abre encima del mosaico ----
-   Informacion en 5 de las 14 columnas, fotos en las otras 9, igual que
-   la referencia. El mosaico queda atras, apagado. */
+   Dos lados que no se confunden: a la izquierda una hoja de arena con el texto, a la
+   derecha la pared oscura con lo que ese texto cuenta, pegado al borde. El texto se
+   queda quieto mientras pasan sus imagenes (el tope lo calcula mosaico.js), y si hay
+   una sola queda centrada en la pared.
+   Jerarquia: 1) nombre, 2) titulo de capitulo, 3) texto, 4) filas, 5) notas. La
+   negrita es solo de los dos primeros. */
 .vista {
+  --barra: 3.8rem;
+  --hoja-arena: #EDE7E4;
+  --columna: calc(100% * 5 / 14);
+  --margen: clamp(1rem, 2vw, 2rem);
+  --junta: clamp(6px, 0.5vw, 10px);   /* entre la hoja y las fotos, y entre foto y foto */
+  --fg: #211B18;
+  --suave: #5E524C;
+  --quieto: #6A5D56;   /* lo que no se esta leyendo: 5:1 sobre arena */
+  --line: rgba(33, 27, 24, 0.2);
   position: fixed;
   inset: 0;
   z-index: 40;
-  display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
-  column-gap: var(--mz-gap);
-  padding: 0 var(--mz-pad);
-}
-.vista[hidden] { display: none; }
-.vista__info {
-  grid-column: 1 / span 5;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  padding: calc(var(--mz-texto) * 1.2) 0 2rem;
-  color: var(--fg);
-}
-.vista__cabeza {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.2em;
-}
-.vista__titulo { font: inherit; }
-/* El titulo recibe el foco al abrir (para lectores de pantalla); no
-   necesita anillo porque no es un control. */
-.vista__titulo:focus { outline: none; }
-.vista__pill { color: var(--fg); text-decoration: none; white-space: nowrap; transition: opacity 0.25s ease; }
-.vista__pill:hover { opacity: 0.6; }
-.vista__tipo { margin-top: 0.3em; color: var(--muted); }
-.vista__desc { margin-top: 2.7em; max-width: 47.5rem; }
-.vista__desc .mz-mascara { padding-bottom: 0.04em; }
-.vista__fichaw { position: relative; margin-top: 2.7em; }
-.vista__ficha { list-style: none; }
-/* Ficha numerada como la de la referencia: numero | dato | valor (el
-   valor ocupa 3 de 5 columnas). El <li> es la mascara y la fila sube. */
-.vista__dato { overflow: hidden; }
-.vista__fila {
-  display: grid;
-  /* numero | dato | valor. La referencia usa 5 columnas iguales, pero sus
-     datos son palabras cortas (Dev, Year); "Herramientas" o "Producto
-     final" necesitan una columna un poco mas ancha. */
-  grid-template-columns: minmax(2em, 0.7fr) minmax(7em, 1.3fr) minmax(0, 3fr);
-  column-gap: 20px;
-  padding: 0.15em 0;
-}
-.vista__fila .v.is-pendiente { color: var(--muted); }
-/* La pastilla que sigue a la fila de la ficha bajo el cursor. */
-.vista__resalte {
-  position: absolute;
-  z-index: -1;
-  left: -8px;
-  right: -8px;
-  top: 0;
-  height: 1.4em;
-  border-radius: 5px;
-  background: rgba(246, 244, 243, 0.15);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  opacity: 0;
-  pointer-events: none;
-}
-/* "Volver": en escritorio lo hace la etiqueta del cursor (clic en esta
-   columna); este boton queda para teclado y pantallas tactiles. */
-.vista__volver {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-  background: none;
-  color: var(--fg);
-  font: inherit;
-  cursor: pointer;
-}
-.vista__volver:focus-visible {
-  position: static;
-  width: auto;
-  height: auto;
-  clip-path: none;
-  margin-top: auto;
-  align-self: flex-start;
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-.vista__media {
-  grid-column: 6 / span 9;
-  height: 100vh;
-  height: 100svh;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(12px, 1.04vw, 18px);
-  padding: clamp(12px, 1.1vw, 18px) 0;
+  color: #3F3530;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
 }
-.vista__media::-webkit-scrollbar { display: none; }
+.vista::-webkit-scrollbar { display: none; }
+.vista[hidden] { display: none; }
+.vista.is-foco { overflow: hidden; }
+.vista button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.vista button:focus-visible, .vista a:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+.vista :is(h1, h2):focus { outline: none; }   /* reciben el foco, pero no son un control */
+
+.vista__panel { position: fixed; top: 0; bottom: 0; left: 0; width: var(--columna); background: var(--hoja-arena); }
+.vista__barra, .vista__indice { position: fixed; z-index: 2; left: 0; width: var(--columna); padding: 0 var(--margen); background: var(--hoja-arena); }
+.vista__barra { top: 0; height: var(--barra); display: flex; align-items: center; justify-content: space-between; color: var(--fg); }
+.vista__barra a { color: inherit; text-decoration: none; padding: 0.6rem 0; }
+.vista__barra a:hover, .vista__volver:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.vista__volver { padding: 0.6rem 0.8rem 0.6rem 0 !important; }
+
+/* El indice de capitulos, abajo a la izquierda. */
+.vista__indice { bottom: 0; padding: 0.9rem var(--margen) calc(var(--margen) - 0.2rem); }
+.vista__indice::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 2.5rem; background: linear-gradient(to top, var(--hoja-arena), rgba(237, 231, 228, 0)); pointer-events: none; }
+.vista__indice ol { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--filas), auto); column-gap: var(--mz-gap); }
+.vista__indice button { padding: 0.2rem 0; font-size: 0.9rem; line-height: 1.35; color: var(--quieto); transition: color 0.25s ease; }
+.vista__indice button:hover, .vista__indice [aria-current] { color: var(--fg); }
+.vista__indice [aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+
+.paso { position: relative; display: grid; grid-template-columns: var(--columna) minmax(0, 1fr); align-items: start; min-height: 100svh; padding-bottom: clamp(3rem, 12vh, 7rem); }
+.paso:last-child { padding-bottom: 0; }
+.paso__texto { position: sticky; top: 0; padding: calc(var(--barra) + 1.4rem) var(--margen) 1.6rem; }
+.paso__media { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--junta); padding-left: var(--junta); }
+
+.vista h1 { font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: var(--fg); text-wrap: balance; }
+.vista h2 { font-size: clamp(1.6rem, 2.3vw, 2.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; color: var(--fg); text-wrap: balance; }
+.vista h2 + p { margin-top: 0.9rem; }
+.vista__tipo { margin-top: 0.7rem; color: var(--suave); }
+.vista__desc { margin-top: 1.8rem; }
+.vista__desc, .vista h2 + p { max-width: 46ch; font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.45; text-wrap: pretty; }
+.vista__ficha { margin-top: 1.9rem; font-size: 0.95rem; line-height: 1.42; }
+.vista__ficha div { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.vista__ficha dt, .vista__ficha .is-pendiente { color: var(--quieto); }
+.vista__ficha dd { text-wrap: pretty; }
+
+/* Las filas de un capitulo. Con --sigue, se enciende la de la foto que se esta viendo. */
+.paso__lista { margin-top: 1.6rem; }
+.paso__lista div { padding: 0.7rem 0; border-top: 1px solid var(--line); transition: border-color 0.35s ease; }
+.paso__lista dt { color: var(--fg); }
+.paso__lista dd { color: var(--suave); font-size: 0.95rem; line-height: 1.42; text-wrap: pretty; }
+.paso__nota { margin-top: 1.4rem; max-width: 46ch; font-size: 0.82rem; line-height: 1.45; color: var(--quieto); }
+@media (min-width: 650px) {
+  .paso__lista--sigue dt, .paso__lista--sigue dd { color: var(--quieto); transition: color 0.35s ease; }
+  .paso__lista--sigue .is-on { border-color: var(--fg); }
+  .paso__lista--sigue .is-on dt { color: var(--fg); }
+  .paso__lista--sigue .is-on dd { color: #3F3530; }
+}
+@media (min-width: 650px) and (max-width: 999px) {
+  .vista__indice ol { display: block; }
+  .vista__ficha div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (min-width: 650px) and (max-height: 680px) {
+  .vista__indice { display: none; }
+  .lamina--renglones .lamina__cara { padding-top: 4rem; }   /* que el boton del menu no la pise */
+}
+
 .vista__foto {
   position: relative;
-  flex: none;
   margin: 0;
   overflow: hidden;
   background: #2A231F;
@@ -815,18 +540,53 @@ html.mz-cargando .mosaico-cargador {
 }
 .vista__foto img { display: block; width: 100%; height: auto; }
 /* Video del proyecto (proyectos.js -> video: link de YouTube o Vimeo).
-   Ancho de la columna en 16:9, pero nunca mas alto que la pantalla
-   (menos el margen de arriba y abajo de .vista__media). */
+   Ancho de la columna en 16:9, pero nunca mas alto que la pantalla. */
 .vista__video {
   position: relative;
-  flex: none;
-  width: min(100%, (100svh - 2 * clamp(12px, 1.1vw, 18px)) * 16 / 9);
-  align-self: center;
+  width: min(100%, 100svh * 16 / 9);
+  justify-self: center;
   aspect-ratio: 16 / 9;
   background: #000;
   overflow: hidden;
 }
 .vista__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Las laminas: cuadros hechos con texto (mosaico.js -> LAMINAS), con el papel y el
+   carmin de la presentacion de SIICOR. Las medidas van por el ancho de la lamina. */
+.lamina { container-type: inline-size; --carmin: #B01048; background: #F6EEE2; color: #211B18; }
+.lamina__cara { position: relative; min-height: max(100svh, 62.5cqi); padding: clamp(1.3rem, 5.5cqi, 3.4rem); display: grid; align-content: center; }
+.lamina :is(ul, ol) { list-style: none; }
+.lamina--renglones dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0.3rem 2rem; align-items: baseline; padding: clamp(0.8rem, 2.4cqi, 1.5rem) 0; border-top: 1px solid rgba(33, 27, 24, 0.22); }
+.lamina--renglones dl div:first-child { border-top: 0; }
+.lamina--renglones dt { font-size: clamp(1.25rem, 3.5cqi, 2.1rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; color: var(--carmin); text-wrap: balance; }
+.lamina--renglones dd { font-size: clamp(0.95rem, 1.9cqi, 1.1rem); line-height: 1.42; text-wrap: pretty; }
+.lamina--tachado li + li { margin-top: clamp(1.6rem, 5cqi, 3rem); }
+.lamina--tachado s { font-size: clamp(1.7rem, 6.6cqi, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; text-decoration: line-through; text-decoration-color: var(--carmin); text-decoration-thickness: 0.07em; }
+.lamina--tachado p { margin-top: 0.5rem; font-size: clamp(1rem, 2.4cqi, 1.4rem); line-height: 1.35; color: var(--carmin); }
+.lamina--matriz .lamina__cara { background: linear-gradient(rgba(33, 27, 24, 0.4), rgba(33, 27, 24, 0.4)) 50% 50% / 1px 74% no-repeat, linear-gradient(rgba(33, 27, 24, 0.4), rgba(33, 27, 24, 0.4)) 50% 50% / 62% 1px no-repeat; }
+.eje, .lamina--matriz b { position: absolute; transform: translate(-50%, -50%); }
+.eje { font-size: clamp(0.8rem, 1.9cqi, 1.05rem); line-height: 1.25; }
+.eje--0 { left: 50%; top: 7%; }
+.eje--1 { left: 50%; top: 93%; }
+.eje--2 { left: 4%; top: 50%; transform: translateY(-50%); max-width: 14cqi; }
+.eje--3 { right: 4%; top: 50%; transform: translateY(-50%); max-width: 14cqi; text-align: right; }
+.lamina--matriz b { padding-top: 1.6em; font-size: clamp(1.1rem, 3.6cqi, 2.2rem); line-height: 1; letter-spacing: -0.03em; color: var(--carmin); }
+.lamina--matriz b::before { content: ''; position: absolute; left: 50%; top: 0; width: 0.8em; height: 0.8em; margin-left: -0.4em; border-radius: 50%; background: currentColor; }
+.lamina--ciclo .lamina__cara { padding: 0; min-height: max(100svh, 72cqi); }
+.lamina--ciclo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lamina--ciclo path { fill: none; stroke: var(--carmin); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.lamina--ciclo li { position: absolute; transform: translate(-50%, -50%); width: 21cqi; text-align: center; font-size: clamp(0.72rem, 2.2cqi, 1.3rem); line-height: 1.2; text-wrap: balance; }
+.lamina--pregunta { background: var(--carmin); color: #FFF; }
+.lamina--pregunta p { font-size: clamp(1.35rem, 4.3cqi, 2.6rem); font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; text-wrap: pretty; }
+
+/* Del dia a la noche: la misma camara, y la linea decide hasta donde. */
+.noche { --corte: 50%; position: relative; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.noche img { display: block; width: 100%; height: auto; pointer-events: none; }
+.noche img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--corte)); }
+.noche::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--corte); width: 2px; margin-left: -1px; background: #EDE7E4; pointer-events: none; }
+.noche::before { content: ''; position: absolute; z-index: 1; top: 50%; left: var(--corte); width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: #EDE7E4; pointer-events: none; }
+.noche input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.noche:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Enfoque: una foto sola, grande, al centro. */
 .vista__velo {
@@ -850,7 +610,7 @@ html.mz-cargando .mosaico-cargador {
   will-change: transform, left, top, width, height;
 }
 
-/* Cursor con etiqueta (Volver / Ampliar / Cerrar), solo con mouse. */
+/* Cursor con etiqueta (Ampliar / Cerrar), solo con mouse. */
 .mosaico-cursor {
   position: fixed;
   left: 0;
@@ -864,11 +624,9 @@ html.mz-cargando .mosaico-cargador {
   transition: opacity 0.2s ease;
 }
 .mosaico-cursor.is-visible { opacity: 1; }
-.mosaico-pagina.con-cursor .vista__info,
+.mosaico-pagina.con-cursor .noche { cursor: ew-resize; }
 .mosaico-pagina.con-cursor .vista__foto,
 .mosaico-pagina.con-cursor .vista__velo { cursor: none; }
-.mosaico-pagina.con-cursor .vista__info a,
-.mosaico-pagina.con-cursor .vista__info .vista__dato a { cursor: pointer; }
 
 /* ---- Movil (<650px), como la referencia ---- */
 @media (max-width: 649px) {
@@ -896,34 +654,141 @@ html.mz-cargando .mosaico-cargador {
   .mosaico__item--primero { grid-column: 1 / span 2; }
   .mosaico__num { visibility: hidden; }
 
-  /* La vista se apila: informacion arriba, fotos abajo, y un "Cerrar"
-     fijo abajo al centro (el "Close" de la referencia en movil). */
-  .vista {
-    display: block;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--bg);
-    padding-bottom: 5rem;
-  }
-  .vista__info { padding-bottom: 2.4em; }
-  /* el boton del menu (fijo arriba a la derecha) no tapa "Behance" */
-  .vista__cabeza { padding-right: calc(clamp(1.2rem, 3vw, 2rem) + 46px); }
-  .vista__media { height: auto; overflow: visible; padding: 0; }
+  /* La ficha se apila: cada texto con sus imagenes debajo, y un "Volver" fijo
+     abajo al centro. */
+  .vista { --margen: 1.1rem; background: var(--hoja-arena); padding-bottom: 5rem; }
+  .vista__panel, .vista__indice { display: none; }
+  .vista__barra { position: static; width: auto; justify-content: flex-start; }
+  .paso { display: block; min-height: 0; padding-bottom: 4rem; }
+  .paso__texto { position: static; padding: 0 var(--margen) 1.5rem; }
+  .paso--inicio .paso__texto { padding-top: 0.6rem; }
+  .paso__media { min-height: 0; padding-left: 0; }
+  .vista__ficha div { grid-template-columns: 6.4rem minmax(0, 1fr); }
+  .lamina__cara { min-height: 0; }
+  .lamina--renglones dl div { grid-template-columns: minmax(0, 1fr); }
+  .lamina--pregunta .lamina__cara, .lamina--tachado .lamina__cara { min-height: 90cqi; }
+  .lamina--ciclo .lamina__cara, .lamina--matriz .lamina__cara { min-height: 110cqi; }
+  .lamina--ciclo li { width: 19cqi; }
   .vista__volver,
   .vista__volver:focus-visible {
     position: fixed;
     left: 50%;
-    bottom: 14px;
+    bottom: 10px;
     z-index: 50;
-    width: auto;
-    height: 26px;
-    padding: 0 8px;
-    clip-path: none;
+    min-height: 44px;
+    padding: 0 1.1rem !important;
     transform: translateX(-50%);
     border-radius: 5px;
-    background: rgba(33, 27, 24, 0.6);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    line-height: 26px;
+    background: #211B18 !important;
+    color: #F6F4F3 !important;
   }
+}
+
+/* La pieza viva de Galopea (galopea.js): una hoja de papel que se queda quieta
+   mientras se baja por .armado. En escritorio, lo que dice cada paso va a la
+   izquierda, con el texto del capitulo (.paso__vivo). */
+.armado {
+  --arriba: 0px;
+  --abajo: var(--arriba);
+  --hoja: calc(100vh - var(--arriba) - var(--abajo));
+  --hoja: calc(100svh - var(--arriba) - var(--abajo));
+  position: relative;
+  flex: none;
+  height: calc(var(--hoja) * 9);
+}
+.armado.is-foto { height: var(--hoja); }   /* sin WebGL queda la portada */
+.armado__hoja {
+  --papel: #F6F4F3;
+  --tinta: #211B18;
+  --gris: #6A5D56;
+  --lado: clamp(18px, 2.4vw, 34px);
+  position: sticky;
+  top: var(--arriba);
+  height: var(--hoja);
+  overflow: hidden;
+  background: var(--papel);
+  color: var(--tinta);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.armado__hoja ::selection { background: var(--tinta); color: var(--papel); }
+/* La portada se ve mientras carga el dibujo, y se queda si no hay WebGL. */
+.armado__portada { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.armado__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; cursor: grab; }
+.armado__lienzo:active { cursor: grabbing; }
+.con-cursor .armado__lienzo { cursor: none; }
+.con-cursor .is-arrastra .armado__lienzo { cursor: grabbing; }
+.con-cursor .con-dibujo.is-arrastra .armado__lienzo { cursor: crosshair; }
+.armado__hoja.is-vivo .armado__lienzo { opacity: 1; }
+.armado__hoja:not(.is-vivo) > :not(.armado__portada) { visibility: hidden; }
+.armado__lienzo:focus { outline: none; }
+.armado__lienzo:focus-visible { outline: 2px solid #788F98; outline-offset: -6px; }
+
+/* El dibujo se desvanece hacia abajo, donde van los controles. */
+.armado__hoja::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: linear-gradient(to top, var(--papel) 34%, rgba(246, 244, 243, 0)); pointer-events: none; }
+.armado__notas, .armado__texto, .armado__pie, .armado__linea { z-index: 1; }
+.armado__texto { position: absolute; left: var(--lado); top: var(--lado); max-width: min(27rem, calc(100% - 2 * var(--lado))); pointer-events: none; }
+.armado__titulo { font-size: clamp(1.45rem, 2.1vw, 2.05rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+.armado__frase { margin-top: 0.6em; max-width: 34ch; font-size: clamp(0.95rem, 1.05vw, 1.06rem); line-height: 1.38; color: var(--gris); text-wrap: pretty; }
+.armado__frase b { color: var(--tinta); font-weight: 700; }
+.paso__vivo { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--fg); min-height: 11.5rem; }
+.paso__vivo:empty { display: none; }
+.paso__vivo .armado__texto { position: static; max-width: 46ch; }
+.paso__vivo .armado__titulo { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.2; letter-spacing: -0.015em; color: var(--fg); }
+.paso__vivo .armado__frase { font-size: 1rem; line-height: 1.45; color: #3F3530; }
+.paso__vivo .armado__frase b { color: var(--fg); }
+.armado__texto .entra { animation: armado-entra 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes armado-entra { from { opacity: 0; transform: translateY(0.5em); } }
+
+.armado__notas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; }
+.armado__notas line { stroke: var(--tinta); stroke-width: 2; }
+.armado__notas circle { fill: var(--tinta); }
+.armado__notas text { fill: var(--tinta); font-size: 15px; font-weight: 700; }
+
+/* Usos, pieles y borrar: aparecen cuando el armado llega a ellos. */
+.armado__pie { position: absolute; left: var(--lado); right: var(--lado); bottom: 52px; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; pointer-events: none; }
+.armado__usos, .armado__pieles, .armado__cuenta { opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+.con-usos .armado__usos, .con-piel .armado__pieles, .con-dibujo .armado__cuenta { opacity: 1; visibility: visible; transition: opacity 0.35s ease; pointer-events: auto; }
+.armado button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.armado button:focus-visible { outline: 2px solid #788F98; outline-offset: 3px; }
+.armado__usos { display: grid; justify-items: start; }
+.armado .armado__uso { padding: 0.2rem 0; font-size: 1rem; line-height: 1.25; color: var(--gris); transition: color 0.2s ease; }
+.armado__uso:hover { color: var(--tinta); }
+.armado .armado__uso[aria-pressed="true"] { color: var(--tinta); font-weight: 700; }
+.armado__pieles { display: flex; gap: 0.2rem; margin-left: auto; }
+.armado .armado__piel { width: 40px; height: 40px; padding: 8px; }
+.armado__piel::before { content: ''; display: block; height: 100%; background: var(--piel); border: 1px solid rgba(33, 27, 24, 0.35); }
+.armado__piel[aria-pressed="true"]::before { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.armado__cuenta { position: absolute; right: 0; bottom: 3.4rem; font-size: 0.95rem; }
+.armado__cuenta button { margin-left: 0.8em; font-weight: 700; border-bottom: 1px solid currentColor; }
+
+/* La linea de abajo: por donde va el armado. */
+.armado__linea { position: absolute; left: var(--lado); right: var(--lado); bottom: 24px; height: 1px; background: rgba(33, 27, 24, 0.28); }
+.armado__avance { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--tinta); transform: scaleX(0); transform-origin: 0 50%; }
+.armado .armado__paso { position: absolute; top: -16px; width: 24px; height: 33px; margin-left: -12px; }
+.armado__paso::before { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -4px 0 0 -3.5px; border-radius: 50%; background: var(--papel); border: 1px solid rgba(33, 27, 24, 0.55); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); box-sizing: border-box; }
+.armado__paso.is-hecho::before { background: var(--tinta); border-color: var(--tinta); }
+.armado__paso:hover::before, .armado__paso[aria-current]::before { transform: scale(1.7); }
+
+@media (max-width: 649px) {
+  /* La hoja va entre el boton del menu y el de volver, que en celular son fijos. */
+  .armado { --arriba: 56px; --abajo: 54px; }
+  .armado__hoja { top: var(--arriba); }
+  .armado__portada { object-fit: contain; }
+  .armado__pie { bottom: 42px; flex-direction: column; align-items: stretch; gap: 0; }
+  .armado__usos { display: flex; flex-wrap: wrap; margin-inline: -0.5rem; order: 2; }
+  .armado .armado__uso { padding: 0.6rem 0.5rem; font-size: 0.95rem; }
+  .armado__pieles { margin: 0 0 0 -10px; }
+  .armado__cuenta { top: 0.6rem; bottom: auto; }
+}
+/* Con el dedo, blancos mas grandes. */
+@media (pointer: coarse) {
+  .armado .armado__piel { width: 44px; height: 44px; padding: 10px; }
+}
+@media (pointer: coarse) and (min-width: 650px) {
+  .armado .armado__uso { padding: 0.55rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .armado__texto .entra { animation: none; }
+  .armado__paso::before, .armado__usos, .armado__pieles, .armado__cuenta { transition: none !important; }
 }

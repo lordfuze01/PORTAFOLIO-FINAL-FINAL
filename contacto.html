@@ -8,37 +8,36 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23211B18'/%3E%3Ctext x='32' y='47' font-family='Helvetica,Arial,sans-serif' font-size='42' font-weight='800' fill='%23EDE7E4' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
     <meta name="theme-color" content="#211B18" />
     <link rel="stylesheet" href="./pagina.css" />
+    <link rel="stylesheet" href="./sitio.css" />
+    <script src="./barra.js"></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="site-header__brand" href="index.html#main">KNOX</a>
-      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
-        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-    </header>
+    <nav class="barra" aria-label="Personal / Business">
+      <a href="index.html#main" aria-current="true">Personal<i class="barra__raya" aria-hidden="true"></i></a>
+      <a href="business.html">Business</a>
+    </nav>
+    <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
+      <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <button type="button" class="idioma" id="idioma"></button>
 
     <main class="page">
-      <span class="eyebrow reveal">Let's talk</span>
-      <h1 class="page__title reveal">Contact</h1>
-      <p class="page__lead reveal">
-        Got a raw idea? Let's make it real, with you at every step.
-        Reach me wherever you like.
-      </p>
+      <h1 class="page__title reveal" data-es="Contacto">Contact</h1>
+      <p class="page__lead reveal" data-es="¿Tienes una idea cruda? La hacemos realidad, contigo en cada paso. Escríbeme por donde prefieras.">Got a raw idea? Let's make it real, with you at every step. Reach me wherever you like.</p>
       <p class="status reveal">
-        <span class="status__dot" aria-hidden="true"></span>
-        Available for projects — Bogotá / remote
+        <span class="status__dot" aria-hidden="true"></span><span data-es="Disponible para proyectos, en Bogotá o remoto">Available for projects, in Bogotá or remote</span>
       </p>
 
       <ul class="contact-list reveal">
         <li class="contact-row">
           <a href="mailto:sencisoballesta@gmail.com">
-            <span class="contact-row__label">Email</span>
+            <span class="contact-row__label" data-es="Correo">Email</span>
             <span class="contact-row__value">sencisoballesta@gmail.com</span>
           </a>
         </li>
         <li class="contact-row">
           <a href="tel:+573162801718">
-            <span class="contact-row__label">Phone</span>
+            <span class="contact-row__label" data-es="Celular">Phone</span>
             <span class="contact-row__value">+57 316 280 1718</span>
           </a>
         </li>
@@ -54,15 +53,13 @@
     <footer class="site-footer">
       <div class="site-footer__row">
         <div>
-          <h3>KNOX</h3>
-          <p class="text-lg mt-sm" style="max-width: 34ch">
-            Creative direction. Human centered creation, from Bogotá.
-          </p>
+          <p class="site-footer__marca">KNOX</p>
+          <p class="text-lg mt-sm" style="max-width: 34ch" data-es="Dirección creativa. Creación centrada en lo humano, desde Bogotá.">Creative direction. Human centered creation, from Bogotá.</p>
         </div>
         <div class="site-footer__contact">
           <a href="mailto:sencisoballesta@gmail.com">sencisoballesta@gmail.com</a>
           <a href="https://www.instagram.com/by_kn0x/" target="_blank" rel="noopener">@by_kn0x</a>
-          <span style="color: #766860">Bogotá, Colombia</span>
+          <span style="color: #A3968F">Bogotá, Colombia</span>
         </div>
       </div>
       <p class="site-footer__legal">© 2026 KNOX</p>
@@ -74,17 +71,17 @@
           <ol class="menu-panel__list">
             <li class="menu-panel__item">
               <a class="menu-panel__link" href="index.html#main">
-                <span class="line"><span><span class="menu-panel__num">01</span>Home</span></span>
+                <span class="line"><span><span class="menu-panel__num">01</span><span data-es="Inicio">Home</span></span></span>
               </a>
             </li>
             <li class="menu-panel__item">
               <a class="menu-panel__link" href="trabajos.html">
-                <span class="line"><span><span class="menu-panel__num">02</span>Work</span></span>
+                <span class="line"><span><span class="menu-panel__num">02</span><span data-es="Proyectos">Work</span></span></span>
               </a>
             </li>
             <li class="menu-panel__item">
               <a class="menu-panel__link is-active" href="contacto.html">
-                <span class="line"><span><span class="menu-panel__num">03</span>Contact</span></span>
+                <span class="line"><span><span class="menu-panel__num">03</span><span data-es="Contacto">Contact</span></span></span>
               </a>
             </li>
           </ol>
@@ -97,6 +94,6 @@
     </div>
 
     <script src="./lib/gsap.min.js"></script>
-    <script src="./menu.js"></script>
+    <script src="./sitio.js"></script>
   </body>
 </html>

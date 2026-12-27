@@ -8,8 +8,12 @@ colors:
   hueso-titular: "#F6F4F3"
   pizarra-senal: "#788F98"
   gris-lectura: "#B1A6A0"
-  gris-nota: "#8C7C73"
-  gris-pie: "#766860"
+  gris-nota: "#9A8B82"
+  gris-pie: "#A3968F"
+  tinta-lectura: "#3F3530"
+  tinta-suave: "#5E524C"
+  tinta-quieta: "#6A5D56"
+  gris-parrafo: "#D9D0CB"
   hairline-clara: "rgba(237, 231, 228, 0.16)"
   hairline-oscura: "#3A312C"
   blanco-apertura: "#FFFFFF"
@@ -213,9 +217,9 @@ cual como el único acento, reemplazando la terracota.
   la arena, nunca puro.
 - **Gris Lectura** (#B1A6A0): texto secundario y párrafos de las páginas internas, misma
   familia tonal que el fondo y la arena.
-- **Gris Nota** (#8C7C73): metadato de bajo peso — numeración del menú, el tipo y los
+- **Gris Nota** (#9A8B82): metadato de bajo peso — numeración del menú, el tipo y los
   "Próximamente" de la vista de proyecto, eyebrow del archivo, servicios y datos del cierre.
-- **Gris Pie** (#766860): línea legal y ciudad en los footers. El escalón más bajo.
+- **Gris Pie** (#A3968F): línea legal y ciudad en los footers. El escalón más bajo.
 - **Hairline Clara** (rgba(237, 231, 228, 0.16)): la línea fina sobre el fondo oscuro en
   `index.html`. Traslúcida sobre la arena, no gris: la línea es del mismo material que el
   texto.
@@ -259,9 +263,6 @@ del fondo a mitad de un cambio. Pizarra Señal nunca es un capítulo (rompería 
 
 **Display / Body / Label Font:** 'Helvetica Neue', Helvetica, Arial, sans-serif — una sola
 familia para todo el sitio.
-**Fuente variable (excepción localizada):** 'Roboto Flex Variable', autohospedada en
-`lib/roboto-flex-variable.woff2` (`wght` 100–1000, `wdth` 25–151%). Existe solo para el
-titular con efecto de presión de `knox.html`; no es una segunda fuente del sistema.
 
 **Character:** Helvetica llevada a sus dos extremos y nada en el medio. Arriba, 700–800
 con tracking negativo (hasta -0.04em) y interlineado por debajo de 1: bloques compactos y
@@ -477,14 +478,24 @@ riel lateral y a las páginas de proyecto sueltas). Cada categoría (`trabajos-*
 es un mosaico de todas las fotos de sus proyectos: 14 columnas, cada foto ocupa 2 (7
 por fila), rótulo con el nombre del proyecto sobre su primera foto y el número 1, 2,
 3… a la derecha, texto de ~16px peso 500. Al pasar el cursor por un proyecto, los
-demás bajan al 20%. Clic: las fotos del proyecto vuelan con giro 3D a la columna
-derecha (9/14) y la información sube línea a línea en la izquierda (5/14): nombre,
-"Behance ↗", tipo, descripción y ficha numerada con una pastilla que sigue a la fila
-bajo el cursor. El cursor es una etiqueta: "Volver" sobre la información (clic
-cierra), "Ampliar" sobre una foto (la lleva sola al centro) y "Cerrar". La dirección
-cambia a `#id` y "atrás" cierra. Todo sale de `proyectos.js` y `mosaico.js`. En <650px:
-2 fotos por fila, solo las dos primeras de cada proyecto, y la vista apilada con
-"Volver" fijo abajo.
+demás bajan al 20%. Clic: la foto vuela con giro 3D a su sitio y se abre la ficha.
+
+La ficha se lee por capítulos y tiene dos lados que no se confunden. A la izquierda (5/14),
+una hoja de arena con todo el texto; a la derecha (9/14), la pared oscura con lo que ese
+texto cuenta, pegado al borde: fotos, el armado en 3D o una lámina. Entre la hoja y las
+fotos, y entre foto y foto, va la misma junta oscura. Una imagen sola queda centrada en la
+pared y las láminas la llenan. En celular todo va sobre arena. El texto se queda quieto
+mientras pasan sus imágenes, y si la lista tiene una fila por foto se enciende la de la foto
+que se está viendo. "Volver" arriba a la izquierda; abajo, el índice de capítulos.
+
+Jerarquía de la izquierda: solo el nombre y los títulos de capítulo van en negrita (700); el
+texto va en 400, las filas más pequeñas y las notas en gris. Las láminas de SIICOR usan el
+papel y el carmín de su presentación: son color del proyecto, no del sitio.
+
+El cursor es una etiqueta: "Ampliar" sobre una foto (la lleva sola al centro) y "Cerrar". La
+dirección cambia a `#id` y "atrás" cierra. Todo sale de `proyectos.js` y `mosaico.js`. En
+<650px: 2 fotos por fila, solo las dos primeras de cada proyecto, y la ficha apilada (cada
+texto con sus imágenes debajo) con "Volver" fijo abajo.
 
 ### Disponibilidad
 

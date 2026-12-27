@@ -1,0 +1,354 @@
+/* ====== LO QUE COMPARTEN TODAS LAS PAGINAS ======
+   1. Base, menu, franja Personal / Business y su transicion
+   2. Knox y sus gestos
+   3. La escena del hilo (home)
+   4. Proyectos en franjas
+   5. Knox, el acompanante */
+
+/* Lo que comparten todas las paginas: el margen, los titulos, los enlaces,
+   la franja Personal / Business y el boton de idioma. */
+:root {
+  --m: clamp(1.4rem, 3vw, 2.6rem);        /* el unico margen lateral */
+  --aire: clamp(3.5rem, 9vh, 6rem);       /* aire entre secciones */
+  --knox: clamp(4.6rem, 9vw, 7.5rem);
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.titulo { font-size: clamp(1.7rem, 3vw, 2.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; max-width: 18ch; text-wrap: balance; }
+.enlace { display: inline-block; color: inherit; font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
+.enlace:hover { color: var(--accent, #788F98); }
+.enlace:focus-visible { outline: 2px solid #788F98; outline-offset: 3px; }
+
+.idioma { position: fixed; top: 0; left: var(--m); z-index: 56; height: 3.5rem; background: none; border: 0; cursor: pointer; color: #EDE7E4; font: 700 0.78rem/1 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.18em; }
+.idioma:focus-visible { outline: 2px solid #788F98; outline-offset: 3px; }
+
+/* ---------- Menu lateral: boton y panel ---------- */
+.menu-toggle {
+  position: fixed;
+  /* Centrado con el texto "KNOX" de la cabecera de los mosaicos. */
+  top: calc(1.4rem - 7px);
+  right: clamp(1.2rem, 3vw, 2rem);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 10px;
+}
+.menu-toggle__icon { position: relative; width: 26px; height: 18px; display: block; }
+.menu-toggle__icon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--bone);
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.25s ease, background 0.25s ease;
+}
+.menu-toggle__icon span:nth-child(1) { top: 0; }
+.menu-toggle__icon span:nth-child(2) { top: 8px; }
+.menu-toggle__icon span:nth-child(3) { top: 16px; }
+.menu-toggle:hover .menu-toggle__icon span { background: #F6F4F3; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.menu-toggle.sin-anillo-foco:focus-visible { outline: none; }
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(33, 27, 24, 0.6);
+}
+.menu-overlay[hidden] { display: none; }
+
+.menu-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  height: 100dvh;
+  width: min(420px, 92vw);
+  background: #211B18;   /* siempre oscuro */
+  border-left: 1px solid var(--line);
+  padding: clamp(5rem, 12vh, 7rem) clamp(1.6rem, 4vw, 2.4rem) clamp(2rem, 6vh, 3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform;
+}
+
+.menu-panel__list {
+  list-style: none;
+}
+.menu-panel__item { border-bottom: 1px solid var(--line); }
+.menu-panel__item:first-child { border-top: 1px solid var(--line); }
+
+.menu-panel__link {
+  display: block;
+  padding: clamp(0.9rem, 2.4vh, 1.3rem) 0;
+  text-decoration: none;
+  color: var(--bone);
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease;
+}
+.menu-panel__link .line { overflow: hidden; display: block; }
+.menu-panel__link .line > span { display: block; will-change: transform; }
+.menu-panel__num {
+  display: inline-block;
+  color: var(--ash);
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  margin-right: 0.5em;
+  vertical-align: middle;
+}
+.menu-panel__link:hover,
+.menu-panel__link.is-active { color: #F6F4F3; }
+.menu-panel__link.is-active .menu-panel__num { color: var(--bone); }
+.menu-panel__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.menu-panel__link.sin-anillo-foco:focus-visible { outline: none; }
+
+.menu-panel__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: clamp(1.2rem, 3vh, 1.8rem);
+  border-top: 1px solid var(--line);
+}
+.menu-panel__contact a {
+  color: var(--ash);
+  text-decoration: none;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  transition: color 0.25s ease;
+}
+.menu-panel__contact a:hover { color: var(--bone); }
+.menu-panel__contact a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .menu-panel { width: 100vw; border-left: 0; }
+}
+
+/* ---------- Franja Personal / Business ---------- */
+.barra {
+  --tinta: #EDE7E4; --fondo: #211B18; --raya: rgba(237, 231, 228, 0.16);
+  position: fixed; inset: 0 0 auto; z-index: 55; height: 3.5rem;
+  display: flex; justify-content: center; align-items: stretch; gap: clamp(2rem, 6vw, 4rem);
+  background: var(--fondo); border-bottom: 1px solid var(--raya);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+.barra a {
+  position: relative; display: flex; align-items: center;
+  color: var(--tinta); opacity: 0.6; text-decoration: none;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  transition: opacity 0.25s ease;
+}
+.barra a::after {
+  content: ''; position: absolute; left: 0; right: 0.18em; bottom: -1px; height: 2px;
+  background: var(--tinta); transform: scaleX(0); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.barra a:hover, .barra a[aria-current] { opacity: 1; }
+.barra a:hover::after, .barra a[aria-current]::after { transform: scaleX(1); }
+.barra a:focus-visible { outline: 2px solid #788F98; outline-offset: -6px; }
+body:not(.mosaico-pagina) .menu-toggle { top: calc((3.5rem - 38px) / 2); }
+body:not(.mosaico-pagina) .menu-toggle .menu-toggle__icon span { background: #EDE7E4 !important; }
+
+/* ---------- Transicion Personal <-> Business ----------
+   La pagina nueva entra como una cortina en diagonal. BY KNOX esta en el
+   mismo sitio en las dos, asi que al pasar el borde las letras se invierten.
+   La franja se queda quieta y su raya se desliza de una palabra a la otra. */
+.barra { view-transition-name: barra; }
+.idioma { view-transition-name: idioma; }
+.barra ~ .menu-toggle, .menu-toggle { view-transition-name: menu; }
+.barra__raya { position: absolute; left: 0; right: 0.18em; bottom: -1px; height: 2px; background: var(--tinta); view-transition-name: raya; }
+.barra a[aria-current]::after { display: none; }
+html:active-view-transition-type(a-business, a-personal)::view-transition-group(raya) { animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.77, 0, 0.18, 1); }
+
+html:active-view-transition-type(a-business, a-personal)::view-transition-old(root),
+html:active-view-transition-type(a-business, a-personal)::view-transition-new(root) { mix-blend-mode: normal; }
+html:active-view-transition-type(a-business, a-personal)::view-transition-old(root) { animation: cortina-apaga 0.95s cubic-bezier(0.77, 0, 0.18, 1) both; }
+html:active-view-transition-type(a-business)::view-transition-new(root) { animation: cortina-derecha 0.95s cubic-bezier(0.77, 0, 0.18, 1) both; }
+html:active-view-transition-type(a-personal)::view-transition-new(root) { animation: cortina-izquierda 0.95s cubic-bezier(0.77, 0, 0.18, 1) both; }
+@keyframes cortina-apaga { to { filter: brightness(0.55); } }
+@keyframes cortina-derecha {
+  from { clip-path: polygon(115% 0, 135% 0, 135% 100%, 100% 100%); }
+  to   { clip-path: polygon(-15% 0, 135% 0, 135% 100%, -30% 100%); }
+}
+@keyframes cortina-izquierda {
+  from { clip-path: polygon(-35% 0, -15% 0, 0% 100%, -35% 100%); }
+  to   { clip-path: polygon(-35% 0, 115% 0, 130% 100%, -35% 100%); }
+}
+
+/* Knox (sitio.js). --tinta: cuerpo; --hueco: ojos y orejas. */
+.knox { display: block; width: 100%; height: auto; overflow: visible; }
+.knox__cuerpo { fill: var(--tinta); }
+.knox__hueco, .knox__ojos { fill: var(--hueco); }
+.knox__ojos { transform: translate(var(--mx, 0px), var(--my, 0px)); transition: transform 0.2s ease-out; }
+.knox circle { transform-box: fill-box; transform-origin: center; transition: transform 0.25s var(--curva); animation: parpadeo 5.5s infinite; }
+@keyframes parpadeo { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.08); } }
+
+/* Los gestos, solo con los ojos. Se ponen con data-gesto en la caja de Knox:
+   feliz, guino, sorpresa, curioso, preocupado, dormido o mareado. */
+.knox__cachete, .knox__parpado { fill: var(--tinta); transform-box: fill-box; transform-origin: center; transition: transform 0.25s var(--curva); }
+.knox__cachete { transform: translateY(34px) scale(0.3); }
+.knox__parpado { transform: translateY(-34px) scale(0.3); }
+.knox__espiral { fill: none; stroke: var(--hueco); stroke-width: 7; stroke-linecap: round; transform-box: fill-box; transform-origin: center; transform: scale(0); }
+[data-gesto] .knox circle { animation: none; }
+[data-gesto="feliz"] .knox circle, [data-gesto="guino"] .knox__ojo:last-child circle { transform: translateY(-3px) scale(1.24); }
+[data-gesto="feliz"] .knox__cachete, [data-gesto="guino"] .knox__ojo:last-child .knox__cachete { transform: none; }
+[data-gesto="sorpresa"] .knox circle { transform: scale(1.35); }
+[data-gesto="curioso"] .knox__ojo:first-child circle { transform: scale(0.86); }
+[data-gesto="curioso"] .knox__ojo:last-child circle { transform: scale(1.32); }
+[data-gesto="preocupado"] .knox circle { transform: scale(1.12); }
+[data-gesto="preocupado"] .knox__ojo:first-child .knox__parpado { transform: translate(-18px, -8px); }
+[data-gesto="preocupado"] .knox__ojo:last-child .knox__parpado { transform: translate(18px, -8px); }
+[data-gesto="dormido"] .knox circle { transform: translateY(3px) scale(1.12); }
+[data-gesto="dormido"] .knox__parpado { transform: none; }
+[data-gesto="mareado"] .knox circle { transform: scale(0); }
+[data-gesto="mareado"] .knox__espiral { transform: scale(1.12); animation: mareo 0.8s 2 linear; }
+@keyframes mareo { to { transform: scale(1.12) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .knox circle, [data-gesto] .knox__espiral { animation: none; }
+  .knox circle, .knox__cachete, .knox__parpado { transition: none; }
+}
+
+/* "Mi cabeza no va en linea recta": la escena del hilo en Personal.
+   Es la misma linea de Business antes de ordenarse. Sin JS o con movimiento
+   reducido queda quieta: titulo, el enredo dibujado y los pasos en lista. */
+.home:not([data-tema="claro"]) { --ash: #B1A6A0; }   /* el gris de Business: se lee mejor sobre taupe */
+.mente { position: relative; color: var(--bone); }
+.mente__escena { position: relative; overflow: hidden; padding: calc(3.5rem + var(--aire)) var(--m) var(--aire); }
+.mente__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mente__lienzo path { fill: none; stroke: var(--bone); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mente__aire { height: 50vh; }
+.mente__cabeza { position: relative; z-index: 1; }
+.mente__cabeza p { margin-top: 1rem; max-width: 34ch; font-size: 1.1rem; line-height: 1.5; color: var(--ash); }
+.mente__pasos { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--m); }
+.mente__pasos h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--bone); }
+.mente__pasos p { margin-top: 0.4rem; line-height: 1.45; color: var(--ash); max-width: 34ch; text-wrap: pretty; }
+
+.mente__knox { position: absolute; left: 0; top: 0; width: var(--knox); height: calc(var(--knox) * 0.9877); --tinta: var(--bone); --hueco: var(--bg-final); }
+.nodo { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity 0.35s; }
+.nodo.is-on { opacity: 1; }
+.nodo::before { content: ''; position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--bone); }
+.nodo span { position: absolute; left: 0; bottom: 0.7rem; transform: translateX(-50%); white-space: nowrap; font-weight: 700; line-height: 1.2; color: var(--bone); background: #211B18; padding: 0.15em 0.45em; border-radius: 4px; transition: background 0.3s; }
+.nodo:nth-child(even) span { bottom: auto; top: 0.7rem; }
+.tenso .nodo span { background: transparent; }
+
+.mente.viva { height: 520vh; height: 520svh; }
+.viva .mente__escena { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 34rem; }
+/* En celular y en ventanas bajitas, menos aire: ese espacio es del enredo. */
+@media (max-width: 900px), (max-height: 760px) { .viva .mente__escena { --aire: clamp(1.25rem, 5vh, 3rem); } }
+.viva .mente__aire { display: none; }
+.viva .mente__pasos { position: absolute; left: var(--m); right: var(--m); bottom: var(--aire); height: 7.5rem; display: block; }
+.viva .mente__pasos li { position: absolute; inset: 0 auto auto 0; opacity: 0; transform: translateY(14px); transition: opacity 0.25s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.viva .mente__pasos li.is-on { opacity: 1; transform: none; transition-delay: 0.12s; }
+.viva .mente__pasos h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+.viva .mente__pasos p { font-size: 1.1rem; }
+
+@media (max-width: 900px) {
+  .mente__pasos { grid-template-columns: 1fr; }
+  .nodo:nth-child(n + 6) { display: none; }
+}
+@media (max-width: 350px) { .nodo:nth-child(n + 5) { display: none; } }
+
+/* ---------- Proyectos y dogma en la home ---------- */
+.obra { padding: var(--aire) 0; }
+.obra__titulo, .obra .enlace { margin-inline: var(--m); color: var(--bone); }
+.obra .franjas { margin-block: clamp(2.5rem, 6vh, 4rem) 1.8rem; }
+
+/* Arriba la cita, abajo el dogma. El aire a la derecha de la cita es de Knox
+   (sitio.js), que se sienta en la linea a leerla. */
+.dogma__arriba { position: relative; display: flex; min-height: 58vh; padding: calc(3.5rem + var(--aire)) var(--m) var(--aire); color: var(--bone); }
+.dogma figure { margin-top: auto; padding-right: calc(var(--knox) * 1.6 + var(--m)); }
+.dogma blockquote { font-size: clamp(1.2rem, 2vw, 1.75rem); line-height: 1.35; letter-spacing: -0.015em; max-width: 44ch; text-indent: -0.42em; text-wrap: pretty; }
+.dogma figcaption { margin-top: 1.2rem; opacity: 0.85; }
+.dogma__abajo { min-height: 42vh; padding: clamp(1.8rem, 5vh, 3rem) var(--m) var(--aire); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; align-content: flex-start; gap: 2rem var(--m); background: #EDE7E4; color: #211B18; }
+.dogma__lema { align-self: flex-start; font-size: clamp(1.8rem, 3.8vw, 3.4rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; max-width: 24ch; text-wrap: balance; }
+@media (max-width: 900px) {
+  .dogma__arriba { padding-bottom: calc(var(--knox) * 1.3 + 2.2rem); }
+  .dogma figure { padding-right: 0; }
+}
+
+/* Proyectos en franjas (trabajos.html y la home). Cada raya es la linea: Knox
+   (sitio.js) salta a la de la franja que tocas. */
+.indice { padding: calc(3.5rem + var(--aire)) var(--m) clamp(2.5rem, 6vh, 4rem); }
+.indice p { margin-top: 1rem; max-width: 40ch; font-size: 1.1rem; line-height: 1.5; color: #B1A6A0; }
+.franjas { list-style: none; border-top: 1px solid var(--line); }
+.indice + .franjas { margin-bottom: var(--aire); }
+.franjas li { position: relative; border-bottom: 1px solid var(--line); }
+.franja {
+  position: relative; isolation: isolate; overflow: hidden; display: block;
+  padding: 1.3rem calc(var(--m) + var(--knox) + 1rem) 1.3rem var(--m); text-decoration: none; color: var(--bone);
+  transition: padding 0.55s var(--curva), color 0.3s, opacity 0.3s;
+}
+.franja__nombre { display: block; font-size: clamp(1.6rem, 3.8vw, 3.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+.franja__tipo { display: block; margin-top: 0.4rem; line-height: 1.35; opacity: 0.8; }
+.franja__foto { position: absolute; inset: 0; z-index: -1; background: var(--bone) center / cover; clip-path: inset(50% 0); transform: scale(1.08); transition: clip-path 0.55s var(--curva), transform 0.9s var(--curva); }
+.franja--foto .franja__foto { filter: brightness(0.45); }
+/* Foto de fondo claro: entera, a la derecha, y el texto en tinta. */
+.franja--clara .franja__foto { --corrida: clamp(0rem, 9vw, 9rem); background-color: #F6F4F3; background-position: right var(--corrida) center; background-size: auto 128%; background-repeat: no-repeat; }
+.franja--clara .franja__foto::after { content: ''; position: absolute; top: 0; bottom: 0; right: var(--corrida); width: 5rem; background: linear-gradient(to left, #F6F4F3, rgba(246, 244, 243, 0)); }
+.franja__foto--yt { inset: -18% 0; }   /* la miniatura de YouTube trae barras negras arriba y abajo */
+
+.franja:focus-visible, .is-on .franja { padding-block: clamp(3rem, 11vh, 7rem); color: var(--contra, #211B18); }
+.franja--foto:focus-visible, .is-on .franja--foto { color: #EDE7E4; }
+.franja.franja--clara:focus-visible, .is-on .franja.franja--clara { color: #211B18; }
+.franja:focus-visible .franja__foto, .is-on .franja__foto { clip-path: inset(0); transform: none; }
+.franja:focus-visible { outline: 2px solid #788F98; outline-offset: -4px; }
+@media (hover: hover) {
+  .franja:hover { padding-block: clamp(3rem, 11vh, 7rem); color: var(--contra, #211B18); }
+  .franja--foto:hover { color: #EDE7E4; }
+  .franja.franja--clara:hover { color: #211B18; }
+  .franja:hover .franja__foto { clip-path: inset(0); transform: none; }
+  .franjas:has(.franja:hover) .franja:not(:hover) { opacity: 0.35; }
+}
+@media (max-width: 649px) {
+  /* En celular el dibujo no cabe al lado: va debajo del nombre. */
+  .franja--clara .franja__foto { background-position: left -0.9rem bottom -1rem; background-size: 13rem; }
+  .franja--clara .franja__foto::after { left: 8.1rem; right: auto; width: 4rem; }
+  .is-on .franja--clara, .franja--clara:focus-visible { padding-block: 1.8rem 12rem; }
+}
+/* En la home las franjas van sobre arena. */
+.home[data-tema="claro"] .franjas { --contra: #EDE7E4; }
+@media (prefers-reduced-motion: reduce) { .franja, .franja__foto { transition: none; } }
+
+/* Knox, el acompanante (sitio.js). Va por encima de la pagina y por debajo de
+   la barra. Solo su silueta recibe el puntero: lo demas se puede tocar normal. */
+.companero { position: fixed; left: 0; top: 0; z-index: 54; width: var(--knox); aspect-ratio: 489 / 483; pointer-events: none; visibility: hidden; will-change: transform; view-transition-name: knox; }
+.companero.vivo { visibility: visible; }
+.companero.al-frente { z-index: 101; }   /* en la intro va delante del blanco */
+.companero__copia, .companero__cuerpo { position: absolute; inset: 0; }
+.companero__cuerpo { transform-origin: 50% 100%; }
+.companero__regla { position: absolute; visibility: hidden; width: var(--knox); height: var(--m); }
+.companero [data-tinta="clara"] { --tinta: #EDE7E4; --hueco: #211B18; }
+.companero [data-tinta="oscura"] { --tinta: #211B18; --hueco: #EDE7E4; }
+.al-frente [data-tinta="oscura"] { --tinta: #000; --hueco: #FFF; }
+.vivo .knox__cuerpo, .vivo .knox__hueco { pointer-events: auto; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.agarrado .knox__cuerpo, .con-knox, .con-knox * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+
+/* La linea mientras vibra (la dibuja sitio.js encima de la de verdad). */
+.cuerda { position: fixed; left: 0; top: 0; z-index: 52; width: 100%; height: 1px; overflow: visible; pointer-events: none; display: none; }
+.cuerda path { fill: none; stroke-width: 1; }
+
+/* Las escenas con su propio Knox lo esconden mientras el acompanante esta en
+   otra parte. */
+.mente__knox { pointer-events: auto; cursor: pointer; }
+.mente__knox.sin-knox, .linea.sin-knox .knox { visibility: hidden; }
+
+/* Entre paginas: lo mueve sitio.js en vivo por encima de la cortina. La foto
+   vieja solo se queda mientras la pagina nueva lo toma. */
+::view-transition-group(knox), ::view-transition-old(knox), ::view-transition-new(knox) { animation: none; }
+.knox-vivo::view-transition-old(knox) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .companero.vivo { animation: companero-aparece 0.3s ease; }
+  .companero .knox__cuerpo, .companero .knox__hueco { pointer-events: none; }
+}
+@keyframes companero-aparece { from { opacity: 0; } }
+@media print { .companero, .cuerda { display: none; } }

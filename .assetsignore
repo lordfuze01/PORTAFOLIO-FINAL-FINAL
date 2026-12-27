@@ -12,7 +12,6 @@ CLAUDE.md
 CONTEXTO-AGENTE.md
 PRODUCT.md
 DESIGN.md
-docs
 graphify-out
 # .claude vive solo en disco (esta en .gitignore, nunca llega al repo),
 # pero un `wrangler deploy` manual desde esta carpeta SI lo subiria:
@@ -21,30 +20,15 @@ graphify-out
 # Config local de la skill de diseno (misma razon que .claude).
 .impeccable
 
-# Capturas de referencia de otros estudios: material interno de trabajo,
-# no obra propia. No deben servirse desde el dominio del portafolio.
-REFERENCIAS
+# Desarme de Frontera (Galopea): trae presupuesto y proveedores.
+frontera-teardown.html
+*.pdf
 
 # Basura del sistema y de herramientas (solo aplican al deploy manual).
 node_modules
 *.log
 .DS_Store
 Thumbs.db
-
-# Fuente de la animacion Lottie (ya va incrustada en index.html).
-conejo.json
-
-# Fotos originales sin comprimir (pesan varios MB cada una). El sitio usa
-# las versiones optimizadas: imagenes/masonry/, imagenes/*-hover.jpg y
-# foto-portada.jpg. Solo importan en un deploy manual con wrangler: por
-# git nunca llegan, estan en .gitignore.
-FOTOS MASSONERY
-FOTO PORTADA FINAL.jpg
-FOTO PORTADA.jpg
-DSC04623-2.jpg
-imagenes/ESPECIFERAL HOVER.png
-imagenes/MORDIENDO EL POLVO HOVER.jpg
-imagenes/EL SABIO SE PARCHA EL BOBO SE ESTRESA HOVER.png
 
 # Variables de entorno: jamas publicarlas (protege tambien los deploys
 # manuales con wrangler desde esta carpeta).

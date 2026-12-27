@@ -71,23 +71,22 @@ verdad.
 ## Capabilities and Constraints
 
 - **Stack:** HTML + CSS + JavaScript plano, **sin framework ni build**. Todo el CSS y el
-  JS de `index.html` van inline en ese archivo; `pagina.css` + `menu.js` sirven a las
-  páginas internas.
+  JS de `index.html` van inline en ese archivo; `sitio.css` + `sitio.js` son comunes a todas las
+  páginas y `pagina.css` sirve a las internas.
 - Librerías locales en `lib/` (funcionan sin internet): **GSAP solo core, sin
   ScrollTrigger** → los efectos de scroll se hacen con IntersectionObserver + `gsap.to`;
-  además Lottie, OGL y la fuente variable Roboto Flex.
-- El logo/mascota es un **conejo animado en Lottie** (`conejo.json`, incrustado en
+  además Lottie.
+- El logo/mascota es un **conejo animado en Lottie** (incrustado en
   `index.html`).
 - El hero usa un **motor de scroll manual** (`actualizarHero()` con rAF): la foto crece
   de 56vh a 100vh, se aclara y enfoca. No romper esa lógica.
-- El CSS del menú lateral y de `.status` está **duplicado a propósito** en `index.html`
+- El CSS del menú lateral está en `sitio.css`. El de `.status` sigue en `index.html`
   (inline) y en `pagina.css`: si se toca uno, hay que tocar el otro.
 - `_headers` define CSP con `'unsafe-inline'`/`'unsafe-eval'` (necesarios por el JS
   inline y las expresiones de Lottie). **La CSP no se puede probar en local**: se
   verifica después de publicar.
 - `.assetsignore` controla qué archivos del repo **no** se publican en el sitio (docs
-  internos, `graphify-out/`, `CLAUDE.md`, `CONTEXTO-AGENTE.md`, `PRODUCT.md`,
-  `conejo.json`).
+  internos, `graphify-out/`, `CLAUDE.md`, `CONTEXTO-AGENTE.md`, `PRODUCT.md`).
 - **El repo es público:** nada de claves, tokens ni rutas locales con el nombre de
   usuario en archivos versionados.
 - Idioma: español (`lang="es"`).
@@ -119,9 +118,9 @@ verdad.
 **Real hoy:**
 
 - Fotografía propia publicada: `foto-portada.jpg` (hero, de la colección "Mordiendo el
-  polvo"), `imagenes/masonry/masonry-01…08.jpg` (galería "Fragmentos del trabajo") e
-  `imagenes/*-hover.jpg` (vistas previas del índice). Los originales sin comprimir
-  (`FOTO PORTADA FINAL.jpg`, `DSC04623-2.jpg`, `FOTOS MASSONERY/`) viven solo en disco:
+  polvo"), `imagenes/masonry/masonry-01…08.jpg` (galería "Fragmentos del trabajo"). Los originales sin comprimir
+  (`FOTO PORTADA FINAL.jpg`, `DSC04623-2.jpg`, `FOTOS MASSONERY/`) viven solo en disco, en
+  la carpeta vecina `PORTAFOLIO-originales`:
   no se versionan ni se publican.
 - **Behance** como archivo completo y verificable del trabajo.
 - Dos proyectos con datos reales: **Especiferal** (Mar — May 2025 · InDesign · Fusion 360
