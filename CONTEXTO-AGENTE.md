@@ -827,3 +827,12 @@ Reemplaza lo que digan las pasadas anteriores sobre `.vista__knox`, `.vista__inf
   de portada lleva una sombra solo en su esquina.
 - Las fotos `lazy` de la ficha se piden una pantalla antes (`pedir` en `mosaico.js`).
 - Falsos positivos de Impeccable: `#hilo` en Business (el fondo es partido) y la nota de la intro.
+
+### Vigesimotercera pasada: cada proyecto con su paleta (2026-12-27)
+- Pedido del usuario: que en la ficha se sienta la identidad de cada proyecto, no el beige de Knox.
+- `mosaico.js` pone `data-ficha="<id>"` en la vista y en el botón del menú; los colores van en
+  `[data-ficha="<id>"]` de `pagina.css`. Un proyecto sin paleta (Unlock Your Wings) usa la de Knox.
+- Frontera sale del tablero Look and Feel; SIICOR, del manual de implementación (el azul del
+  prototipo; el carmín era de la primera entrega); Mordiendo, de la foto.
+- La hoja entra desde la izquierda y `.vista__pared` desde la derecha. El papel del armado 3D está
+  en dos sitios que deben coincidir: `--papel` en `pagina.css` y `clearColor` en `galopea.js`.

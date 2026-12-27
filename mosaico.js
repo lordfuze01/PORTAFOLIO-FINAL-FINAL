@@ -40,6 +40,7 @@
   if (!mosaico || !vista) return;
 
   var cabecera = document.getElementById('mosaicoCabecera');
+  var menu = document.getElementById('menuToggle');
   var areas = document.getElementById('mosaicoAreas');
   var cursorEl = document.getElementById('mosaicoCursor');
   var cargador = document.getElementById('mosaicoCargador');
@@ -280,8 +281,9 @@
       var pronto = esPendiente(fila[1]);
       return '<div><dt>' + esc((es && DATOS[fila[0]]) || fila[0]) + '</dt><dd' + (pronto ? ' class="is-pendiente">' + T.pronto : '>' + esc((es && fila[2]) || fila[1])) + '</dd></div>';
     }).join('');
+    [vista, menu].forEach(function (el) { if (el) el.setAttribute('data-ficha', p.id); });   // su paleta: pagina.css
     vista.innerHTML =
-      '<div class="vista__velo"></div><div class="vista__panel"></div>' +
+      '<div class="vista__velo"></div><div class="vista__pared"></div><div class="vista__panel"></div>' +
       '<div class="vista__barra">' +
         '<button type="button" class="vista__volver">' + T.volver + '</button>' +
         '<a href="' + esc(p.behance || 'https://www.behance.net/santiagenciso1') + '" target="_blank" rel="noopener">Behance ↗</a>' +
@@ -529,6 +531,7 @@
     });
     // La hoja entra entera: la barra y el indice van pegados a ella.
     tl.from(vista.querySelectorAll('.vista__panel, .vista__barra, .vista__indice'), { xPercent: -101, duration: 0.9, ease: 'expo.out', clearProps: 'transform' }, 0.1)
+      .from(vista.querySelector('.vista__pared'), { xPercent: 101, duration: 0.9, ease: 'expo.out', clearProps: 'transform' }, 0.1)
       .to(media, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0.8);
     tl.from(textos, { opacity: 0, y: 26, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'opacity,transform' }, 0.45);
   }
@@ -538,6 +541,7 @@
     if (estado === 'foco') { quitarFoco(); }
     if (estado !== 'abierta') return;
     estado = 'cerrando';
+    if (menu) menu.removeAttribute('data-ficha');
     ponerEtiqueta('');
     var propios = propiosDe(actual);
 

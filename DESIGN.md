@@ -483,7 +483,11 @@ demás bajan al 20%. Clic: la foto vuela con giro 3D a su sitio y se abre la fic
 La ficha se lee por capítulos y tiene dos lados que no se confunden. A la izquierda (5/14),
 una hoja de arena con todo el texto; a la derecha (9/14), la pared oscura con lo que ese
 texto cuenta, pegado al borde: fotos, el armado en 3D o una lámina. Entre la hoja y las
-fotos, y entre foto y foto, va la misma junta oscura. Una imagen sola queda centrada en la
+fotos, y entre foto y foto, va la misma junta oscura. Arena y taupe son la paleta de base:
+cada proyecto con identidad propia la cambia por la suya (`[data-ficha]` en `pagina.css`),
+sacada de sus piezas y no inventada. Frontera va en rosa `#E8BFB9` y vino `#661C33`, con el
+armado sobre papel `#F1E6D0`; SIICOR en azul noche `#131A50` y azul vivo `#0F69D9`; Mordiendo
+el polvo en `#0A0A0A` y `#E9E9E9`. El texto siempre a 4.5:1 o más sobre su hoja. Una imagen sola queda centrada en la
 pared y las láminas la llenan. En celular todo va sobre arena. El texto se queda quieto
 mientras pasan sus imágenes, y si la lista tiene una fila por foto se enciende la de la foto
 que se está viendo. "Volver" arriba a la izquierda; abajo, el índice de capítulos.

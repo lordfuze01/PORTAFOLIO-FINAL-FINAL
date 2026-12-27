@@ -388,7 +388,7 @@
       pintar: function (c, solidos, claras, piso, losa) {
         var k = lienzo.width / c.w;
         gl.viewport(0, 0, lienzo.width, lienzo.height);
-        gl.clearColor(0.965, 0.957, 0.953, 1);
+        gl.clearColor(0.945, 0.902, 0.816, 1);
         gl.depthMask(true);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         var todas = solidos.concat(claras);
@@ -422,7 +422,7 @@
         }
         // La sombra se aplana en el piso con un solo tono: no se oscurece donde se cruza.
         gl.disable(gl.DEPTH_TEST);
-        rellenar(losa && losa.n ? todas.concat(losa) : todas, [c.suelo, 1], [mez(0.965, 0.886, c.sombra), mez(0.957, 0.859, c.sombra), mez(0.953, 0.839, c.sombra), 1]);
+        rellenar(losa && losa.n ? todas.concat(losa) : todas, [c.suelo, 1], [mez(0.945, 0.871, c.sombra), mez(0.902, 0.808, c.sombra), mez(0.816, 0.702, c.sombra), 1]);
         gl.enable(gl.DEPTH_TEST);
         if (losa && losa.n) {
           gl.enable(gl.POLYGON_OFFSET_FILL);
