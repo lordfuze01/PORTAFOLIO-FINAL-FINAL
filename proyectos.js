@@ -440,11 +440,26 @@ window.PROYECTOS = [
     ficha: [
       ['Date', 'Feb 2025 — Present', 'Feb 2025 — Actualidad'],
       ['Tools', 'Photography · Lightroom · Slow shutter', 'Fotografía · Lightroom · Baja obturación'],
-      ['Process', 'Coming soon'],
-      ['Final product', 'Coming soon'],
+      ['Final product', 'A small photo series', 'Una pequeña serie de fotos'],
     ],
     fotos: [
       { src: 'foto-portada.jpg', ancho: 2560, alto: 1707, alt: 'Mordiendo el polvo collection' },
+      { src: 'imagenes/mordiendo-6.jpg', ancho: 1800, alto: 1800, alt: 'Rider in mid-air in front of the trees, dust below', altEs: 'Piloto en el aire frente a los árboles, con el polvo abajo' },
+    ],
+    proceso: [
+      {
+        titulo: 'Process',
+        tituloEs: 'Proceso',
+        texto: 'Slow shutter photography. I move the camera so you can feel the speed in the photos.',
+        textoEs: 'Fotografía de slow shutter. Muevo la cámara para que se sienta la velocidad en las fotos.',
+        fotos: [
+          { src: 'imagenes/mordiendo-1.jpg', ancho: 1800, alto: 2400, alt: 'Rider in mid-air against blurred trees, in black and white', altEs: 'Piloto en el aire frente a árboles barridos, en blanco y negro' },
+          { src: 'imagenes/mordiendo-2.jpg', ancho: 1800, alto: 2400, alt: 'Rider landing a jump over the dust, in black and white', altEs: 'Piloto cayendo de un salto sobre el polvo, en blanco y negro' },
+          { src: 'imagenes/mordiendo-3.jpg', ancho: 1800, alto: 1800, alt: 'Side view of the bike in the air over a green blur', altEs: 'La moto de lado, en el aire, sobre un barrido verde' },
+          { src: 'imagenes/mordiendo-4.jpg', ancho: 1800, alto: 1800, alt: 'Front of the red bike riding on dirt', altEs: 'Frente de la moto roja rodando sobre la tierra' },
+          { src: 'imagenes/mordiendo-5.jpg', ancho: 1421, alto: 1422, alt: 'Close-up of the bike in the air, front wheel up', altEs: 'Detalle de la moto en el aire, con la rueda delantera arriba' },
+        ],
+      },
     ],
   },
   {

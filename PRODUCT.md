@@ -121,14 +121,12 @@ verdad.
   la carpeta vecina `PORTAFOLIO-originales`:
   no se versionan ni se publican.
 - **Behance** como archivo completo y verificable del trabajo.
-- Proyectos completos: **Frontera** y **SIICOR**. En curso, con datos reales: **Mordiendo el polvo** (Feb 2025 — Actualidad · Fotografía ·
+- Proyectos completos: **Frontera** y **SIICOR**. Con sus fotos y su proceso: **Mordiendo el polvo** (Feb 2025 — Actualidad · Fotografía ·
   Lightroom · Baja obturación). **I Don't Like Sand** se muestra con su video y
   sus datos reales.
 
 **Pendiente — no rellenar por cuenta propia:**
 
-- La galería de Mordiendo está en "Próximamente"; se llenará con fotos
-  reales que llegan más adelante.
 - Las secciones Concepto / Proceso / Producto final de las páginas de proyecto siguen en
   "Próximamente".
 - **No existen clientes con nombre, logos, casos con métricas ni testimonios.** Nunca
