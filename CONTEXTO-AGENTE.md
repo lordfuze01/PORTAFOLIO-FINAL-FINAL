@@ -864,3 +864,6 @@ en Business.
   el selector Personal / Business y lo que Knox hacía allá. La franja de arriba queda vacía.
   Lo anterior de este archivo sobre Business es historia.
 - La franja de arriba dice solo Knox. Se saco el proyecto Unlock Your Wings (pedido del usuario).
+- Se sacaron los proyectos sin terminar: Monchispets, Especiferal y El sabio se parcha.
+  Se muestran Frontera, SIICOR y Mordiendo el polvo (pendiente de terminar). I Don't Like Sand se queda por pedido del usuario,
+  guardado sin `portada`: no sale en el sitio hasta que tenga su info. Lo borrado esta en el historial de git.

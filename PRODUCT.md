@@ -121,16 +121,14 @@ verdad.
   la carpeta vecina `PORTAFOLIO-originales`:
   no se versionan ni se publican.
 - **Behance** como archivo completo y verificable del trabajo.
-- Dos proyectos con datos reales: **Especiferal** (Mar — May 2025 · InDesign · Fusion 360
-  · Impresión 3D) y **Mordiendo el polvo** (Feb 2025 — Actualidad · Fotografía ·
-  Lightroom · Baja obturación).
+- Proyectos completos: **Frontera** y **SIICOR**. En curso, con datos reales: **Mordiendo el polvo** (Feb 2025 — Actualidad · Fotografía ·
+  Lightroom · Baja obturación). **I Don't Like Sand** está guardado con su video, sin
+  mostrarse; falta la información.
 
 **Pendiente — no rellenar por cuenta propia:**
 
-- Las galerías de Especiferal y Mordiendo están en "Próximamente"; se llenarán con fotos
+- La galería de Mordiendo está en "Próximamente"; se llenará con fotos
   reales que llegan más adelante.
-- "El sabio se parcha el bobo se estresa" (proyecto 03) no tiene fecha, medios ni
-  descripción reales todavía.
 - Las secciones Concepto / Proceso / Producto final de las páginas de proyecto siguen en
   "Próximamente".
 - **No existen clientes con nombre, logos, casos con métricas ni testimonios.** Nunca

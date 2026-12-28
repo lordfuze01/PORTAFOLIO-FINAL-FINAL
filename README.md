@@ -13,7 +13,7 @@ abrir `index.html` con doble clic.
   la ficha de un proyecto (`ficha.js`), según el `#id` de la dirección. Sin `#id` llevan a
   `trabajos.html`.
 - `contacto.html` — contacto.
-- `especiferal.html`, `mordiendo.html`, `elsabio.html` — solo redirigen los links viejos.
+- `mordiendo.html` — solo redirige el link viejo.
 
 **Lo que se edita**
 

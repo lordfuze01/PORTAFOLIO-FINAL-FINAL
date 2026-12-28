@@ -235,22 +235,6 @@ window.PROYECTOS = [
       },
     ],
   },
-  {
-    // >>> PENDIENTE: tipo, descripcion, ficha y fotos reales.
-    id: 'monchispets',
-    categoria: 'grafico',
-    nombre: 'Monchispets Creative Direction',
-    tipo: 'Creative direction',
-    tipoEs: 'Dirección creativa',
-    descripcion: 'Coming soon: more about this project.',
-    ficha: [
-      ['Date', 'Coming soon'],
-      ['Tools', 'Coming soon'],
-      ['Process', 'Coming soon'],
-      ['Final product', 'Coming soon'],
-    ],
-    fotos: [],
-  },
 
   // ---------------- STRATEGY ----------------
   {
@@ -478,45 +462,6 @@ window.PROYECTOS = [
     ],
     video: 'https://www.youtube.com/embed/adVgbqGQa_o',
     fotos: [],
-  },
-  {
-    id: 'especiferal',
-    categoria: 'audiovisual',
-    nombre: 'Especiferal',
-    tipo: 'Collection · Industrial · Editorial',
-    tipoEs: 'Colección · Industrial · Editorial',
-    descripcion:
-      'A speculative collection of accessories and products inspired by feral ' +
-      'species. Illustration, editorial, industrial design and visual communication.',
-    descripcionEs:
-      'Colección propositiva de accesorios y productos inspirada en especies ferales. ' +
-      'Ilustración, editorial, industrial y comunicación visual.',
-    ficha: [
-      ['Date', 'Mar — May 2025'],
-      ['Tools', 'InDesign · Fusion 360 · 3D printing', 'InDesign · Fusion 360 · Impresión 3D'],
-      ['Process', 'Coming soon'],
-      ['Final product', 'Coming soon'],
-    ],
-    fotos: [
-      { src: 'imagenes/especiferal-hover.jpg', ancho: 900, alto: 675, alt: 'Especiferal' },
-    ],
-  },
-  {
-    // >>> PENDIENTE: reemplazar tipo, descripcion y ficha con la info real.
-    id: 'elsabio',
-    categoria: 'audiovisual',
-    nombre: 'El sabio se parcha el bobo se estresa',
-    tipo: 'Coming soon',
-    descripcion: 'Coming soon: more about this project.',
-    ficha: [
-      ['Date', 'Coming soon'],
-      ['Tools', 'Coming soon'],
-      ['Process', 'Coming soon'],
-      ['Final product', 'Coming soon'],
-    ],
-    fotos: [
-      { src: 'imagenes/elsabio.jpg', ancho: 1305, alto: 585, alt: 'El sabio se parcha el bobo se estresa' },
-    ],
   },
 ];
 
