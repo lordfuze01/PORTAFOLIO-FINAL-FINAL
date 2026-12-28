@@ -3,71 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-es="Gráfico · Proyectos · KNOX">Graphic · Work · KNOX</title>
+    <title data-es="Proyecto · KNOX">Project · KNOX</title>
     <meta name="description" content="Graphic projects by BY KNOX: identity, art direction and creative direction." />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23211B18'/%3E%3Ctext x='32' y='47' font-family='Helvetica,Arial,sans-serif' font-size='42' font-weight='800' fill='%23EDE7E4' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
     <meta name="theme-color" content="#211B18" />
     <link rel="stylesheet" href="./pagina.css" />
     <link rel="stylesheet" href="./sitio.css" />
-    <script>
-      // Cargador 0% -> 100% de los trabajos: solo la primera vez por sesion.
-      try { if (sessionStorage.getItem('knox-mosaico') !== '1') document.documentElement.classList.add('mz-cargando'); } catch (e) {}
-    </script>
   </head>
-  <body class="mosaico-pagina" data-categoria="grafico">
+  <body class="ficha-pagina">
     <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
       <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
 
-    <!-- ================================================================
-         TRABAJOS · GRAPHIC — mosaico como gilhuybrecht.com.
-         Las FOTOS y la INFORMACION de cada proyecto no se editan aqui:
-         viven en proyectos.js (una sola vez para todo el sitio) y esta
-         pagina las arma sola con mosaico.js. Aparecen los proyectos que
-         en proyectos.js tienen  categoria: 'grafico'.
-         ================================================================ -->
-    <div class="mosaico-cargador" id="mosaicoCargador" aria-hidden="true">0%</div>
-
-    <header class="mosaico-cabecera" id="mosaicoCabecera">
-      <a class="mc-marca" href="index.html#main"><span class="mz-mascara"><span class="mz-sube">KNOX</span></span></a>
-      <!-- Las 3 areas de trabajo, numeradas como el menu lateral. La linea
-           de abajo la mueve mosaico.js al area bajo el cursor. -->
-      <nav class="mc-areas" id="mosaicoAreas" aria-label="Work categories">
-        <span class="mc-areas__linea" aria-hidden="true"></span>
-        <a href="trabajos-grafico.html" aria-current="page"><span class="mc-areas__num">01</span><span class="mc-areas__rollo"><span data-t="Graphic" data-es="Gráfico">Graphic</span></span></a>
-        <a href="trabajos-estrategia.html"><span class="mc-areas__num">02</span><span class="mc-areas__rollo"><span data-t="Strategy" data-es="Estrategia">Strategy</span></span></a>
-        <a href="trabajos-audiovisual.html"><span class="mc-areas__num">03</span><span class="mc-areas__rollo"><span data-t="Audiovisual">Audiovisual</span></span></a>
-      </nav>
-    </header>
-
-    <main class="mosaico" id="mosaico" aria-label="Graphic projects">
-      <noscript><p class="mosaico__vacio">Turn on JavaScript to see the projects.</p></noscript>
+    <!-- La ficha de un proyecto: la direccion dice cual (#id) y ficha.js la arma con lo
+         que hay en proyectos.js. Sin #id va a trabajos.html. Las tres paginas trabajos-*
+         son iguales: se quedan para que los links ya compartidos sigan funcionando. -->
+    <main class="vista" id="vista">
+      <noscript><p style="padding: 2rem"><a href="trabajos.html">Turn on JavaScript to see the projects.</a></p></noscript>
     </main>
 
+    <!-- Etiqueta que sigue al cursor (Zoom / Close). -->
+    <div class="ficha-cursor" id="fichaCursor" aria-hidden="true"></div>
 
-    <!-- Vista del proyecto: la llena y la abre mosaico.js al hacer clic. -->
-    <div class="vista" id="vista" role="dialog" aria-modal="true" aria-labelledby="vistaTitulo" hidden></div>
-
-    <!-- Etiqueta que sigue al cursor (Back / Zoom / Close). -->
-    <div class="mosaico-cursor" id="mosaicoCursor" aria-hidden="true"></div>
-
-<div class="menu-overlay" id="menuOverlay" hidden>
+    <div class="menu-overlay" id="menuOverlay" hidden>
       <div class="menu-panel" id="menuPanel">
         <nav aria-label="Main navigation">
           <ol class="menu-panel__list">
             <li class="menu-panel__item">
               <a class="menu-panel__link" href="index.html#main">
-                <span class="line"><span><span class="menu-panel__num">01</span><span data-es="Inicio">Home</span></span></span>
+                <span class="line"><span><span data-es="Inicio">Home</span></span></span>
               </a>
             </li>
             <li class="menu-panel__item">
               <a class="menu-panel__link is-active" href="trabajos.html">
-                <span class="line"><span><span class="menu-panel__num">02</span><span data-es="Proyectos">Work</span></span></span>
+                <span class="line"><span><span data-es="Proyectos">Work</span></span></span>
               </a>
             </li>
             <li class="menu-panel__item">
               <a class="menu-panel__link" href="contacto.html">
-                <span class="line"><span><span class="menu-panel__num">03</span><span data-es="Contacto">Contact</span></span></span>
+                <span class="line"><span><span data-es="Contacto">Contact</span></span></span>
               </a>
             </li>
           </ol>
@@ -82,6 +56,6 @@
     <script src="./lib/gsap.min.js"></script>
     <script src="./proyectos.js"></script>
     <script src="./sitio.js"></script>
-    <script src="./mosaico.js"></script>
+    <script src="./ficha.js"></script>
   </body>
 </html>

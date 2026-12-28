@@ -197,8 +197,8 @@
   }
 
   // ---- La corazonada: Knox con marca y sin marca ----
-  var lamina = document.getElementById('lamina');
-  document.getElementById('quitarMarca').addEventListener('click', function () { gesto(lamina.classList.toggle('sin-marca') ? 'preocupado' : 'feliz', 2200); });
+  var prueba = document.getElementById('prueba');
+  document.getElementById('quitarMarca').addEventListener('click', function () { gesto(prueba.classList.toggle('sin-marca') ? 'preocupado' : 'feliz', 2200); });
 
   // ---- Proyectos, desde proyectos.js ----
   var lista = document.getElementById('proyectosNegocio');

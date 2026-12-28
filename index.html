@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Santiago Enciso · Portfolio</title>
+    <title data-es="Santiago Enciso · Portafolio">Santiago Enciso · Portfolio</title>
     <!-- Descripcion para buscadores y previews al compartir el link.
          >>> EDITA AQUI el texto si quieres cambiar como se ve al compartir. -->
     <meta name="description" content="Portfolio of Santiago Enciso — BY KNOX. Creative direction that puts the human back into what we make: visual, physical and audiovisual work from Bogotá." />
@@ -167,17 +167,10 @@
         --line: rgba(33, 27, 24, 0.18);      /* hairlines del mismo material que la tinta */
         --bg-final: #EDE7E4;                 /* texto sobre fondos de tinta */
       }
-      /* El lightbox siempre es oscuro (fondo taupe al 92%), aunque se abra
-         mientras la pagina esta en tema claro: sus botones no se invierten. */
-      .lightbox {
-        --bone: #EDE7E4;
-        --line: rgba(237, 231, 228, 0.16);
-      }
       /* Cuando el fondo cruza de oscuro a claro (o al reves), la tinta
          cambia de tema: esto la funde en vez de hacerla saltar. (Los links
          que ya tenian su propia transicion de color la conservan.) */
-      .intro__title, .obra__titulo, .franjas li, .franja, .behance__title,
-      .masonry-list .item-img, .cierre, .status, .cierre__datos {
+      .intro__title, .obra__titulo, .franjas li, .franja, .cierre, .status, .cierre__datos {
         transition: color 0.5s ease, border-color 0.5s ease;
       }
 
@@ -231,6 +224,15 @@
         line-height: 1;
         letter-spacing: -0.02em;
         text-transform: uppercase;
+      }
+      /* Que hace, en la misma linea del nombre y hasta donde termina la X. En celular
+         baja un renglon. */
+      .home__quien { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.7rem 2rem; }
+      .home__rol {
+        padding-left: calc(var(--word-size) * 0.066 - 0.02em);
+        color: #B1A6A0;
+        font-size: 1.1rem;
+        line-height: 1.2;
       }
       /* La foto: anclada abajo, CRECE hacia arriba con el scroll (via JS) */
       .hero__cover {
@@ -342,122 +344,6 @@
       .line > span { display: block; will-change: transform; }
       .intro__title .line { padding-bottom: 0.08em; }  /* respiro para colas (g, y) */
 
-      /* ==================================================================
-         Seccion "BEHANCE": titulo + galeria + enlace al portafolio completo.
-         Reemplaza la antigua seccion de
-         video ("corto") mientras no hay una pieza grabada.
-         >>> Los TEXTOS se editan en el HTML, dentro de <section id="behance">.
-         ================================================================== */
-      .behance { position: relative; padding: var(--aire) var(--m); }
-      .behance__title { color: var(--bone); margin: 0 0 clamp(2rem, 5vh, 3rem); }
-      /* Mascara del titulo: respiro abajo para que no se corten la g y la j
-         (el margen negativo lo compensa y el alto no cambia). */
-      .behance__title .line { padding-bottom: 0.12em; margin-bottom: -0.12em; }
-      .behance .enlace { margin-top: clamp(2rem, 5vh, 3rem); }
-
-      /* ---- Galeria "Masonry": puerto vanilla (sin React) del componente
-         Masonry de React Bits. Los <div class="item-wrapper"> se ubican
-         con GSAP (position:absolute; JS calcula x/y/ancho/alto). ---- */
-      .masonry-list {
-        position: relative;
-        width: calc(100% + 16px);
-        margin: 0 -8px;   /* las fotos traen 8px de aire a cada lado */
-      }
-      .masonry-list .item-wrapper {
-        position: absolute;
-        top: 0;
-        left: 0;
-        box-sizing: border-box;
-        padding: 8px;
-        cursor: pointer;
-      }
-      .masonry-list .item-img {
-        width: 100%;
-        height: 100%;
-        background-size: cover;
-        background-position: center;
-        border-radius: 4px;
-        border: 1px solid var(--line);
-        overflow: hidden;
-      }
-      /* Placeholder mientras no hay foto (item.img === null): mismo patron
-         visual que las paginas de proyecto (galeria__item). */
-      .masonry-list .item-img--placeholder {
-        display: grid;
-        place-items: center;
-        color: var(--ash);
-        font-size: 0.75rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        background: repeating-linear-gradient(45deg, #241E1B 0 12px, #2A231F 12px 24px);
-      }
-
-      /* ---- Lightbox de la galeria Masonry: al hacer clic en una foto se
-         ve en grande sobre la pagina (overlay), sin salir del sitio. ---- */
-      body.lightbox-open { overflow: hidden; }
-      .lightbox {
-        position: fixed;
-        inset: 0;
-        z-index: 200;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(33, 27, 24, 0.92);
-        padding: clamp(1rem, 4vw, 3rem);
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0s linear 0.3s;
-      }
-      .lightbox.is-open {
-        opacity: 1;
-        visibility: visible;
-        transition: opacity 0.3s ease, visibility 0s linear 0s;
-      }
-      .lightbox__img {
-        max-width: 90vw;
-        max-height: 90vh;
-        border-radius: 4px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-        transform: scale(0.85);
-        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .lightbox.is-open .lightbox__img { transform: scale(1); }
-      @media (prefers-reduced-motion: reduce) {
-        .lightbox, .lightbox__img { transition: none; }
-      }
-      .lightbox__close,
-      .lightbox__nav {
-        position: absolute;
-        background: transparent;
-        border: 1px solid var(--line);
-        color: var(--bone);
-        cursor: pointer;
-        display: grid;
-        place-items: center;
-        border-radius: 999px;
-        transition: background 0.2s ease;
-      }
-      .lightbox__close:hover,
-      .lightbox__nav:hover { background: rgba(237, 231, 228, 0.1); }
-      .lightbox__close {
-        top: clamp(0.8rem, 2vw, 1.6rem);
-        right: clamp(0.8rem, 2vw, 1.6rem);
-        width: 40px;
-        height: 40px;
-        font-size: 1.4rem;
-        line-height: 1;
-      }
-      .lightbox__nav {
-        top: 50%;
-        transform: translateY(-50%);
-        width: 48px;
-        height: 48px;
-        font-size: 1.8rem;
-        line-height: 1;
-      }
-      .lightbox__nav--prev { left: clamp(0.6rem, 2vw, 1.6rem); }
-      .lightbox__nav--next { right: clamp(0.6rem, 2vw, 1.6rem); }
-
       @media (max-width: 640px) {
         .hero__head { flex-direction: column; gap: 0.8rem; }
         .hero__cover { height: 44vh; }
@@ -475,7 +361,7 @@
          izquierdo de todo el sitio. >>> Los TEXTOS se editan en el HTML, en
          <footer id="cierre">.
          ================================================================== */
-      .cierre { position: relative; border-top: 1px solid var(--line); padding: var(--aire) var(--m) var(--m); }
+      .cierre { position: relative; padding: var(--aire) var(--m) var(--m); }
 
       /* Disponibilidad: punto que "respira" + texto. A la derecha queda el aire de
          Knox, que termina la pagina parado en la linea de Hablemos. */
@@ -561,7 +447,9 @@
         margin: clamp(1rem, 3vh, 2rem) 0 0;
       }
       /* El wordmark baja lo que ocupa la franja Personal / Business. */
-      .home { --word-size: clamp(2.6rem, min(15vw, 31vh), 14rem); }
+      /* Por alto, deja libre lo que ocupa el nombre: la foto empieza al 44%. Va igual en
+         business.css, para que BY KNOX coincida al cambiar de zona. */
+      .home { --word-size: clamp(2.6rem, min(15vw, 53vh - 12.5rem), 14rem); }
       .hero__head { padding-top: 3.2rem; }
 
       /* El menu esta en sitio.css. Aqui solo su color cuando el fondo es arena. */
@@ -602,7 +490,7 @@
     <main id="home" class="home" style="display:none">
       <!-- Boton del menu: va suelto aqui (no dentro del hero) para que ninguna
            seccion lo tape -- dentro del hero quedaba en la capa de la foto y
-           la galeria y los links le pasaban por encima. Es position:fixed,
+           los links le pasaban por encima. Es position:fixed,
            asi que el lugar en el HTML no cambia donde se ve. -->
       <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -614,14 +502,17 @@
         <a href="business.html">Business</a>
       </nav>
       <button type="button" class="idioma" id="idioma"></button>
+      <nav class="paginas" aria-label="Pages">
+        <a href="trabajos.html" data-es="Proyectos">Work</a>
+        <a href="contacto.html" data-es="Contacto">Contact</a>
+      </nav>
 
             <!-- ================================================================
            >>> COLORES AL HACER SCROLL <<<
            Solo dos colores: marron (taupe) y blanco (arena). Cada seccion
            trae data-color="taupe" | "arena" y el fondo se funde de uno al
            otro mientras bajas (script "COLOR POR SECCION"). Hoy: marron
-           hasta el hilo, blanco en proyectos, marron en el dogma y blanco en
-           galeria y cierre. Para mover el cambio, cambia solo esa palabra en
+           hasta el hilo, blanco en proyectos y marron en el dogma y el cierre. Para mover el cambio, cambia solo esa palabra en
            la seccion que quieras. En arena el
            texto pasa a taupe solo.
            ================================================================ -->
@@ -633,7 +524,10 @@
             <div>
               <h1 class="home__word">BY KNOX</h1>
               <!-- Quien es KNOX: se revela igual que el wordmark. -->
-              <p class="home__name">Santiago Enciso Ballesta</p>
+              <div class="home__quien">
+                <p class="home__name">Santiago Enciso Ballesta</p>
+                <p class="home__rol" data-es="Dirección creativa, desde Bogotá">Creative direction, from Bogotá</p>
+              </div>
             </div>
           </div>
 
@@ -726,37 +620,11 @@
       </section>
 
       <!-- ================================================================
-           Seccion "BEHANCE": enlace al portafolio completo. Reemplaza la
-           antigua seccion de video mientras no hay un corto grabado.
-
-           >>> COMO EDITAR LOS TEXTOS <<<
-           - Para poner una palabra en CURSIVA usa <em>palabra</em>.
-           ================================================================ -->
-      <section class="behance" id="behance" data-color="arena">
-        <!-- El titulo sube desde abajo al entrar (mascara .line). -->
-        <h2 class="titulo behance__title"><span class="line"><span data-es="El dedo en el obturador">Finger on the shutter</span></span></h2>
-        <!-- >>> GALERIA: los items estan en `behanceGalleryItems`, mas abajo
-             (en el <script type="module"> junto al del boton). Cada foto
-             abre un lightbox (#masonryLightbox, mas abajo) al hacer clic;
-             para agregar mas fotos, sumalas a imagenes/masonry/ y a ese
-             array (ver comentario junto a `behanceGalleryItems`). -->
-        <div class="masonry-list" id="behanceGallery" role="group" aria-label="Work gallery"></div>
-        <div class="lightbox" id="masonryLightbox" aria-hidden="true">
-          <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">‹</button>
-          <img class="lightbox__img" alt="" />
-          <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">›</button>
-          <button class="lightbox__close" type="button" aria-label="Close">×</button>
-        </div>
-        <a class="enlace" href="https://www.behance.net/santiagenciso1" target="_blank" rel="noopener"
-           data-behance-fila data-es="Ver más en Behance">See more on Behance</a>
-      </section>
-
-      <!-- ================================================================
            CIERRE (footer): el "siguiente paso" del visitante interesado.
            >>> Los TEXTOS se editan aqui mismo. Cada fila con
            data-cierre-fila se revela en cascada al llegar con el scroll.
            ================================================================ -->
-      <footer class="cierre" id="cierre" data-color="arena">
+      <footer class="cierre" id="cierre" data-color="taupe">
         <p class="status" data-cierre-fila>
           <span class="status__dot" aria-hidden="true"></span>
           <span data-es="Disponible para proyectos, en Bogotá o remoto">Available for projects, in Bogotá or remote</span>
@@ -784,17 +652,17 @@
           <ol class="menu-panel__list">
             <li class="menu-panel__item">
               <a class="menu-panel__link is-active" href="index.html#main">
-                <span class="line"><span><span class="menu-panel__num">01</span><span data-es="Inicio">Home</span></span></span>
+                <span class="line"><span><span data-es="Inicio">Home</span></span></span>
               </a>
             </li>
             <li class="menu-panel__item">
               <a class="menu-panel__link" href="trabajos.html">
-                <span class="line"><span><span class="menu-panel__num">02</span><span data-es="Proyectos">Work</span></span></span>
+                <span class="line"><span><span data-es="Proyectos">Work</span></span></span>
               </a>
             </li>
             <li class="menu-panel__item">
               <a class="menu-panel__link" href="contacto.html">
-                <span class="line"><span><span class="menu-panel__num">03</span><span data-es="Contacto">Contact</span></span></span>
+                <span class="line"><span><span data-es="Contacto">Contact</span></span></span>
               </a>
             </li>
           </ol>
@@ -845,8 +713,8 @@
         launch.style.display = 'none';
         home.style.display = 'block';
         marcarHashMain();
-        gsap.set('.home__word, .home__name', { opacity: 1, y: 0 });
-        gsap.set('.menu-toggle, .barra, .idioma', { opacity: 1, y: 0 });
+        gsap.set('.home__word, .home__quien', { opacity: 1, y: 0 });
+        gsap.set('.menu-toggle, .barra, .idioma, .paginas', { opacity: 1, y: 0 });
         gsap.set('.hero__cover', { opacity: 1 });
         actualizarHero();
       }
@@ -855,16 +723,16 @@
       // esta puesta: la destapa ella.
       function animarHome(conLinea) {
         gsap.set('.home__word', { y: 40, opacity: 0 });
-        gsap.set('.home__name', { y: 24, opacity: 0 });
-        gsap.set('.menu-toggle, .barra, .idioma', { y: 12, opacity: 0 });
+        gsap.set('.home__quien', { y: 24, opacity: 0 });
+        gsap.set('.menu-toggle, .barra, .idioma, .paginas', { y: 12, opacity: 0 });
         gsap.set('.hero__cover', { opacity: conLinea ? 1 : 0 });
         gsap.timeline({ delay: conLinea ? 0.65 : 0.15 })
           // 1) El wordmark BY KNOX sube y aparece.
           .to('.home__word', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' })
           // 1b) Debajo, el nombre de quien es KNOX, con la misma entrada.
-          .to('.home__name', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, '-=0.6')
+          .to('.home__quien', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, '-=0.6')
           // 2) El boton de menu y la franja aparecen.
-          .to('.menu-toggle, .barra, .idioma', { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.5')
+          .to('.menu-toggle, .barra, .idioma, .paginas', { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.5')
           // 3) La foto de portada aparece.
           .to('.hero__cover', { opacity: 1, duration: 1.1, ease: 'power2.out' }, '-=0.7');
       }
@@ -1034,7 +902,7 @@
         window.addEventListener('resize', remedir);
         if (window.visualViewport) window.visualViewport.addEventListener('resize', remedir);
         // #home pasa de display:none a visible al terminar el conejo, y cambia
-        // de alto cuando la galeria acomoda sus fotos: en ambos casos hay que
+        // de alto cuando cargan las franjas: en ambos casos hay que
         // volver a medir donde empieza cada seccion.
         if (typeof ResizeObserver !== 'undefined') new ResizeObserver(remedir).observe(home);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(remedir);
@@ -1088,7 +956,9 @@
         if (!titulo || !home) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        var TENUE = 0.18; // opacidad de una palabra todavia "apagada"
+        // Opacidad de una palabra todavia "apagada": se alcanza a leer (3:1). Las de
+        // acento son mas oscuras y arrancan mas arriba.
+        var TENUE = 0.45, TENUE_ACENTO = 0.7;
 
         // Envuelve cada palabra de los nodos de texto en <span class="palabra">
         // (entra tambien a los <em> y a los .line; los espacios quedan igual).
@@ -1145,7 +1015,8 @@
             var desde = total > 1 ? (0.8 * i) / (total - 1) : 0;
             var hasta = Math.min((total > 1 ? (0.8 * (i + 1)) / (total - 1) : 1) + 0.2, 1);
             var t = Math.max(0, Math.min(1, (p - desde) / (hasta - desde)));
-            var opacidad = Math.round((TENUE + (1 - TENUE) * t) * 100) / 100;
+            var base = palabra.closest('em') ? TENUE_ACENTO : TENUE;
+            var opacidad = Math.round((base + (1 - base) * t) * 100) / 100;
             if (ultimas[i] !== opacidad) {
               palabra.style.opacity = opacidad;
               ultimas[i] = opacidad;
@@ -1204,46 +1075,6 @@
           { threshold: 0.3 }
         );
         io.observe(cierre);
-      })();
-
-      // ====== REVELADO DE "BEHANCE" ======
-      // Mismo patron GSAP + IntersectionObserver que el Cierre: cada fila
-      // (titulo, galeria, enlace) sube y aparece en cascada al llegar con
-      // el scroll.
-      (function () {
-        var behance = document.getElementById('behance');
-        if (!behance || typeof gsap === 'undefined') return;
-
-        var filas = behance.querySelectorAll('[data-behance-fila]');
-        // El titulo ademas sube desde abajo dentro de su mascara (.line).
-        var tituloTexto = behance.querySelectorAll('.behance__title .line > span');
-        var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (menosMovimiento) {
-          gsap.set(filas, { opacity: 1, y: 0 });
-          return;
-        }
-
-        gsap.set(filas, { opacity: 0, y: 26 });
-        gsap.set(tituloTexto, { yPercent: 110 });
-
-        var reproducido = false;
-        var io = new IntersectionObserver(
-          function (entradas) {
-            entradas.forEach(function (e) {
-              if (!e.isIntersecting || reproducido) return;
-              reproducido = true;
-              gsap.to(filas, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', stagger: 0.12 });
-              gsap.to(tituloTexto, { yPercent: 0, duration: 1.1, ease: 'power4.out', delay: 0.1 });
-              io.disconnect();
-            });
-          },
-          // 0.1 (no 0.3): con la galeria en 1 columna la seccion mide ~3000px
-          // y en un celular nunca llega a tener el 30% visible a la vez --
-          // con 0.3 el revelado no se disparaba y el boton quedaba invisible.
-          { threshold: 0.1 }
-        );
-        io.observe(behance);
       })();
 
       // Secuencia completa del conejo (intro).
@@ -1355,167 +1186,6 @@
       }
     </script>
 
-    <!-- Script independiente :
-         si el brillo WebGL falla por lo que sea, la galeria de abajo
-         igual se inicializa. -->
-    <script type="module">
-      // ============================================================
-      // GALERIA "MASONRY" (Behance): puerto vanilla del componente
-      // Masonry (React Bits) -- sin React, usa GSAP (ya cargado arriba,
-      // lib/gsap.min.js) para acomodar y animar los items.
-      //
-      // Fotos optimizadas en imagenes/masonry/ (originales pesados en
-      // "FOTOS MASSONERY/", fuera del repo -- ver .gitignore). `ratio` es
-      // alto/ancho real de cada foto: layout() lo multiplica por el ancho
-      // de columna vigente, asi que la proporcion se respeta en cualquier
-      // cantidad de columnas (5/4/3/2/1 segun el ancho de pantalla).
-      // ============================================================
-      var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var behanceGalleryItems = [
-        { id: 1, img: './imagenes/masonry/masonry-01.jpg', url: 'https://www.behance.net/santiagenciso1', ratio: 1.25 },
-        { id: 2, img: './imagenes/masonry/masonry-02.jpg', url: 'https://www.behance.net/santiagenciso1', ratio: 1.166 },
-        { id: 3, img: './imagenes/masonry/masonry-03.jpg', url: 'https://www.behance.net/santiagenciso1', ratio: 0.667 },
-        { id: 4, img: './imagenes/masonry/masonry-04.jpg', url: 'https://www.behance.net/santiagenciso1', ratio: 1.429 },
-        { id: 5, img: './imagenes/masonry/masonry-05.jpg', url: 'https://www.behance.net/santiagenciso1', ratio: 1.237 },
-        { id: 6, img: './imagenes/masonry/masonry-06.jpg', url: 'https://www.behance.net/santiagenciso1', ratio: 0.667 },
-        { id: 7, img: './imagenes/masonry/masonry-07.jpg', url: 'https://www.behance.net/santiagenciso1', ratio: 0.667 },
-        { id: 8, img: './imagenes/masonry/masonry-08.jpg', url: 'https://www.behance.net/santiagenciso1', ratio: 0.667 },
-      ];
-
-      function initMasonry(container, items, opts) {
-        opts = Object.assign({
-          duration: 0.6, ease: 'power3.out', stagger: 0.05, hoverScale: 0.97,
-        }, opts || {});
-        if (typeof gsap === 'undefined') return;
-
-        var mediaQueries = ['(min-width:1500px)', '(min-width:1000px)', '(min-width:600px)', '(min-width:400px)'];
-        var mediaColumns = [5, 4, 3, 2];
-        function getColumns() {
-          for (var i = 0; i < mediaQueries.length; i++) {
-            if (window.matchMedia(mediaQueries[i]).matches) return mediaColumns[i];
-          }
-          return 1;
-        }
-
-        var lightboxEl = document.getElementById('masonryLightbox');
-        var lightboxImg = lightboxEl ? lightboxEl.querySelector('.lightbox__img') : null;
-        var lightboxIndex = -1;
-
-        function openLightbox(index) {
-          var target = items[index];
-          if (!lightboxEl || !lightboxImg || !target || !target.img) return;
-          lightboxIndex = index;
-          lightboxImg.src = target.img;
-          lightboxEl.classList.add('is-open');
-          lightboxEl.setAttribute('aria-hidden', 'false');
-          document.body.classList.add('lightbox-open');
-        }
-        function closeLightbox() {
-          if (!lightboxEl) return;
-          lightboxEl.classList.remove('is-open');
-          lightboxEl.setAttribute('aria-hidden', 'true');
-          document.body.classList.remove('lightbox-open');
-          lightboxIndex = -1;
-        }
-        function showRelative(delta) {
-          if (lightboxIndex === -1) return;
-          openLightbox((lightboxIndex + delta + items.length) % items.length);
-        }
-        if (lightboxEl) {
-          lightboxEl.addEventListener('click', function (e) {
-            if (e.target === lightboxEl) closeLightbox();
-          });
-          var closeBtn = lightboxEl.querySelector('.lightbox__close');
-          if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-          var prevBtn = lightboxEl.querySelector('.lightbox__nav--prev');
-          var nextBtn = lightboxEl.querySelector('.lightbox__nav--next');
-          if (prevBtn) prevBtn.addEventListener('click', function () { showRelative(-1); });
-          if (nextBtn) nextBtn.addEventListener('click', function () { showRelative(1); });
-          document.addEventListener('keydown', function (e) {
-            if (lightboxIndex === -1) return;
-            if (e.key === 'Escape') closeLightbox();
-            else if (e.key === 'ArrowLeft') showRelative(-1);
-            else if (e.key === 'ArrowRight') showRelative(1);
-          });
-        }
-
-        var elements = {};
-        items.forEach(function (item, index) {
-          var wrapper = document.createElement('div');
-          wrapper.className = 'item-wrapper';
-
-          var img = document.createElement('div');
-          img.className = 'item-img' + (item.img ? '' : ' item-img--placeholder');
-          if (item.img) {
-            img.style.backgroundImage = 'url(' + item.img + ')';
-          } else {
-            img.textContent = 'Coming soon';
-          }
-          wrapper.appendChild(img);
-
-          wrapper.addEventListener('click', function () {
-            if (item.img) openLightbox(index);
-            else window.open(item.url, '_blank', 'noopener');
-          });
-          if (!menosMovimiento) {
-            wrapper.addEventListener('mouseenter', function () {
-              gsap.to(wrapper, { scale: opts.hoverScale, duration: 0.3, ease: 'power2.out' });
-            });
-            wrapper.addEventListener('mouseleave', function () {
-              gsap.to(wrapper, { scale: 1, duration: 0.3, ease: 'power2.out' });
-            });
-          }
-
-          container.appendChild(wrapper);
-          elements[item.id] = wrapper;
-        });
-
-        var hasMounted = false;
-        function layout() {
-          var width = container.getBoundingClientRect().width;
-          if (!width) return;
-          var columns = getColumns();
-          var colHeights = new Array(columns).fill(0);
-          var columnWidth = width / columns;
-          var maxHeight = 0;
-
-          items.forEach(function (item, index) {
-            var col = colHeights.indexOf(Math.min.apply(null, colHeights));
-            var x = columnWidth * col;
-            var height = columnWidth * item.ratio;
-            var y = colHeights[col];
-            colHeights[col] += height;
-            maxHeight = Math.max(maxHeight, colHeights[col]);
-
-            var el = elements[item.id];
-            var target = { x: x, y: y, width: columnWidth, height: height };
-
-            if (menosMovimiento) {
-              gsap.set(el, Object.assign({ opacity: 1 }, target));
-            } else if (!hasMounted) {
-              gsap.set(el, { opacity: 0, x: x, y: y + 100, width: columnWidth, height: height });
-              gsap.to(el, Object.assign({ opacity: 1 }, target, {
-                duration: 0.8, ease: 'power3.out', delay: index * opts.stagger,
-              }));
-            } else {
-              gsap.to(el, Object.assign({}, target, { duration: opts.duration, ease: opts.ease, overwrite: 'auto' }));
-            }
-          });
-
-          container.style.height = maxHeight + 'px';
-          hasMounted = true;
-        }
-
-        new ResizeObserver(layout).observe(container);
-        mediaQueries.forEach(function (q) {
-          window.matchMedia(q).addEventListener('change', layout);
-        });
-        layout();
-      }
-
-      var behanceGalleryEl = document.getElementById('behanceGallery');
-      if (behanceGalleryEl) initMasonry(behanceGalleryEl, behanceGalleryItems);
-    </script>
     <script src="./mente.js"></script>
   </body>
 </html>

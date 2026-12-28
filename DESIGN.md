@@ -319,8 +319,8 @@ la primera unidad de lectura del sitio.
 **Breakpoints reales:** 820px (grids a una columna, ficha apilada, marco de Knox a una
 columna), 640px (categoría del índice debajo del
 nombre, contacto en dos líneas, panel de menú a 100vw, hero a 44vh) y 560px (márgenes
-laterales mínimos del manifiesto). El mosaico de Trabajos (estilo
-gilhuybrecht.com) usa su propio corte en 650px: 14 columnas arriba, 4 abajo.
+laterales mínimos del manifiesto). La ficha de
+proyecto usa su propio corte en 650px, y la barra pasa del menú a los enlaces en 900px.
 
 ### Named Rules
 
@@ -440,9 +440,8 @@ deliberada.
 
 ### Cards / Containers
 
-El sistema **no tiene tarjetas**. `--card` (#2F2B4E, PANTONE 3524 C) está declarado y se
-usa como base de los placeholders de galería, pero no existe ningún contenedor con fondo,
-sombra y radio que agrupe contenido. Los agrupamientos se hacen con líneas y espacio.
+El sistema **no tiene tarjetas**. No existe ningún contenedor con fondo, sombra y
+radio que agrupe contenido. Los agrupamientos se hacen con líneas y espacio.
 
 El **item de galería** es lo más cercano: `aspect-ratio` 4/3 (la variante ancha, 16/9),
 `1px solid var(--line)`, radio 4px y una trama diagonal a 45° (#241E1B / #2A231F) con la
@@ -458,27 +457,20 @@ fondo.
 
 ### Navigation
 
-- **Header:** sticky, `rgba(33,27,24,0.72)` con `backdrop-filter: blur(10px)` y hairline
-  inferior. Marca "KNOX" a la izquierda en 0.95rem, peso 800, tracking 0.18em.
-- **Botón hamburguesa:** fijo arriba a la derecha, tres barras de 26×2px en Arena de
-  Lectura que se cruzan en aspa con `cubic-bezier(0.65, 0, 0.35, 1)` cuando
-  `aria-expanded="true"`.
+- **Barra:** una sola en todo el sitio: idioma a la izquierda, Personal y Business al centro
+  y, desde 900px, Proyectos y Contacto a la derecha, siempre a la vista. La página actual va
+  en Hueso Titular.
+- **Botón hamburguesa:** reemplaza esos dos enlaces por debajo de 900px, y en las fichas en
+  cualquier ancho. Tres barras de 26×2px que se cruzan en aspa.
 - **Panel lateral:** entra desde la derecha (`min(420px, 92vw)`; 100vw en ≤640px), fondo
-  taupe, hairline izquierda. Los cuatro enlaces son filas numeradas (`01`–`04` en Gris
-  Nota a 0.5em) que se revelan con `yPercent` escalonado a 0.06s. El activo y el hover van
-  a Hueso Titular. Cierra con ✕, Escape o clic fuera.
-- **Flow menu (home):** tres filas a todo el ancho de la ventana; al entrar el cursor, una
-  franja en Arena de Lectura sube o baja **desde el borde más cercano al cursor**
-  (`expo.out`, 0.6s) y dentro corre un marquee CSS infinito con el mismo texto en taupe.
+  taupe, hairline izquierda. Los enlaces son filas sin numerar que se revelan con `yPercent`
+  escalonado a 0.06s. Cierra con ✕, Escape o clic fuera.
+- **Contacto:** los datos van en un solo sitio por página, sin repetirlos en el pie.
 
-### Mosaico de Trabajos y vista de proyecto (componente firma)
+### Ficha de proyecto (componente firma)
 
-Referencia: gilhuybrecht.com, replicada a pedido del autor (2026-09-23; reemplaza al
-riel lateral y a las páginas de proyecto sueltas). Cada categoría (`trabajos-*.html`)
-es un mosaico de todas las fotos de sus proyectos: 14 columnas, cada foto ocupa 2 (7
-por fila), rótulo con el nombre del proyecto sobre su primera foto y el número 1, 2,
-3… a la derecha, texto de ~16px peso 500. Al pasar el cursor por un proyecto, los
-demás bajan al 20%. Clic: la foto vuela con giro 3D a su sitio y se abre la ficha.
+Cada proyecto se abre desde su franja, en la home o en `trabajos.html`. No hay página por
+categoría ni pantalla de carga: con cuatro proyectos eran un paso de más.
 
 La ficha se lee por capítulos y tiene dos lados que no se confunden. A la izquierda (5/14),
 una hoja de arena con todo el texto; a la derecha (9/14), la pared oscura con lo que ese
@@ -497,9 +489,9 @@ texto va en 400, las filas más pequeñas y las notas en gris. Las láminas de S
 papel y el carmín de su presentación: son color del proyecto, no del sitio.
 
 El cursor es una etiqueta: "Ampliar" sobre una foto (la lleva sola al centro) y "Cerrar". La
-dirección cambia a `#id` y "atrás" cierra. Todo sale de `proyectos.js` y `mosaico.js`. En
-<650px: 2 fotos por fila, solo las dos primeras de cada proyecto, y la ficha apilada (cada
-texto con sus imágenes debajo) con "Volver" fijo abajo.
+ficha termina en el siguiente proyecto, a todo el ancho y con la paleta de ese proyecto. Todo
+sale de `proyectos.js` y `ficha.js`. En <650px va apilada (cada texto con sus imágenes debajo)
+con "Volver" fijo abajo.
 
 ### Disponibilidad
 

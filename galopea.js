@@ -1,5 +1,5 @@
 // ====== GALOPEA: EL ARMADO DE FRONTERA ======
-// La pieza viva de la ficha de Galopea. La abre mosaico.js cuando el proyecto
+// La pieza viva de la ficha de Galopea. La abre ficha.js cuando el proyecto
 // trae  pieza: 'galopea'  en proyectos.js. Dibuja en 3D, con linea de plano, el
 // sistema de Frontera desde un perfil de aluminio hasta la villa completa. La
 // geometria es la del modelo real (al final de este archivo); nada esta redibujado.
@@ -894,7 +894,7 @@
       bPasos.forEach(function (b, k) { b.toggleAttribute('aria-current', k === i); b.classList.toggle('is-hecho', k <= i); });
       rotular();
     }
-    // Lo que dice el cursor sobre el dibujo (lo muestra mosaico.js).
+    // Lo que dice el cursor sobre el dibujo (lo muestra ficha.js).
     function rotular() {
       lienzo.setAttribute('data-cursor', arrastra ? '' : pasoTexto === ULTIMO ? es.dibuja : es.gira);
       hoja.classList.toggle('is-arrastra', !!arrastra);

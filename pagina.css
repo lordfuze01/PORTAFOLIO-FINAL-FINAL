@@ -1,23 +1,14 @@
-/* =========================================================
-   PRAXIC ARCHIVE — estilo compartido de las paginas internas
-   (¿Quiénes somos? · ¿Qué hacemos? · Nuestros trabajos)
-   ========================================================= */
+/* Estilo de las paginas internas: Proyectos, Contacto y la ficha de cada proyecto. */
 
 :root {
   /* Rebranding Pantone (2026-08): regla 60-30-10 sobre 3 tintas Pantone --
-     2474 C (taupe calido) al 60%, 3524 C (indigo) al 30%, 3526 C (gris
-     azulado) al 10% como unico acento. El fondo y el texto de lectura son
-     sombra/tinta del MISMO matiz (2474 C, hue ~22deg) para que la "sala
-     oscura" siga funcionando; el indigo (3524 C, ya casi negro) entra tal
-     cual como superficie elevada y el gris azulado (3526 C) tal cual como
-     el unico acento -- reemplaza la terracota. */
+     2474 C (taupe calido) para el fondo y la lectura, y 3526 C (gris azulado)
+     como unico acento, al 10%. */
   --bg: #211B18;         /* sombra de PANTONE 2474 C -- dominante 60% */
   --fg: #F6F4F3;         /* tinta clara de PANTONE 2474 C -- titulares */
   --muted: #B1A6A0;      /* texto secundario, misma familia mas oscura */
   --line: #3A312C;       /* lineas / bordes sutiles, un paso sobre --bg */
-  --card: #2F2B4E;       /* PANTONE 3524 C puro -- fondo de tarjetas */
   --accent: #788F98;     /* PANTONE 3526 C puro -- unico acento (10%) */
-  --max: 1120px;         /* ancho maximo del contenido */
 
   /* Mismos valores que index.html, para que el menu lateral se vea igual
      en todas las paginas (independiente de --fg/--muted de aqui). */
@@ -72,29 +63,6 @@ em { font-style: italic; color: var(--accent); }
   color: var(--muted);
 }
 
-.divider {
-  height: 1px;
-  background: var(--line);
-  border: 0;
-  margin: clamp(2.5rem, 6vw, 4.5rem) 0;
-}
-
-.section-label {
-  font-size: 0.82rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 1.8rem;
-}
-
-/* ---------- Grids genericas ---------- */
-.grid {
-  display: grid;
-  gap: 1.25rem;
-}
-.grid--2 { grid-template-columns: repeat(2, 1fr); }
-.grid--3 { grid-template-columns: repeat(3, 1fr); }
-
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -112,17 +80,6 @@ em { font-style: italic; color: var(--accent); }
 .site-footer a:hover { color: var(--fg); }
 .site-footer__contact { display: flex; flex-direction: column; gap: 0.4rem; text-align: right; }
 .site-footer__legal { margin-top: 2rem; font-size: 0.8rem; color: #A3968F; }
-
-/* ---------- Animacion de entrada ---------- */
-.reveal { opacity: 0; transform: translateY(18px); animation: reveal 0.8s ease forwards; }
-.reveal:nth-child(1) { animation-delay: 0.05s; }
-.reveal:nth-child(2) { animation-delay: 0.15s; }
-.reveal:nth-child(3) { animation-delay: 0.25s; }
-.reveal:nth-child(4) { animation-delay: 0.35s; }
-.reveal:nth-child(5) { animation-delay: 0.45s; }
-@keyframes reveal {
-  to { opacity: 1; transform: translateY(0); }
-}
 
 /* ---------- Disponibilidad (punto + texto) ----------
    El punto es inline: si el texto se parte en varias lineas, queda pegado
@@ -157,8 +114,7 @@ em { font-style: italic; color: var(--accent); }
   padding: clamp(1.3rem, 3.5vw, 2rem) 0;
 }
 .contact-row:last-child { border-bottom: 1px solid var(--line); }
-.contact-row a,
-.contact-row span.value {
+.contact-row a {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: baseline;
@@ -181,29 +137,17 @@ em { font-style: italic; color: var(--accent); }
 }
 
 /* ---------- Utilidades ---------- */
-.statement {
-  font-size: clamp(1.9rem, 5vw, 3.1rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
-}
 .text-lg { font-size: 1.06rem; color: var(--muted); }
 .mt-sm { margin-top: 0.8rem; }
-.mt { margin-top: 1.3rem; }
-.mt-lg { margin-top: 1.8rem; }
-.maxw { max-width: 60ch; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 820px) {
-  .grid--2 { grid-template-columns: 1fr; }
-  .grid--3 { grid-template-columns: 1fr; }
   .site-footer__contact { text-align: left; }
 }
 
 @media (max-width: 640px) {
   /* Contacto: etiqueta arriba y valor abajo (mas limpio en movil) */
-  .contact-row a,
-  .contact-row span.value {
+  .contact-row a {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
   }
@@ -212,200 +156,18 @@ em { font-style: italic; color: var(--accent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { animation: none; opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
 
 /* =========================================================
-   TRABAJOS — MOSAICO + VISTA DE PROYECTO (referencia:
-   gilhuybrecht.com, replicada a pedido del autor). Paginas
-   trabajos-grafico / trabajos-estrategia / trabajos-audiovisual.
-   El contenido sale de proyectos.js y el comportamiento de
-   mosaico.js. Medidas de la referencia a 1440px: 14 columnas con
-   gap de ~0.93vw, cada imagen ocupa 2 (7 por fila), 72px entre
-   filas, el mosaico empieza al 31% del ancho y todo el texto es de
-   ~16px peso 500. En <650px: 4 columnas (2 imagenes por fila) y
-   solo las dos primeras fotos de cada proyecto, una fila por
-   proyecto, igual que la referencia en movil.
+   LA FICHA DE UN PROYECTO (trabajos-grafico / -estrategia / -audiovisual)
+   El contenido sale de proyectos.js y el comportamiento de ficha.js.
    ========================================================= */
-.mosaico-pagina {
-  --mz-pad: clamp(12px, 0.94vw, 16px);
-  --mz-gap: clamp(12px, 0.94vw, 16px);
-  --mz-texto: clamp(15px, 1.13vw, 18px);
-  font-size: var(--mz-texto);
-  line-height: 1.12;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  overflow-x: hidden;
-}
-/* Mascara para los textos que suben al entrar (como los .js-up de la
-   referencia): el hijo .mz-sube arranca abajo y el JS lo trae. */
-.mz-mascara { display: block; overflow: hidden; }
-.mz-sube { display: block; }
-
-/* ---- Cabecera: barra propia de los mosaicos (taupe translucido, blur y hairline abajo) con KNOX a la izquierda,
-   las 3 areas al centro y el menu (fijo) a la derecha. Las areas usan
-   el lenguaje del sitio: numeradas como el menu lateral (01 / 02 / 03),
-   en mayusculas espaciadas como la marca, y al pasar el cursor el
-   texto rueda hacia arriba desde su mascara (como los textos de la
-   home). Una hairline se desliza bajo el area actual. ---- */
-.mosaico-cabecera {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 25;
-  display: flex;
-  align-items: center;
-  /* 1.4rem arriba y abajo */
-  height: calc(1.4rem * 2 + 1.52rem);
-  /* a la derecha queda el espacio del boton del menu (fijo) */
-  padding: 0 calc(clamp(1.2rem, 3vw, 2rem) + 46px + 1rem) 0 clamp(1.25rem, 5vw, 3.5rem);
-  background: rgba(33, 27, 24, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-  color: var(--fg);
-}
-.mosaico-cabecera a { color: inherit; text-decoration: none; }
-.mosaico-cabecera a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.mc-marca {
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  transition: opacity 0.25s ease;
-}
-.mc-marca:hover { opacity: 0.6; }
-
-.mc-areas {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: clamp(1.4rem, 3vw, 2.8rem);
-}
-.mc-areas a {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  gap: 0.55em;
-  height: 100%;
-  align-items: center;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--muted);
-  transition: color 0.3s ease;
-}
-.mc-areas__num {
-  font-size: 0.92em;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--ash);
-  transition: color 0.3s ease;
-}
-.mc-areas a[aria-current="page"],
-.mc-areas a:hover { color: var(--fg); }
-.mc-areas a[aria-current="page"] .mc-areas__num { color: var(--accent); }
-/* Rodillo: el texto sube y su copia (::after) entra desde abajo. */
-.mc-areas__rollo {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  padding-top: 0.1em;
-}
-.mc-areas__rollo > span {
-  display: block;
-  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
-}
-.mc-areas__rollo > span::after {
-  content: attr(data-t);
-  position: absolute;
-  left: 0;
-  top: 100%;
-  padding-top: 0.1em;
-}
-.mc-areas a:hover .mc-areas__rollo > span,
-.mc-areas a:focus-visible .mc-areas__rollo > span { transform: translateY(-100%); }
-/* Hairline bajo el area actual; se desliza a la que tenga el cursor. */
-.mc-areas__linea {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 0;
-  height: 1px;
-  background: var(--fg);
-  pointer-events: none;
-  transition:
-    transform 0.6s cubic-bezier(0.76, 0, 0.24, 1),
-    width 0.6s cubic-bezier(0.76, 0, 0.24, 1);
-}
-.mc-areas:not(.is-listo) a[aria-current="page"] { box-shadow: inset 0 -1px 0 var(--fg); }
-@media (prefers-reduced-motion: reduce) {
-  .mc-areas__linea, .mc-areas__rollo > span { transition: none; }
-}
-
-/* ---- Mosaico ----
-   Cada imagen ocupa 2 de las 14 columnas. Con subgrid, el rotulo y la
-   imagen de todos los items de una fila comparten sus alturas: si un
-   nombre largo se parte en dos lineas, las imagenes de esa fila siguen
-   alineadas arriba. */
-.mosaico {
-  display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
-  column-gap: var(--mz-gap);
-  row-gap: 0;
-  padding: clamp(150px, 14vw, 260px) var(--mz-pad) clamp(110px, 10vw, 180px);
-}
-.mosaico__item {
-  grid-column: span 2;
-  grid-row: span 2;
-  display: grid;
-  grid-template-rows: subgrid;
-  margin-bottom: clamp(44px, 5vw, 80px);
-  color: var(--fg);
-  text-decoration: none;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-.mosaico__item.is-apagado { opacity: 0.2; }
-.mosaico__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.mosaico__rotulo {
-  align-self: end;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5em;
-  margin-bottom: 0.36em;
-}
-.mosaico__num { margin-left: auto; }
-.mosaico__marco {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  background: #2A231F;
-}
-.mosaico__marco img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.mosaico__vacio { grid-column: 1 / -1; color: var(--muted); }
+.ficha-pagina { overflow: hidden; }   /* la que baja es la ficha */
 
 /* Casilla de un proyecto que aun no tiene fotos (proyectos.js con
-   fotos: []): rayas del mismo taupe y "Coming soon". Tambien es la
-   copia que vuela al abrirlo (span.mz-vuelo). */
-.mz-hueco,
-span.mz-vuelo {
+   fotos: []): rayas del mismo taupe y "Coming soon". */
+.mz-hueco {
   position: absolute;
   inset: 0;
   display: grid;
@@ -418,43 +180,17 @@ span.mz-vuelo {
 }
 .vista__foto--hueco { aspect-ratio: 4 / 3; cursor: default; }
 
-/* ---- Cargador 0% -> 100% (solo la primera vez por sesion) ----
-   Lo prende un script en el <head> (clase mz-cargando en <html>) antes
-   de pintar nada, y lo apaga mosaico.js. Si el JS fallara, el propio
-   CSS lo desvanece a los 7s para que nunca tape la pagina. */
-.mosaico-cargador {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: none;
-  place-items: center;
-  background: var(--bg);
-  color: var(--fg);
-  font-variant-numeric: tabular-nums;
-}
-html.mz-cargando .mosaico-cargador {
-  display: grid;
-  animation: mz-salvavidas 0.4s ease 7s forwards;
-}
-@keyframes mz-salvavidas {
-  to { opacity: 0; visibility: hidden; }
-}
-
-/* El boton del menu se invierte segun lo que tenga debajo: las fotos y el
-   dibujo de Galopea pueden ser de fondo claro. */
-.mosaico-pagina .menu-toggle:not([data-ficha]) { mix-blend-mode: difference; }
-/* Con una ficha abierta es una pestana del color del proyecto: se lee sobre lo que sea. */
+/* El boton del menu es una pestana del color del proyecto: se lee sobre lo que sea. */
 .menu-toggle[data-ficha]:not([aria-expanded="true"]) { background: var(--hoja-ficha); }
 .menu-toggle[data-ficha]:not([aria-expanded="true"]) .menu-toggle__icon span { background: var(--fg); }
 
-/* ---- Vista del proyecto: se abre encima del mosaico ----
-   Dos lados que no se confunden: a la izquierda una hoja de arena con el texto, a la
+/* Dos lados que no se confunden: a la izquierda una hoja de arena con el texto, a la
    derecha la pared oscura con lo que ese texto cuenta, pegado al borde. El texto se
-   queda quieto mientras pasan sus imagenes (el tope lo calcula mosaico.js), y si hay
+   queda quieto mientras pasan sus imagenes (el tope lo calcula ficha.js), y si hay
    una sola queda centrada en la pared.
    Jerarquia: 1) nombre, 2) titulo de capitulo, 3) texto, 4) filas, 5) notas. La
    negrita es solo de los dos primeros. */
-/* Cada proyecto se viste con su propia paleta. mosaico.js pone data-ficha en la vista y en
+/* Cada proyecto se viste con su propia paleta. ficha.js pone data-ficha en la vista y en
    el boton del menu; el proyecto que no tenga una aqui se queda con la de Knox. */
 [data-ficha] {
   --hoja-ficha: #EDE7E4;
@@ -511,7 +247,6 @@ html.mz-cargando .mosaico-cargador {
 }
 
 .vista::-webkit-scrollbar { display: none; }
-.vista[hidden] { display: none; }
 .vista.is-foco { overflow: hidden; }
 .vista button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 .vista button:focus-visible, .vista a:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
@@ -528,13 +263,13 @@ html.mz-cargando .mosaico-cargador {
 /* El indice de capitulos, abajo a la izquierda. */
 .vista__indice { bottom: 0; padding: 0.9rem var(--margen) calc(var(--margen) - 0.2rem); }
 .vista__indice::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 2.5rem; background: linear-gradient(to top, var(--hoja-ficha), transparent); pointer-events: none; }
-.vista__indice ol { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--filas), auto); column-gap: var(--mz-gap); }
+.vista__indice ol { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--filas), auto); column-gap: 1rem; }
 .vista__indice button { padding: 0.2rem 0; font-size: 0.9rem; line-height: 1.35; color: var(--quieto); transition: color 0.25s ease; }
 .vista__indice button:hover, .vista__indice [aria-current] { color: var(--fg); }
 .vista__indice [aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
 
 .paso { position: relative; display: grid; grid-template-columns: var(--columna) minmax(0, 1fr); align-items: start; min-height: 100svh; padding-bottom: clamp(3rem, 12vh, 7rem); }
-.paso:last-child { padding-bottom: 0; }
+.paso:last-of-type { padding-bottom: 0; }
 .paso__texto { position: sticky; top: 0; padding: calc(var(--barra) + 1.4rem) var(--margen) 1.6rem; }
 .paso__media { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--junta); padding-left: var(--junta); }
 
@@ -548,6 +283,14 @@ html.mz-cargando .mosaico-cargador {
 .vista__ficha div { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
 .vista__ficha dt, .vista__ficha .is-pendiente { color: var(--quieto); }
 .vista__ficha dd { text-wrap: pretty; }
+
+/* Al final, el proyecto que sigue: una puerta de su propio color, a todo el ancho. */
+.vista__sigue { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; min-height: 52svh; padding: var(--margen); background: var(--hoja-ficha); color: var(--fg); text-decoration: none; }
+.vista__sigue span { color: var(--suave); }
+.vista__sigue strong { font-size: clamp(2.6rem, 8vw, 6rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; }
+.vista .vista__sigue:focus-visible { outline-offset: -8px; }
+@media (hover: hover) { .vista__sigue strong { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); } .vista__sigue:hover strong { transform: translateX(0.12em); } }
+@media (prefers-reduced-motion: reduce) { .vista__sigue strong { transition: none; } }
 
 /* Las filas de un capitulo. Con --sigue, se enciende la de la foto que se esta viendo. */
 .paso__lista { margin-top: 1.6rem; }
@@ -590,7 +333,7 @@ html.mz-cargando .mosaico-cargador {
 }
 .vista__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-/* Las laminas: cuadros hechos con texto (mosaico.js -> LAMINAS), con los colores del
+/* Las laminas: cuadros hechos con texto (ficha.js -> LAMINAS), con los colores del
    manual de SIICOR. Las medidas van por el ancho de la lamina. */
 .lamina {
   --lam-papel: #FFFFFF;
@@ -645,8 +388,7 @@ html.mz-cargando .mosaico-cargador {
 }
 .vista.is-foco .vista__velo { pointer-events: auto; cursor: zoom-out; }
 
-/* Copias que "vuelan" del mosaico a la vista y de vuelta (y al
-   enfocar). Van por encima de todo mientras dura la animacion. */
+/* La copia de la foto que se enfoca: va por encima de todo mientras dura. */
 .mz-vuelo {
   position: fixed;
   z-index: 60;
@@ -657,7 +399,7 @@ html.mz-cargando .mosaico-cargador {
 }
 
 /* Cursor con etiqueta (Ampliar / Cerrar), solo con mouse. */
-.mosaico-cursor {
+.ficha-cursor {
   position: fixed;
   left: 0;
   top: 0;
@@ -669,40 +411,15 @@ html.mz-cargando .mosaico-cargador {
   opacity: 0;
   transition: opacity 0.2s ease;
 }
-.mosaico-cursor.is-visible { opacity: 1; }
-.mosaico-pagina.con-cursor .noche { cursor: ew-resize; }
-.mosaico-pagina.con-cursor .vista__foto,
-.mosaico-pagina.con-cursor .vista__velo { cursor: none; }
+.ficha-cursor.is-visible { opacity: 1; }
+.ficha-pagina.con-cursor .noche { cursor: ew-resize; }
+.ficha-pagina.con-cursor .vista__foto,
+.ficha-pagina.con-cursor .vista__velo { cursor: none; }
 
-/* ---- Movil (<650px), como la referencia ---- */
 @media (max-width: 649px) {
-  .mosaico-pagina { --mz-texto: 17px; --mz-pad: 14px; --mz-gap: 14px; }
-  /* En el celular las areas bajan a su propia fila, bajo KNOX y el
-     menu, sin numeros para que quepan. */
-  .mosaico-cabecera {
-    height: auto;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 1.1rem clamp(1.1rem, 5vw, 2rem) 0;
-  }
-  .mc-areas {
-    position: relative;
-    left: auto;
-    transform: none;
-    justify-content: space-between;
-    height: 2.8rem;
-    margin-top: 0.6rem;
-  }
-  .mc-areas__num { display: none; }
-  .mosaico { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 9rem; }
-  .mosaico__item { margin-bottom: 75px; }
-  .mosaico__item--extra { display: none; }
-  .mosaico__item--primero { grid-column: 1 / span 2; }
-  .mosaico__num { visibility: hidden; }
-
   /* La ficha se apila: cada texto con sus imagenes debajo, y un "Volver" fijo
      abajo al centro. */
-  .vista { --margen: 1.1rem; background: var(--hoja-ficha); padding-bottom: 5rem; }
+  .vista { --margen: 1.1rem; background: var(--hoja-ficha); }
   .vista__panel, .vista__pared, .vista__indice { display: none; }
   .vista__barra { position: static; width: auto; justify-content: flex-start; }
   .paso { display: block; min-height: 0; padding-bottom: 4rem; }
@@ -710,6 +427,7 @@ html.mz-cargando .mosaico-cargador {
   .paso--inicio .paso__texto { padding-top: 0.6rem; }
   .paso__media { min-height: 0; padding-left: 0; }
   .vista__ficha div { grid-template-columns: 6.4rem minmax(0, 1fr); }
+  .vista__sigue { min-height: 70svh; padding-block: 2rem 5.5rem; }   /* abajo queda "Volver" */
   .lamina__cara { min-height: 0; }
   .lamina--renglones dl div { grid-template-columns: minmax(0, 1fr); }
   .lamina--pregunta .lamina__cara, .lamina--tachado .lamina__cara { min-height: 90cqi; }
@@ -721,6 +439,8 @@ html.mz-cargando .mosaico-cargador {
     left: 50%;
     bottom: 10px;
     z-index: 50;
+    display: flex;
+    align-items: center;
     min-height: 44px;
     padding: 0 1.1rem !important;
     transform: translateX(-50%);

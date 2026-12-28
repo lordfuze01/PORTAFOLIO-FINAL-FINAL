@@ -12,7 +12,8 @@ servidor (`python3 -m http.server`).
 - `business.html` (`business.css`, `business.js`) — la zona de negocios.
 - `trabajos.html` — los proyectos que se muestran (los que tienen `portada`).
 - `trabajos-grafico.html`, `trabajos-estrategia.html`, `trabajos-audiovisual.html` —
-  el mosaico de cada categoría; al hacer clic se abre la ficha (`mosaico.js`).
+  la ficha de un proyecto (`ficha.js`), según el `#id` de la dirección. Sin `#id` llevan a
+  `trabajos.html`.
 - `contacto.html` — contacto.
 - `especiferal.html`, `mordiendo.html`, `elsabio.html` — solo redirigen los links viejos.
 
@@ -25,7 +26,7 @@ servidor (`python3 -m http.server`).
 
 - `sitio.css`, `sitio.js` — lo que comparten todas las páginas: menú, idioma, franjas y Knox.
 - `barra.js` — la transición entre Personal y Business (va en el `<head>`).
-- `pagina.css` — páginas internas, mosaico y fichas.
+- `pagina.css` — páginas internas y fichas.
 - `mente.js` — la escena del hilo en Personal.
 - `galopea.js` — el armado en 3D de Frontera; se carga solo al abrir su ficha.
 - `lib/` — librerías locales (GSAP, Lottie) y una fuente.

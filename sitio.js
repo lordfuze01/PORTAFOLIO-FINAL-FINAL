@@ -15,6 +15,11 @@
   var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var abierto = false;
+  function rotular() {
+    var es = document.documentElement.lang === 'es';
+    toggle.setAttribute('aria-label', abierto ? (es ? 'Cerrar el menú' : 'Close menu') : (es ? 'Abrir el menú' : 'Open menu'));
+  }
+  document.addEventListener('idioma', rotular);
 
   // Mueve el foco a `el` sin que el navegador dibuje el anillo azul de
   // :focus-visible cuando el foco lo dispara un clic de mouse (el anillo
@@ -51,7 +56,7 @@
     overlay.hidden = false;
     bloquearScroll();
     toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', 'Close menu');
+    rotular();
 
     if (menosMovimiento) {
       gsap.set(overlay, { opacity: 1 });
@@ -87,7 +92,7 @@
     if (!abierto) return;
     abierto = false;
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open menu');
+    rotular();
 
     function alTerminar() {
       overlay.hidden = true;
@@ -278,8 +283,6 @@ document.addEventListener('DOMContentLoaded', function () {
     { en: '.franjas', raya: 'Top', tam: 0.75 },
     { en: '.franjas li', borde: 'abajo', raya: 'Bottom', tam: 0.75 },
     { en: '.dogma__abajo', canto: [TAUPE, ARENA], tam: 1.6, celu: 1.3, mira: [-14, -9] },
-    { en: '.item-img', dentro: 14, tam: 0.75 },
-    { en: '.cierre', raya: 'Top', tam: 0.75 },
     { en: '.cierre__cta', raya: 'Top', gesto: 'feliz' },
     // Business
     { en: '#tirador', relevo: '#linea' },
@@ -289,24 +292,19 @@ document.addEventListener('DOMContentLoaded', function () {
     { en: '.auto__lista button', borde: 'abajo', raya: 'Bottom', tam: 0.75, gesto: 'curioso' },
     { en: '.demo-pagar .eventos', raya: 'Top', solo: 'celu', tam: 0.75 },
     { en: '.escena', borde: 'abajo', canto: [ARENA, TAUPE], dentro: 14, solo: 'celu', tam: 0.75 },
-    { en: '.lamina__prueba', raya: 'Top', tam: 0.75 },
+    { en: '.prueba__cabeza', raya: 'Top', tam: 0.75 },
     { en: '.pieza__cuadro', dentro: 14, tam: 0.75 },
     { en: '.pieza--foto .pieza__cuadro', borde: 'abajo', dentro: 14, tam: 0.75 },
     { en: '.adelante__hago', raya: 'Top', tam: 0.75 },
     { en: '.hilo', borde: 'medio', canto: [ARENA, TAUPE], solo: 'ancho' },
-    { en: '.hilo', solo: 'celu', tam: 0.75 },
-    { en: '.hilo h3', solo: 'celu', letras: true, tam: 0.75 },
-    { en: '.contacto__cta', raya: 'Top', gesto: 'feliz' },
-    // Proyectos y Contacto
-    { en: '.contact-row', raya: 'Top', tam: 0.75 },
-    { en: '.contact-row:last-child', borde: 'abajo', raya: 'Bottom', tam: 0.75 },
-    { en: '.site-footer', raya: 'Top', tam: 0.75 }
+    { en: '.hilo li.ia', canto: [ARENA, TAUPE], solo: 'celu' },
+    { en: '.contacto__cta', raya: 'Top', gesto: 'feliz' }
   ];
   // Donde el fondo es arena fijo (Business y el dogma). El resto es taupe, menos
   // la home, que cambia de color con el scroll (data-tema).
   var CLARAS = '.claro, .dogma__abajo';
   // Sobre estas fotos usa la tinta que mas se lea.
-  var FOTOS = '#cover img, .item-img, .pieza--foto img';
+  var FOTOS = '#cover img, .pieza--foto img';
 
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var home = document.getElementById('home');
@@ -378,7 +376,7 @@ document.addEventListener('DOMContentLoaded', function () {
     textos = [];
     var c = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), rango = document.createRange(), nodo;
     while ((nodo = c.nextNode())) {
-      if (!nodo.data.trim() || nodo.parentNode.closest('script, style, .barra, .idioma, .menu-overlay, .lightbox, .hero__sticky, .mente__palabras, .mente__pasos, .linea, #launch, .companero')) continue;
+      if (!nodo.data.trim() || nodo.parentNode.closest('script, style, noscript, .barra, .paginas, .idioma, .menu-overlay, .hero__sticky, .mente__palabras, .mente__pasos, .linea, #launch, .companero')) continue;
       rango.selectNodeContents(nodo);
       Array.prototype.forEach.call(rango.getClientRects(), function (r) {
         textos.push({ en: nodo.parentNode, left: r.left, right: r.right, top: r.top + s, bottom: r.bottom + s });
@@ -392,10 +390,9 @@ document.addEventListener('DOMContentLoaded', function () {
       var r = el.getBoundingClientRect();
       if (r.width) zona(r.left, r.top, r.right, r.bottom, 'oscura');
     });
-    document.querySelectorAll('.hilo').forEach(function (el) { // mitad y mitad
-      var r = el.getBoundingClientRect();
-      if (celu) zona(r.left + r.width / 2, r.top, r.right, r.bottom, 'clara');
-      else zona(r.left, r.top + r.height / 2, r.right, r.bottom, 'clara');
+    document.querySelectorAll('.hilo').forEach(function (el) { // la mitad de abajo; en celular, el ultimo paso
+      var r = (celu ? el.querySelector('.ia') : el).getBoundingClientRect();
+      zona(r.left, celu ? r.top : r.top + r.height / 2, r.right, r.bottom, 'clara');
     });
 
     fotos = [];
@@ -968,7 +965,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function jugar() {
     if (!/quieto|relevo/.test(fase) || suelto) return;
-    if (document.hidden || document.body.classList.contains('lightbox-open') || document.querySelector('.menu-overlay:not([hidden])')) { descansar(); return; }
+    if (document.hidden || document.querySelector('.menu-overlay:not([hidden])')) { descansar(); return; }
     var p = ventana();
     if (p.y < barra || p.y - h > H) return; // no se ve
     var cual = gracias++, otra = null;

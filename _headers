@@ -9,7 +9,7 @@
 # - CSP: solo se pueden cargar scripts/estilos/imagenes DEL PROPIO sitio.
 #   Unica excepcion: frame-src deja incrustar videos de YouTube y Vimeo en
 #   las fichas de proyecto (proyectos.js -> video), e img-src deja cargar
-#   la miniatura de YouTube (i.ytimg.com) en el mosaico.
+#   la miniatura de YouTube (i.ytimg.com) en las franjas.
 #   ('unsafe-inline' y 'unsafe-eval' son necesarios: el CSS/JS va inline en
 #   index.html y Lottie evalua expresiones de la animacion del conejo.)
 /*

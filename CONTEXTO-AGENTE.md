@@ -836,3 +836,25 @@ Reemplaza lo que digan las pasadas anteriores sobre `.vista__knox`, `.vista__inf
   prototipo; el carmín era de la primera entrega); Mordiendo, de la foto.
 - La hoja entra desde la izquierda y `.vista__pared` desde la derecha. El papel del armado 3D está
   en dos sitios que deben coincidir: `--papel` en `pagina.css` y `clearColor` en `galopea.js`.
+
+### Vigesimocuarta pasada: limpieza final, PretorIA y audit (2026-12-27)
+Reemplaza lo que digan las pasadas anteriores sobre el mosaico, la carga de 0 a 100 y `lamina`
+en Business.
+- Pedido del usuario: arreglar "Lo que tu cliente sí ve", buscar referentes y dejar el sitio
+  minimalista pero útil, con libertad de diseño. Y sumar PretorIA a SIICOR.
+- El error de Business: su sección se llamaba `.lamina`, igual que un cuadro de las fichas, y tomaba
+  esos estilos (panel blanco, texto pegado, letra azul). Ahora es `prueba` (`#prueba`, `.prueba__*`).
+  `.lamina` queda solo para las fichas.
+- `mosaico.js` pasó a `ficha.js`. Se quitaron el mosaico por categoría y la pantalla de carga: con
+  4 proyectos quedaban casi vacíos. Cualquiera de las tres páginas `trabajos-*` abre cualquier `#id`.
+- Desde 900px la barra muestra Proyectos y Contacto (`.paginas`); el menú queda para celular y fichas.
+- A pedido del usuario la home ya no lleva "El dedo en el obturador" (la galería y su lightbox). El
+  cierre pasó a taupe, como en Business. De `imagenes/masonry/` solo se usa `masonry-04.jpg`.
+- La portada dice qué hace (`.home__rol`). La ficha termina en el siguiente proyecto (`.vista__sigue`).
+- `--word-size` está en `index.html` y en `business.css`: deben ser iguales para que BY KNOX no
+  salte al cambiar de zona.
+- **PretorIA** (`imagenes/pretoria-*.jpg`): solo se publican capturas con casos, entidades,
+  cifras y usuario inventados.
+- Probado en WebKit: axe sin fallas de reglas en 13 vistas, contraste medido sobre píxeles,
+  1440, 1280x620, 1024, 768, 844x390 y 390x664, ES y EN, movimiento reducido y la CSP real.
+  Falta Chrome y un celular real.

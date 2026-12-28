@@ -1,29 +1,26 @@
 // ==================================================================
 // PROYECTOS -- la informacion de cada proyecto vive AQUI, una sola vez.
-// La usan las paginas de categoria (trabajos-grafico.html,
-// trabajos-estrategia.html, trabajos-audiovisual.html) para armar el
-// mosaico y la vista del proyecto que se abre al hacer clic (ver
-// mosaico.js).
+// La usan las franjas de la home y de trabajos.html (sitio.js) y la ficha de
+// cada proyecto (ficha.js, en las paginas trabajos-*.html).
 //
 // >>> PARA AGREGAR FOTOS a un proyecto: suma una linea en su lista
 //     "fotos", en el orden en que se deben ver:
 //         { src: 'imagenes/mi-foto.jpg', ancho: 2000, alto: 1333, alt: 'descripcion corta' },
 //     "ancho" y "alto" son los pixeles reales de la imagen (sirven para
-//     reservar su espacio en el mosaico sin que salte al cargar).
-//     Mientras mas fotos tenga un proyecto, mas se llena el mosaico.
+//     reservar su espacio sin que salte al cargar).
 // >>> PARA AGREGAR UN PROYECTO: copia uno de los bloques { ... } y
-//     cambia los datos. "categoria" decide en que pagina aparece
+//     cambia los datos. "categoria" decide en que pagina se abre
 //     ('grafico', 'estrategia' o 'audiovisual') e "id" es el nombre que
 //     sale en la direccion (trabajos-grafico.html#mordiendo).
 // >>> Un dato que aun no existe se escribe 'Coming soon' (sale en gris).
-// >>> PROYECTO SIN FOTOS TODAVIA: deja  fotos: []  y en el mosaico sale
-//     una casilla rayada "Coming soon" que igual se puede abrir.
+// >>> PROYECTO SIN FOTOS TODAVIA: deja  fotos: []  y en su ficha sale
+//     una casilla rayada "Coming soon".
 // >>> PARA PONER UN VIDEO: agrega  video: 'link de YouTube o Vimeo'
 //     (el link normal, como https://youtu.be/abc123XYZ00, o el que sale
 //     en src="..." del codigo de "Compartir > Insertar"). Sale primero,
 //     arriba de las fotos, al abrir el proyecto. Si es de YouTube puede
-//     estar como "No listado", y si el proyecto no tiene fotos, la
-//     miniatura del video es su casilla en el mosaico.
+//     estar como "No listado", y si el proyecto no tiene fotos, su
+//     franja muestra la miniatura del video.
 // >>> LOS QUE SE MUESTRAN en todo el sitio: los que tengan  portada, en el orden de
 //     su numero (1, 2, 3...). Sin  portada  el proyecto se queda aqui guardado y no
 //     sale en ninguna parte (el filtro esta al final de este archivo).
@@ -267,17 +264,19 @@ window.PROYECTOS = [
     descripcion:
       'SIICOR is the platform the Constitutional Court of Colombia works on every day. ' +
       'We researched how people use it and designed a visual identity and a prototype ' +
-      'that improve it without breaking the way they already work.',
+      'that improve it without breaking the way they already work. We also redesigned ' +
+      'PretorIA, its AI search engine for tutelas.',
     descripcionEs:
       'SIICOR es la plataforma con la que trabaja todos los días la Corte Constitucional ' +
       'de Colombia. Investigamos cómo se usa y diseñamos una identidad visual y un ' +
-      'prototipo que la mejoran sin romper la forma en que la gente ya trabaja.',
+      'prototipo que la mejoran sin romper la forma en que la gente ya trabaja. También ' +
+      'rediseñamos PretorIA, su buscador de tutelas con IA.',
     ficha: [
       ['Course', 'Design for justice, LabJusticia, Universidad de los Andes', 'Diseño para la justicia, LabJusticia, Universidad de los Andes'],
       ['Date', '2026'],
       ['Team', 'Diana Daza, Federico Toro, Silvia Reyes, Laura Rodríguez, Santiago Enciso'],
       ['Tools', 'GitHub, VS Code, Figma'],
-      ['Final product', 'Working prototype and implementation manual', 'Prototipo funcional y manual de implementación'],
+      ['Final product', 'Working prototypes of SIICOR and PretorIA, and implementation manual', 'Prototipos funcionales de SIICOR y PretorIA, y manual de implementación'],
     ],
     fotos: [
       { src: 'imagenes/siicor-inicio.jpg', ancho: 1800, alto: 1125, alt: 'Prototype home: pending work and quick accesses', altEs: 'Inicio del prototipo: pendientes y accesos rápidos' },
@@ -408,6 +407,33 @@ window.PROYECTOS = [
           { src: 'imagenes/siicor-ingreso.jpg', ancho: 1800, alto: 1125, alt: 'Prototype login with the new identity', altEs: 'Ingreso del prototipo con la identidad nueva' },
           { src: 'imagenes/siicor-avisos.jpg', ancho: 1800, alto: 1125, alt: 'Prototype inbox with notices sorted by urgency', altEs: 'Bandeja del prototipo con los avisos ordenados por urgencia' },
           { src: 'imagenes/siicor-apariencia.jpg', ancho: 1800, alto: 1125, alt: 'Appearance menu: seven palettes, light and dark theme, three text sizes', altEs: 'Menú de apariencia: siete paletas, tema claro y oscuro, tres tamaños de letra' },
+        ],
+      },
+      {
+        // Los casos, las entidades y las cifras de estas pantallas son inventados. Si se
+        // cambian las capturas, que sigan siendolo.
+        titulo: 'PretorIA', tituloEs: 'PretorIA',
+        texto: 'It is the Court’s search engine for tutelas, the claims that protect fundamental rights, and it uses AI to classify them. It opens from SIICOR in its own window, so we redesigned it as part of the same family.',
+        textoEs: 'Es el buscador de tutelas de la Corte, y usa IA para clasificarlas. Se abre desde SIICOR en su propia ventana, así que lo rediseñamos como parte de la misma familia.',
+        lista: [
+          ['Search', 'A single field to search the text of the tutelas, with dates, case number and exclusions at hand.'],
+          ['Read', 'The ruling opens next to the list, so the search is not lost.'],
+          ['Understand', 'The charts can be tapped: each bar opens the cases it counts.'],
+          ['Save', 'The useful ones go into folders each person names.'],
+        ],
+        listaEs: [
+          ['Buscar', 'Un solo campo para buscar en el texto de las tutelas, con fechas, número de caso y exclusiones a la mano.'],
+          ['Leer', 'El fallo se abre al lado de la lista, sin perder la búsqueda.'],
+          ['Entender', 'Las gráficas se tocan: cada barra abre los casos que cuenta.'],
+          ['Guardar', 'Las que sirven van a carpetas que cada quien nombra.'],
+        ],
+        nota: 'It is a prototype: the cases, entities and figures are made up.',
+        notaEs: 'Es un prototipo: los casos, las entidades y las cifras son inventados.',
+        fotos: [
+          { src: 'imagenes/pretoria-buscar.jpg', ancho: 1800, alto: 1125, alt: 'PretorIA home: a greeting and a single search field', altEs: 'Inicio de PretorIA: un saludo y un solo campo de búsqueda' },
+          { src: 'imagenes/pretoria-fallo.jpg', ancho: 1800, alto: 1125, alt: 'A ruling open in a side panel, over the list of results', altEs: 'Un fallo abierto en un panel lateral, sobre la lista de resultados' },
+          { src: 'imagenes/pretoria-cifras.jpg', ancho: 1800, alto: 1125, alt: 'Statistics with sample figures: instances, dates and people under special protection', altEs: 'Estadísticas con cifras de ejemplo: instancias, fechas y sujetos de especial protección' },
+          { src: 'imagenes/pretoria-guardados.jpg', ancho: 1800, alto: 1125, alt: 'Saved tutelas, organised in folders', altEs: 'Tutelas guardadas, organizadas en carpetas' },
         ],
       },
     ],
