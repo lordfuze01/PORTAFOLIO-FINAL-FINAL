@@ -887,7 +887,7 @@ en Business.
   general y no dice la causa. El "8.817" que traía el usuario no se encontró en ninguna fuente.
 - `#cinco`: prueba de cinco segundos con datos ficticios. Los pasos van en `data-paso`.
 - `#formulario`: arma el mensaje y lo abre en WhatsApp o en el correo. No hay base de datos ni se guarda nada.
-- Probado en WebKit y Chromium: 7 tamaños, ES y EN, axe WCAG A/AA. Falta un celular real y la CSP publicada.
+- Probado en WebKit y Chromium: 7 tamaños, ES y EN, axe WCAG A/AA. Falta un celular real.
 
 ### Menos primera persona, PretorIA y otra portada (2026-12-28, segunda ronda)
 Pedidos del usuario y cómo quedaron:
@@ -915,7 +915,7 @@ Pedidos del usuario y cómo quedaron:
 - En celular la lista de Proyectos solo abría la foto del segundo: la página casi no baja y las demás nunca llegaban a la
   mitad. Ahora cada foto se abre al llegar y se queda. El contraste de los nombres sobre las fotos está medido en píxeles.
 - Audit (impeccable + design, en una sola pasada, sin revisores aparte): axe sin errores en las cinco páginas a
-  320, 390, 720 y 1440px; teclado completo; WebKit y Chromium. Falta un celular real y ver la CSP publicada.
+  320, 390, 720 y 1440px; teclado completo; WebKit y Chromium. Falta un celular real.
 
 ### Pasar de un proyecto a otro sin bajar toda la ficha (2026-12-28)
 - **Pestañas** (`.pestanas`, se arman en `ficha.js`): una por proyecto visible en `proyectos.js`, de su color. Se cambia
@@ -929,3 +929,6 @@ Pedidos del usuario y cómo quedaron:
   nuevo debe ir en `imagenes/` para que le aplique la regla (`run_worker_first` en `wrangler.jsonc`).
 - El servidor local de siempre no muestra eso. Para probar como Cloudflare: `npx wrangler dev`. Ahí las direcciones
   pierden el `.html`, igual que en vivo.
+- **Publicado el 2026-12-28 y probado en vivo:** las nueve páginas, los videos, el formulario y las pestañas en WebKit y
+  Chromium, sin errores de la CSP. Después de cada `push`, Cloudflare mezcla la versión vieja y la nueva por cerca de un
+  minuto y salen 404: hay que esperar antes de probar.
