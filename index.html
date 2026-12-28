@@ -2,6 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- La transicion entre paginas. Va aqui y no en pagina.css: en celular, Chrome decide
+         antes de que cargue la hoja de estilos y la cancelaba. -->
+    <style>
+      @view-transition { navigation: auto; }
+      @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-es="Santiago Enciso · Portafolio">Santiago Enciso · Portfolio</title>
     <!-- Descripcion para buscadores y previews al compartir el link.
@@ -17,6 +23,7 @@
     <!-- Si volvemos desde una subpagina (#main), marcamos ANTES de pintar nada
          para que la pantalla blanca del conejo no aparezca (evita el flash). -->
     <script>
+      if (location.hash === '#business') location.replace('business.html');
       if (location.hash === '#main') {
         document.documentElement.classList.add('skip-intro');
       }
@@ -33,7 +40,7 @@
         /* COLOR del texto "Santiago Enciso" cuando aparece. */
         --titulo-color: #F6F4F3;
 
-        /* ---- Colores de la seccion "Manifiesto" (intro inferior) ---- */
+        /* ---- Los dos colores de la home ---- */
         --bone: #EDE7E4;                       /* tinta clara de PANTONE 2474 C */
         --ash:  #9A8B82;                       /* gris del riel/meta, misma familia */
         --line: rgba(237, 231, 228, 0.16);     /* hairlines / lineas finas */
@@ -53,12 +60,6 @@
       /* Seleccion de texto en el acento (igual que pagina.css). */
       ::selection { background: var(--accent); color: var(--bg-final); }
 
-      /* Transicion suave (crossfade) al navegar entre paginas. Solo actua
-         en navegadores que la soportan; los demas navegan normal. */
-      @view-transition { navigation: auto; }
-      @media (prefers-reduced-motion: reduce) {
-        @view-transition { navigation: none; }
-      }
       /* El html tambien en negro: evita cualquier destello blanco al cargar. */
       html { background: var(--bg-final); }
 
@@ -153,7 +154,7 @@
       /* ==================================================================
          COLOR POR SECCION (inspirado en russellnumo.nl): el fondo de la
          pagina se funde de un color a otro mientras bajas. Cada seccion de
-         la home trae un data-color en el HTML (taupe / arena / indigo) y
+         la home trae un data-color en el HTML (taupe / arena) y
          el script "COLOR POR SECCION" mezcla el fondo segun el scroll.
          Cuando el fondo queda claro, #home pasa a data-tema="claro" y aqui
          se invierten las MISMAS variables que ya usan los componentes (la
@@ -169,295 +170,83 @@
       /* Cuando el fondo cruza de oscuro a claro (o al reves), la tinta
          cambia de tema: esto la funde en vez de hacerla saltar. (Los links
          que ya tenian su propia transicion de color la conservan.) */
-      .intro__title, .obra__titulo, .franjas li, .franja, .cierre, .status, .cierre__datos {
-        transition: color 0.5s ease, border-color 0.5s ease;
-      }
+      .cierre, .cierre__datos { transition: color 0.5s ease, border-color 0.5s ease; }
 
-      /* HERO: seccion alta que da recorrido de scroll para la animacion */
-      .hero {
-        position: relative;
-        /* ALTO del recorrido de scroll: mas alto = la foto crece mas lento */
-        height: 230vh;
-        height: 230dvh;   /* dvh = viewport dinamico (barra de direcciones en movil) */
-      }
-      .hero__sticky {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        height: 100dvh;
-        overflow: hidden;
-        padding: clamp(1.4rem, 3vw, 2.6rem);
-      }
-
-      /* Fila superior: wordmark grande + nav pequeno */
-      .hero__head {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 2rem;
-      }
-      .home__word {
-        /* El tamaño (--word-size) se define en .home:
-           lo usa tambien .home__name para alinearse. */
-        color: var(--titulo-color);
-                font-size: var(--word-size);
-        font-weight: 800;
-        line-height: 0.82;
-        letter-spacing: -0.04em;
-        text-transform: uppercase;
-      }
-      /* Quien es KNOX: el nombre real bajo el wordmark. Entra igual que
-         BY KNOX (sube y aparece), un poco despues. */
-      .home__name {
-        margin-top: clamp(0.6rem, 1.4vw, 1.2rem);
-        /* Alineado con la tinta de BY KNOX: la "B" gigante trae un margen
-           interno de ~0.066em que el nombre (letra chica) casi no tiene.
-           Se compensa en proporcion al tamano del wordmark, asi coincide
-           en cualquier pantalla. */
-        padding-left: calc(var(--word-size) * 0.066 - 0.02em);
-        color: var(--titulo-color);
-        font-size: clamp(1rem, 2.6vw, 2.4rem);
-        font-weight: 700;
-        line-height: 1;
-        letter-spacing: -0.02em;
-        text-transform: uppercase;
-      }
-      /* Que hace, en la misma linea del nombre y hasta donde termina la X. En celular
-         baja un renglon. */
-      .home__quien { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.7rem 2rem; }
-      .home__rol {
-        padding-left: calc(var(--word-size) * 0.066 - 0.02em);
-        color: #B1A6A0;
-        font-size: 1.1rem;
-        line-height: 1.2;
-      }
-      /* La foto: anclada abajo, CRECE hacia arriba con el scroll (via JS) */
-      .hero__cover {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 56vh;            /* altura inicial; el JS la lleva hasta 100vh */
-        z-index: 2;              /* por encima del wordmark para cubrirlo */
-        overflow: hidden;
-        will-change: height;
-      }
-      .hero__cover img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 28%;
-        display: block;
-        /* empieza opaca/oscura; el JS la aclara al bajar */
-        filter: brightness(0.55) blur(3px);
-        transform: scale(1.06);
-        will-change: filter, transform;
-      }
-
-      /* Sombra solo en la esquina del credito: sin ella se pierde cuando la foto se
-         aclara. No va a lo ancho para no apagar a Knox, que se sienta en ese borde. */
-      .hero__cover::after {
-        content: '';
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        width: min(100%, 40rem);
-        height: 11rem;
-        background: radial-gradient(ellipse at 100% 100%, rgba(33, 27, 24, 0.9) 40%, rgba(33, 27, 24, 0) 70%);
-        pointer-events: none;
-      }
-
-      /* Pie de foto en la imagen principal */
-      .hero__caption {
-        position: absolute;
-        right: clamp(1rem, 3vw, 2.2rem);
-        bottom: clamp(0.9rem, 2.5vw, 1.6rem);
-        z-index: 3;
-        margin: 0;
-        color: #F6F4F3;
-        font-family: 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
-        font-weight: 400;
-        font-size: clamp(0.72rem, 1.3vw, 0.95rem);
-        letter-spacing: 0.12em;
-        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
-        opacity: 0.92;
-        pointer-events: none;
-      }
-
-      /* Pista de "desliza" */
-      .hero__hint {
-        position: absolute;
-        left: 50%;
-        bottom: 1.4rem;
-        transform: translateX(-50%);
-        z-index: 3;
-        color: #E9E5E2;
-        font-size: 0.72rem;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
-      }
-
-      /* ==================================================================
-         Seccion "Introduccion" (debajo del hero) — TODO CENTRADO, sin serif.
-         El texto se revela linea a linea al bajar (efecto de scroll).
-         >>> Los TEXTOS se editan en el HTML, dentro de <section id="intro">.
-         ================================================================== */
-      .intro {
-        position: relative;
-        /* Sin min-height: la seccion ahora solo tiene 2 lineas de titulo
-           (ya no el manifiesto completo + nav de antes), asi que se ajusta
-           a su contenido en vez de forzar 100vh -- eso era lo que dejaba
-           tanto marron vacio arriba y abajo. */
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;       /* centra horizontalmente */
-        text-align: center;        /* centra el texto */
-        /* Sin max-width: el titular es lo unico que hay en esta seccion y
-           debe aprovechar TODO el ancho de la pantalla, no vivir en una
-           columna angosta de lectura. */
-        padding: clamp(3.5rem, 10vh, 6rem) clamp(1.2rem, 5vw, 3rem);
-      }
-
-      /* Titulo grande (hereda la Helvetica del sitio, sin serif) -- es el
-         unico contenido de .intro. El tamaño de letra es EL MISMO que
-         tenia el titulo corto original (no se agranda): lo que llena el
-         ancho es que cada .line ahora trae una frase mas larga (mas
-         palabras), no una letra mas grande. */
-      .intro__title {
-        font-weight: 700;
-        color: var(--bone);
-        /* minimo bajo + max-width 100%: nunca se sale en moviles */
-        font-size: clamp(1.1rem, 5.3vw, 4.2rem);
-        line-height: 1.08;
-        letter-spacing: -0.03em;
-        margin: 0;
-        width: 100%;        /* fija el ancho: el texto se acomoda, nunca se sale */
-      }
-      .intro__title em { font-style: italic; color: var(--accent); }   /* enfasis: cursiva + acento */
-
-      /* Mecanica del revelado: cada .line recorta a su hijo, que sube desde abajo */
-      .line { display: block; overflow: hidden; }
-      .line > span { display: block; will-change: transform; }
-      .intro__title .line { padding-bottom: 0.08em; }  /* respiro para colas (g, y) */
-
-      @media (max-width: 640px) {
-        .hero__head { flex-direction: column; gap: 0.8rem; }
-        .hero__cover { height: 44vh; }
-        /* En celular la pista y el pie de foto no caben en la misma linea:
-           la pista sube un renglon para no montarse. */
-        .hero__hint { bottom: 3rem; white-space: nowrap; }
-      }
-      /* En moviles: menos margen lateral en el resto de la intro */
-      @media (max-width: 560px) {
-        .intro { padding-left: 1.1rem; padding-right: 1.1rem; }
-      }
-
-      /* ==================================================================
-         CIERRE (footer): disponibilidad + contacto, sobre el mismo margen
-         izquierdo de todo el sitio. >>> Los TEXTOS se editan en el HTML, en
-         <footer id="cierre">.
-         ================================================================== */
-      .cierre { position: relative; padding: var(--aire) var(--m) var(--m); }
-
-      /* Disponibilidad: punto que "respira" + texto. A la derecha queda el aire de
-         Knox, que termina la pagina parado en la linea de Hablemos. */
-      .status { color: var(--ash); padding-right: calc(var(--knox) + 1rem); text-wrap: balance; }
-      .status__dot {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
-        margin-right: 0.55rem;
-        vertical-align: middle;
-        animation: pulso 2.4s ease-in-out infinite;
-      }
-      @keyframes pulso {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50%      { opacity: 0.3; transform: scale(0.75); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .status__dot { animation: none; }
-      }
-
-      /* ---- Fila de cierre: el ultimo paso del visitante. A todo el ancho; al
-         pasar el cursor se prende (fondo de tinta, texto claro). ---- */
-      .cierre__cta {
-        margin: 1.8rem calc(-1 * var(--m));
-        display: block;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        background: transparent;
-        color: var(--bone);
-        text-decoration: none;
-        font-weight: 800;
-        font-size: clamp(2.2rem, 5.5vw, 5rem);
-        line-height: 1;
-        letter-spacing: -0.03em;
-        padding: 0.45em var(--m);
-        transition:
-          background 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-          color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-          border-color 0.45s ease;
-      }
-      .cierre__cta:hover,
-      .cierre__cta:focus-visible {
-        background: var(--bone);
-        color: var(--bg-final);
-      }
-      .cierre__cta:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
-      .cierre__cta .arrow {
-        display: inline-block;
-        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .cierre__cta:hover .arrow,
-      .cierre__cta:focus-visible .arrow { transform: translateX(0.18em); }
-      @media (prefers-reduced-motion: reduce) {
-        .cierre__cta,
-        .cierre__cta .arrow { transition: none; }
-      }
-
-      .cierre__datos {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem 1rem;
-        color: var(--ash);
-        font-size: 0.92rem;
-        margin: 0;
-      }
-      .cierre__datos a {
-        color: var(--bone);
-        text-decoration: none;
-        transition: color 0.25s ease;
-      }
-      .cierre__datos a:hover { color: #F6F4F3; }
-      /* El cierre ahora va sobre arena: el hover no puede aclarar el link
-         (se perderia) y el pie legal sube a un gris que si se lee ahi. */
-      .home[data-tema="claro"] .cierre__datos a:hover { color: var(--accent); }
-      .home[data-tema="claro"] .cierre__legal { color: #6A5D56; }
-      .cierre__datos a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-      .cierre__legal {
-        color: #A3968F;
-        font-size: 0.78rem;
-        letter-spacing: 0.08em;
-        margin: clamp(1rem, 3vh, 2rem) 0 0;
-      }
-      /* El wordmark baja lo que ocupa la franja de arriba. */
-      /* Por alto, deja libre lo que ocupa el nombre: la foto empieza al 44%. */
+      /* ---------- Portada (portada.js) ----------
+         Knox en gigante sobre un <canvas>. El alto de .hero es el recorrido: la camara
+         se le mete por un ojo y adentro se prende la frase. */
+      .hero { position: relative; height: 460vh; height: 460svh; }
+      .hero__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: 0 var(--m); }
+      .portada { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+      .portada__knox { position: absolute; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .hero__head { position: relative; padding-top: calc(clamp(1.4rem, 3vw, 2.6rem) + 3.2rem); pointer-events: none; }
+      /* BY KNOX va igual en business.css, para que coincida al cambiar de zona. */
       .home { --word-size: clamp(2.6rem, min(15vw, 53vh - 12.5rem), 14rem); }
-      .hero__head { padding-top: 3.2rem; }
+      /* La B gigante trae un margen interno de 0.066em: se le quita para que arranque en --m, con todo lo demas. */
+      .home__word { width: max-content; margin-left: -0.066em; color: var(--bone); font-size: var(--word-size); font-weight: 800; line-height: 0.82; letter-spacing: -0.04em; text-transform: uppercase; }
+      .con-lienzo .home__word { color: transparent; } /* lo dibuja el canvas */
+      .sin-lienzo .home__word { color: var(--bone); }  /* al irse de la pagina: ver irse() en portada.js */
+      .sin-lienzo .portada { visibility: hidden; }
+      .home__quien { margin-top: clamp(0.6rem, 1.4vw, 1.2rem); width: max-content; max-width: 100%; }
+      .home__name { font-size: clamp(1rem, min(2.6vw, 4.2vh), 2.4rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: var(--bone); }
+      .home__rol { margin-top: 0.7rem; color: #B1A6A0; font-size: 1.1rem; line-height: 1.25; }
+      .home__quien.entro > * { animation: sube 0.9s var(--curva) both; }
+      .home__quien.entro > :nth-child(2) { animation-delay: 0.09s; }
+      @keyframes sube { from { opacity: 0; transform: translateY(1.4rem); } }
+      /* La pista: la linea que baja. */
+      .hero__hint { position: absolute; left: var(--m); bottom: 0; padding-bottom: 5.2rem; color: #B1A6A0; font-size: 1.1rem; line-height: 1.2; pointer-events: none; }
+      .hero__hint::after { content: ''; position: absolute; left: 0.1rem; bottom: 0; width: 1px; height: 4.4rem; background: currentColor; transform-origin: top; animation: baja 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+      @keyframes baja { 0% { transform: scaleY(0); } 45%, 60% { transform: scaleY(1); transform-origin: top; } 61% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
-      /* El menu esta en sitio.css. Aqui solo su color cuando el fondo es arena. */
-      .home[data-tema="claro"] .menu-toggle[aria-expanded="false"]:hover .menu-toggle__icon span { background: var(--bone); }
-      .menu-toggle[aria-expanded="true"] .menu-toggle__icon span { background: #EDE7E4; }
+      /* La frase, adentro del ojo. Las palabras las prende portada.js. */
+      .intro__title {
+        position: absolute; inset: 0; margin: auto; height: max-content; width: min(100% - var(--m) * 2, 21ch);
+        text-align: center; text-wrap: balance; color: var(--bone);
+        font-size: clamp(1.9rem, 5.3vw, 5rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.035em;
+        pointer-events: none;
+      }
+      .intro__title em { font-style: italic; color: #93A9B2; } /* el acento, un punto mas claro: 7:1 sobre taupe */
+
+      @media (max-width: 819px), (max-aspect-ratio: 20/21) {
+        .hero__hint { left: auto; right: var(--m); bottom: auto; top: calc(3.5rem + 1.4rem); padding: 0; display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero { height: auto; }
+        .hero__sticky { position: relative; height: auto; }
+        .portada { height: 100vh; height: 100svh; }
+        .intro__title { position: relative; inset: auto; margin: 0 auto; padding: var(--aire) 0; }
+        .hero__head { min-height: 100vh; min-height: 100svh; }
+        .hero__hint { display: none; }
+        .home__quien.entro > * { animation: none; }
+      }
+
+      /* ---------- Cierre: el paso siguiente ---------- */
+      .cierre { position: relative; padding: calc(var(--aire) + var(--knox)) var(--m) var(--m); }
+      .cierre__cta {
+        display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+        margin: 0 calc(-1 * var(--m)); padding: 0.3em var(--m) 0.34em;
+        border-block: 1px solid var(--line); color: var(--bone); text-decoration: none;
+        font-weight: 800; font-size: clamp(3rem, 11vw, 10rem); line-height: 1; letter-spacing: -0.04em;
+        transition: background 0.45s var(--curva), color 0.45s var(--curva);
+      }
+      .cierre__cta:hover, .cierre__cta:focus-visible { background: var(--bone); color: var(--bg-final); }
+      .cierre__cta:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
+      .cierre__cta svg { flex: none; width: 0.72em; height: 0.72em; fill: none; stroke: currentColor; stroke-width: 9; transition: transform 0.45s var(--curva); }
+      .cierre__cta:hover svg, .cierre__cta:focus-visible svg { transform: translateX(0.08em); }
+      .cierre__cta .line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+      .cierre__cta .line > span { display: block; }
+      .cierre__datos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; margin-top: 1.4rem; font-size: 1.1rem; color: var(--ash); line-height: 1.5; }
+      .cierre__datos a { color: var(--bone); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+      .cierre__datos a:hover { color: #93A9B2; }
+      .cierre__datos a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) { .cierre__cta, .cierre__cta svg { transition: none; } }
+
     </style>
     <link rel="stylesheet" href="./sitio.css" />
+    <script src="./barra.js"></script>
   </head>
   <body>
-    <!-- Knox, el acompanante (sitio.js). Va de primero para que la transicion
+    <!-- Knox, el acompanante (acompanante.js). Va de primero para que la transicion
          entre paginas lo encuentre. -->
     <div class="companero" aria-hidden="true"></div>
 
@@ -493,149 +282,99 @@
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
 
-      <!-- Franja de arriba: fondo del idioma, las paginas y el menu (sitio.css). -->
-      <nav class="barra" aria-label="Knox"><a href="index.html#main" aria-current="page">Knox</a></nav>
-      <button type="button" class="idioma" id="idioma"></button>
-      <nav class="paginas" aria-label="Pages">
-        <a href="trabajos.html" data-es="Proyectos">Work</a>
-        <a href="contacto.html" data-es="Contacto">Contact</a>
-      </nav>
+      <!-- Franja Personal / Business (estilos en sitio.css). -->
+      <header class="barra">
+        <nav aria-label="Pages">
+          <a href="index.html#main" aria-current="page"><i class="barra__raya" aria-hidden="true"></i>Personal</a>
+          <a href="business.html">Business</a>
+          <a href="trabajos.html"><span data-es="Proyectos">Work</span></a>
+          <a href="contacto.html"><span data-es="Contacto">Contact</span></a>
+        </nav>
+        <a class="barra__correo" href="mailto:sencisoballesta@gmail.com">sencisoballesta@gmail.com<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 86L86 14M28 14H86V72" /></svg></a>
+        <button type="button" class="idioma" id="idioma"></button>
+      </header>
 
             <!-- ================================================================
            >>> COLORES AL HACER SCROLL <<<
            Solo dos colores: marron (taupe) y blanco (arena). Cada seccion
            trae data-color="taupe" | "arena" y el fondo se funde de uno al
            otro mientras bajas (script "COLOR POR SECCION"). Hoy: marron
-           hasta el hilo, blanco en proyectos y marron en el dogma y el cierre. Para mover el cambio, cambia solo esa palabra en
-           la seccion que quieras. En arena el
-           texto pasa a taupe solo.
+           hasta el hilo, blanco en proyectos y marron en la cita y el cierre. Para
+           mover el cambio, cambia solo esa palabra en la seccion que quieras.
            ================================================================ -->
 
-      <!-- HERO: wordmark + nav, con la foto que crece al hacer scroll -->
-      <section class="hero" id="hero" data-color="taupe">
+      <!-- PORTADA (portada.js): Knox en gigante; al bajar, la camara se le mete por un ojo.
+           >>> TEXTOS: ingles en el HTML, espanol en data-es del mismo elemento. Para
+           poner algo en cursiva con el acento, va en <em>. Las fotos de adentro del ojo
+           se cambian en portada.js. -->
+      <section class="hero" id="hero" data-color="taupe" data-libre>
         <div class="hero__sticky">
+          <canvas class="portada" id="portada" aria-hidden="true"></canvas>
           <div class="hero__head">
-            <div>
-              <h1 class="home__word">BY KNOX</h1>
-              <!-- Quien es KNOX: se revela igual que el wordmark. -->
-              <div class="home__quien">
-                <p class="home__name">Santiago Enciso Ballesta</p>
-                <p class="home__rol" data-es="Dirección creativa, desde Bogotá">Creative direction, from Bogotá</p>
-              </div>
+            <h1 class="home__word">BY KNOX</h1>
+            <div class="home__quien">
+              <p class="home__name">Santiago Enciso Ballesta</p>
+              <p class="home__rol" data-es="Dirección creativa, desde Bogotá">Creative direction, from Bogotá</p>
             </div>
           </div>
-
-          <figure class="hero__cover" id="cover">
-            <img src="./foto-portada.jpg" alt="BY KNOX" fetchpriority="high" decoding="async" />
-            <figcaption class="hero__caption" data-es="Colección Mordiendo el polvo">Mordiendo el polvo collection</figcaption>
-          </figure>
-
-          <div class="hero__hint" id="scrollHint" data-es="↓ baja">↓ scroll</div>
+          <div class="portada__knox" aria-hidden="true"></div>
+          <h2 class="intro__title"><span data-es="Las mejores cosas siempre nacen de las mismas fuentes:">The best things are always born from the same sources:</span> <em data-es="la curiosidad">curiosity</em> <span data-es="y">and</span> <em data-es="la observación.">observation.</em></h2>
+          <p class="hero__hint" id="scrollHint" aria-hidden="true" data-es="Baja">Scroll</p>
         </div>
       </section>
 
-      <!-- ================================================================
-           Seccion "MANIFIESTO" (aparece al terminar de crecer la foto).
-
-           >>> COMO EDITAR LOS TEXTOS <<<
-           - Cada frase del manifiesto va en su propia linea:
-                 <span class="line"><span>tu frase aqui</span></span>
-             (asi cada una se revela por separado al bajar).
-           - Para poner una palabra en CURSIVA usa <em>palabra</em>.
-           - El ingles va en el HTML y el espanol en data-es del mismo elemento.
-           - Puedes agregar o quitar lineas copiando/borrando un <span class="line">.
-           ================================================================ -->
-      <section class="intro" id="intro" data-color="taupe">
-        <!-- Titulo (se revela linea a linea). Es el UNICO contenido de esta
-             seccion -- a proposito: ocupa todo el ancho de la pantalla en
-             vez de vivir en una columna angosta centrada. El tamaño de
-             letra es el original (no se agranda); lo que llena el ancho es
-             que cada linea trae MAS PALABRAS, no letras mas grandes. -->
-        <h2 class="intro__title">
-          <span class="line"><span data-es="Las mejores cosas siempre nacen de las mismas fuentes:">The best things are always born from the same sources:</span></span>
-          <span class="line"><span><em data-es="la curiosidad">curiosity</em> <span data-es="y">and</span> <em data-es="la observación">observation</em>.</span></span>
-        </h2>
-      </section>
-
-      <!-- ================================================================
-           MI CABEZA (estilos en sitio.css, mente.js): el hilo que se enreda y se tensa.
-           >>> TEXTOS: ingles en el HTML, espanol en data-es. Los pasos son la
-               lista; las palabras del enredo, los .nodo (en celular salen
-               las primeras cinco).
-           ================================================================ -->
-      <section class="mente" id="mente" data-color="taupe" aria-labelledby="tituloMente">
+      <!-- LA CABEZA (home.js): el hilo se enreda con la primera frase y con la segunda se
+           vuelve un dibujo de Knox. >>> TEXTOS: ingles en el HTML, espanol en data-es. -->
+      <section class="mente" id="mente" data-color="taupe" data-libre>
         <div class="mente__escena">
           <svg class="mente__lienzo" aria-hidden="true"><path /></svg>
-          <div class="mente__palabras" aria-hidden="true">
-            <div class="nodo"><span>3D</span></div>
-            <div class="nodo"><span data-es="servicios">services</span></div>
-            <div class="nodo"><span data-es="marca">brand</span></div>
-            <div class="nodo"><span>video</span></div>
-            <div class="nodo"><span data-es="foto">photo</span></div>
-            <div class="nodo"><span>editorial</span></div>
-            <div class="nodo"><span data-es="velocidad">speed</span></div>
-            <div class="nodo"><span data-es="un conejo">a rabbit</span></div>
-          </div>
-          <div class="mente__cabeza">
-            <h2 class="titulo" id="tituloMente" data-es="Mi cabeza no va en línea recta">My head doesn't run in a straight line</h2>
-            <p data-es="Soy neurodivergente. Hago de todo porque, para mí, todo se conecta.">I'm neurodivergent. I do a bit of everything because, to me, everything connects.</p>
-          </div>
-          <div class="mente__aire"></div>
-          <ol class="mente__pasos">
-            <li><h3 data-es="Sale la idea">An idea shows up</h3><p data-es="Llega sin avisar. La agarro antes de que se vaya.">It arrives unannounced. I grab it before it leaves.</p></li>
-            <li><h3 data-es="Primeros acercamientos">First attempts</h3><p data-es="Pruebo, me devuelvo y vuelvo a probar. Todavía nada está mal.">I try, go back and try again. Nothing is wrong yet.</p></li>
-            <li><h3>Brainstorming</h3><p data-es="Todo entra: una foto, una máscara, un servicio, un conejo.">Everything gets in: a photo, a mask, a service, a rabbit.</p></li>
-            <li><h3 data-es="Me distraigo">I get distracted</h3><p data-es="Y muchas veces vuelvo con la pieza que faltaba.">And I often come back with the missing piece.</p></li>
-            <li><h3 data-es="Se conecta">It connects</h3><p data-es="Escojo, corto y dirijo, hasta que el enredo es una sola idea.">I choose, cut and direct until the tangle is a single idea.</p></li>
-          </ol>
+          <h2 class="mente__frases">
+            <span class="mente__uno" data-es="Siempre creí que ser neurodivergente me iba a hacer difícil trabajar y cumplir mis sueños.">I always thought being neurodivergent would make it hard to work and reach my dreams.</span>
+            <span class="mente__dos" data-es="Pero me di cuenta de que es solo una forma diferente de hacer las cosas y de llevar proyectos a cabo.">Then I realized it’s just a different way of doing things and seeing projects through.</span>
+          </h2>
         </div>
       </section>
 
-      <!-- PROYECTOS: las mismas franjas de trabajos.html (sitio.js). -->
-      <section class="obra" id="obra" data-color="arena" aria-labelledby="tituloObra">
-        <h2 class="titulo obra__titulo" id="tituloObra" data-es="Y de ahí sale esto">And this is what comes out</h2>
-        <ul class="franjas"></ul>
+      <!-- PROYECTOS (home.js): salen solos de proyectos.js, con su numero y su año. -->
+      <section class="obra" id="obra" data-color="arena" data-libre aria-labelledby="tituloObra">
+        <div class="dial">
+          <h2 class="titulo" id="tituloObra" data-es="Algunos proyectos">Some projects</h2>
+          <div class="dial__regla" aria-hidden="true"></div>
+          <ol id="dial"></ol>
+        </div>
       </section>
 
-      <!-- DOGMA: arriba, la cita de Dune (Frank
-           Herbert, 1965; la version en espanol es traduccion propia). Abajo, el
-           dogma de Knox, que es lo grande. -->
+      <!-- LA CITA (Dune, Frank Herbert, 1965; la version en espanol es traduccion propia).
+           Se prende sola a medida que se lee (sitio.js) y Knox la lee parado en el piso.
+           Debajo, la respuesta, que es el dogma de Knox y lo que se lee mas grande. -->
       <section class="dogma" id="dogma" data-color="taupe" aria-label="Dogma">
-        <div class="dogma__arriba">
-          <figure>
-            <blockquote data-es="“Una vez los hombres entregaron su pensamiento a las máquinas, con la esperanza de que eso los haría libres. Pero eso solo permitió que otros hombres con máquinas los esclavizaran.”">“Once men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them.”</blockquote>
-            <figcaption>Frank Herbert, <cite>Dune</cite></figcaption>
-          </figure>
+        <div class="cita" data-libre>
+          <div class="cita__escena">
+            <figure>
+              <blockquote data-es="“Una vez los hombres entregaron su pensamiento a las máquinas, con la esperanza de que eso los haría libres. Pero eso solo permitió que otros hombres con máquinas los esclavizaran.”">“Once men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them.”</blockquote>
+              <figcaption>Frank Herbert, <cite>Dune</cite></figcaption>
+            </figure>
+            <div class="cita__piso"></div>
+          </div>
         </div>
-        <div class="dogma__abajo">
-          <p class="dogma__lema" data-es="Las máquinas no piensan por nosotros, solo nos ayudan a llevar nuestras ideas a la realidad.">Machines don't think for us, they only help us bring our ideas to life.</p>
+        <div class="respuesta">
+          <p class="respuesta__lema" data-es="Las máquinas no piensan por nosotros, solo nos ayudan a llevar nuestras ideas a la realidad.">Machines don’t think for us, they only help us bring our ideas to life.</p>
+          <a class="enlace" href="business.html" data-es="Mira en qué sí ayudan">See where they do help</a>
         </div>
       </section>
 
-      <!-- ================================================================
-           CIERRE (footer): el "siguiente paso" del visitante interesado.
-           >>> Los TEXTOS se editan aqui mismo. Cada fila con
-           data-cierre-fila se revela en cascada al llegar con el scroll.
-           ================================================================ -->
+      <!-- CIERRE: el paso siguiente del que llego hasta aqui. Lleva a Business. -->
       <footer class="cierre" id="cierre" data-color="taupe">
-        <p class="status" data-cierre-fila>
-          <span class="status__dot" aria-hidden="true"></span>
-          <span data-es="Disponible para proyectos, en Bogotá o remoto">Available for projects, in Bogotá or remote</span>
-        </p>
-        <!-- >>> EL PASO FINAL: la fila que lleva a contacto. Es el objetivo
-             de toda la home; si se toca, no quitarle tamaño ni sacarla del
-             ancho completo. -->
-        <a class="cierre__cta" href="contacto.html" data-cierre-fila>
-          <span class="line"><span><span data-es="Hablemos">Let's talk</span> <span class="arrow" aria-hidden="true">→</span></span></span>
+        <a class="cierre__cta" href="business.html" data-cierre-fila>
+          <span class="line"><span data-es="Me interesa">I’m interested</span></span>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg>
         </a>
         <p class="cierre__datos" data-cierre-fila>
           <a href="mailto:sencisoballesta@gmail.com">sencisoballesta@gmail.com</a>
-          <span aria-hidden="true">·</span>
           <a href="https://www.instagram.com/by_kn0x/" target="_blank" rel="noopener">@by_kn0x</a>
-          <span aria-hidden="true">·</span>
           <span>Bogotá, Colombia</span>
+          <span>© 2026 KNOX</span>
         </p>
-        <p class="cierre__legal" data-cierre-fila>© 2026 KNOX</p>
       </footer>
     </main>
 
@@ -670,7 +409,10 @@
     <script src="./lib/lottie.min.js"></script>
     <script src="./lib/gsap.min.js"></script>
     <script src="./proyectos.js"></script>
+    <script src="./knox.js"></script>
     <script src="./sitio.js"></script>
+    <script src="./portada.js"></script>
+    <script src="./acompanante.js"></script>
 
     <!-- Animacion del conejo incrustada -->
     <script>
@@ -706,66 +448,15 @@
         launch.style.display = 'none';
         home.style.display = 'block';
         marcarHashMain();
-        gsap.set('.home__word, .home__quien', { opacity: 1, y: 0 });
-        gsap.set('.menu-toggle, .barra, .idioma, .paginas', { opacity: 1, y: 0 });
-        gsap.set('.hero__cover', { opacity: 1 });
-        actualizarHero();
+        portada.revisar();
       }
 
-      // Animacion de entrada de la home (estilo NEXOLA). Con la linea, la foto ya
-      // esta puesta: la destapa ella.
+      // La entrada de la home: las letras suben de a una (portada.js), Knox cae al lado
+      // y las hace saltar; el menu aparece de ultimo.
       function animarHome(conLinea) {
-        gsap.set('.home__word', { y: 40, opacity: 0 });
-        gsap.set('.home__quien', { y: 24, opacity: 0 });
-        gsap.set('.menu-toggle, .barra, .idioma, .paginas', { y: 12, opacity: 0 });
-        gsap.set('.hero__cover', { opacity: conLinea ? 1 : 0 });
-        gsap.timeline({ delay: conLinea ? 0.65 : 0.15 })
-          // 1) El wordmark BY KNOX sube y aparece.
-          .to('.home__word', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' })
-          // 1b) Debajo, el nombre de quien es KNOX, con la misma entrada.
-          .to('.home__quien', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, '-=0.6')
-          // 2) El boton de menu y la franja aparecen.
-          .to('.menu-toggle, .barra, .idioma, .paginas', { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.5')
-          // 3) La foto de portada aparece.
-          .to('.hero__cover', { opacity: 1, duration: 1.1, ease: 'power2.out' }, '-=0.7');
+        gsap.fromTo('.barra', { opacity: 0 }, { opacity: 1, duration: 0.7, delay: conLinea ? 1.5 : 0.9, ease: 'power2.out' });
+        portada.entrar(conLinea ? 0.35 : 0.1);
       }
-
-      // ====== MOTOR DE SCROLL: la foto crece hacia arriba y se aclara ======
-      var hero = document.getElementById('hero');
-      var cover = document.getElementById('cover');
-      var coverImg = cover ? cover.querySelector('img') : null;
-      var scrollHint = document.getElementById('scrollHint');
-
-      function lerp(a, b, t) { return a + (b - a) * t; }
-
-      var heroSticky = hero ? hero.querySelector('.hero__sticky') : null;
-
-      function actualizarHero() {
-        if (!hero || !cover || !coverImg || !heroSticky) return;
-        // Altura REAL de la zona pegada (en px) -> robusto en movil aunque
-        // la barra de direcciones cambie el alto del viewport.
-        var vpH = heroSticky.clientHeight;
-        if (!vpH) return; // vista oculta
-        var total = hero.offsetHeight - vpH;         // recorrido mientras esta "pegada"
-        var top = hero.getBoundingClientRect().top;
-        var scrolled = Math.min(Math.max(-top, 0), total);
-        var p = total > 0 ? scrolled / total : 0;    // progreso 0 -> 1
-
-        // La foto crece de 56% a 100% de la pantalla (en px) y cubre el wordmark.
-        cover.style.height = (lerp(0.56, 1, p) * vpH) + 'px';
-        // Se aclara (brillo 0.55 -> 1), se enfoca (blur 3px -> 0) y hace zoom-out (1.06 -> 1).
-        coverImg.style.filter =
-          'brightness(' + lerp(0.55, 1, p) + ') blur(' + lerp(3, 0, p) + 'px)';
-        coverImg.style.transform = 'scale(' + lerp(1.06, 1, p) + ')';
-        // La pista "desliza" se desvanece al empezar a bajar.
-        if (scrollHint) scrollHint.style.opacity = String(Math.max(0, 1 - p * 4));
-      }
-
-      window.addEventListener('scroll', actualizarHero, { passive: true });
-      window.addEventListener('resize', actualizarHero);
-      // En movil, la barra de direcciones dispara este evento al aparecer/ocultarse.
-      if (window.visualViewport) window.visualViewport.addEventListener('resize', actualizarHero);
-      actualizarHero();
 
       // ====== COLOR POR SECCION: el fondo cambia de color al hacer scroll ======
       // Inspirado en russellnumo.nl, donde el fondo pasa de blanco a negro al
@@ -773,11 +464,9 @@
       // devuelve). Aqui cada seccion de #home trae su data-color y el fondo
       // del <body> se funde de un color al siguiente: la mezcla empieza
       // cuando el borde de arriba de la seccion nueva llega al 60% de la
-      // pantalla y termina cuando llega al 10% (ver EMPIEZA / TERMINA). Con
-      // el cambio puesto en las franjas, el manifiesto se alcanza a leer
-      // entero sobre marron y el blanco entra justo cuando sus palabras
-      // terminan de encenderse. Segun que tan claro este el fondo en
-      // cada momento, #home cambia a data-tema="claro"/"oscuro" y el CSS
+      // pantalla y termina cuando llega al 10% (ver EMPIEZA / TERMINA). El
+      // hilo se dibuja entero sobre marron y el blanco entra con los
+      // proyectos. Segun que tan claro este el fondo en cada momento, #home cambia a data-tema="claro"/"oscuro" y el CSS
       // invierte la tinta del texto (ver "COLOR POR SECCION" en el <style>).
       // Rendimiento: las posiciones de las secciones se miden solo cuando
       // algo cambia de tamaño; en el scroll solo se lee window.scrollY y se
@@ -868,6 +557,7 @@
             document.body.style.backgroundColor = fondo;
             // el <html> tambien: es lo que se ve al "rebotar" en el borde del scroll
             document.documentElement.style.backgroundColor = fondo;
+            document.documentElement.style.setProperty('--pagina', fondo); // y el menu
             ultimoFondo = fondo;
           }
           var tema = luminancia(rgb) > LUZ_CRUCE ? 'claro' : 'oscuro';
@@ -895,139 +585,8 @@
         window.addEventListener('resize', remedir);
         if (window.visualViewport) window.visualViewport.addEventListener('resize', remedir);
         // #home pasa de display:none a visible al terminar el conejo, y cambia
-        // de alto cuando cargan las franjas: en ambos casos hay que
+        // de alto cuando se arman los proyectos: en ambos casos hay que
         // volver a medir donde empieza cada seccion.
-        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(remedir).observe(home);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(remedir);
-        remedir();
-      })();
-
-      // ====== REVELADO DEL MANIFIESTO ======
-      // El titular (envuelto en .line por frase) sube desde abajo al entrar
-      // en pantalla, en cascada. Mismo mecanismo GSAP + IntersectionObserver
-      // que el resto del sitio.
-      (function () {
-        var intro = document.getElementById('intro');
-        if (typeof gsap === 'undefined') return;
-        // Respeta a quien pide menos movimiento: mostramos todo sin animar.
-        var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (intro) {
-          var lineas = intro.querySelectorAll('.line > span');
-          if (menosMovimiento) {
-            gsap.set(lineas, { yPercent: 0 });
-          } else {
-            gsap.set(lineas, { yPercent: 110 });
-            var reproducido = false;
-            var io = new IntersectionObserver(
-              function (entradas) {
-                entradas.forEach(function (e) {
-                  if (!e.isIntersecting || reproducido) return;
-                  reproducido = true;
-                  gsap.to(lineas, { yPercent: 0, duration: 1.05, ease: 'power4.out', stagger: 0.09 });
-                  io.disconnect();
-                });
-              },
-              { threshold: 0.4 }
-            );
-            io.observe(intro);
-          }
-        }
-      })();
-
-      // ====== MANIFIESTO: las palabras se "encienden" con el scroll ======
-      // Como la cita de russellnumo.nl: cada palabra del titular arranca
-      // tenue y se llena de tinta a medida que bajas, en ola, amarrada a la
-      // posicion del scroll (si subes, se vuelven a apagar). Las palabras
-      // las envuelve este script: el titular se sigue editando en el HTML
-      // igual que antes (texto normal y <em>), sin spans extra.
-      // Convive con el revelado de arriba: las lineas suben al entrar (ya
-      // tenues) y despues el scroll las va encendiendo.
-      (function () {
-        var titulo = document.querySelector('.intro__title');
-        var home = document.getElementById('home');
-        if (!titulo || !home) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        // Opacidad de una palabra todavia "apagada": se alcanza a leer (3:1). Las de
-        // acento son mas oscuras y arrancan mas arriba.
-        var TENUE = 0.45, TENUE_ACENTO = 0.7;
-
-        // Envuelve cada palabra de los nodos de texto en <span class="palabra">
-        // (entra tambien a los <em> y a los .line; los espacios quedan igual).
-        function envolverPalabras(nodo) {
-          Array.prototype.slice.call(nodo.childNodes).forEach(function (hijo) {
-            if (hijo.nodeType === 1) { if (hijo.className !== 'palabra') envolverPalabras(hijo); return; }
-            if (hijo.nodeType !== 3 || !hijo.textContent.trim()) return;
-            var trozo = document.createDocumentFragment();
-            hijo.textContent.split(/(\s+)/).forEach(function (parte) {
-              if (!parte) return;
-              if (/^\s+$/.test(parte)) { trozo.appendChild(document.createTextNode(parte)); return; }
-              var span = document.createElement('span');
-              span.className = 'palabra';
-              span.textContent = parte;
-              trozo.appendChild(span);
-            });
-            nodo.replaceChild(trozo, hijo);
-          });
-        }
-        var palabras, total, ultimas;
-        function preparar() {
-          envolverPalabras(titulo);
-          palabras = Array.prototype.slice.call(titulo.querySelectorAll('.palabra'));
-          total = palabras.length;
-          ultimas = [];
-        }
-        preparar();
-        // sitio.js cambia el texto y borra los spans: se vuelven a armar.
-        document.addEventListener('idioma', function () { preparar(); remedir(); });
-        var inicio = 0;
-        var fin = 1;
-        var pendiente = false;
-
-        // El encendido empieza cuando el titular asoma al 85% de la pantalla
-        // y termina cuando su borde de abajo pasa el 45%: suficiente recorrido
-        // para leerlo aunque sean solo dos lineas.
-        function medir() {
-          if (!titulo.offsetParent) return false; // #home sigue oculto (conejo)
-          var r = titulo.getBoundingClientRect();
-          var arriba = r.top + window.scrollY;
-          var vh = window.innerHeight;
-          inicio = arriba - vh * 0.85;
-          fin = Math.max(inicio + 1, arriba + r.height - vh * 0.45);
-          return true;
-        }
-
-        // Cada palabra tiene su propio tramo del recorrido (se solapan un poco
-        // con las vecinas para que se vea como una ola, igual que la referencia).
-        function pintar() {
-          pendiente = false;
-          var p = (window.scrollY - inicio) / (fin - inicio);
-          p = Math.max(0, Math.min(1, p));
-          palabras.forEach(function (palabra, i) {
-            var desde = total > 1 ? (0.8 * i) / (total - 1) : 0;
-            var hasta = Math.min((total > 1 ? (0.8 * (i + 1)) / (total - 1) : 1) + 0.2, 1);
-            var t = Math.max(0, Math.min(1, (p - desde) / (hasta - desde)));
-            var base = palabra.closest('em') ? TENUE_ACENTO : TENUE;
-            var opacidad = Math.round((base + (1 - base) * t) * 100) / 100;
-            if (ultimas[i] !== opacidad) {
-              palabra.style.opacity = opacidad;
-              ultimas[i] = opacidad;
-            }
-          });
-        }
-
-        function alScroll() {
-          if (pendiente) return;
-          pendiente = true;
-          requestAnimationFrame(pintar);
-        }
-        function remedir() {
-          if (medir()) pintar();
-        }
-
-        window.addEventListener('scroll', alScroll, { passive: true });
-        window.addEventListener('resize', remedir);
         if (typeof ResizeObserver !== 'undefined') new ResizeObserver(remedir).observe(home);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(remedir);
         remedir();
@@ -1035,14 +594,13 @@
 
       // ====== REVELADO DEL CIERRE (footer) ======
       // Cada fila del footer sube y aparece en cascada al entrar en pantalla
-      // (mismo patron GSAP + IntersectionObserver del manifiesto).
+      // (GSAP + IntersectionObserver).
       (function () {
         var cierre = document.getElementById('cierre');
         if (!cierre || typeof gsap === 'undefined') return;
 
         var filas = cierre.querySelectorAll('[data-cierre-fila]');
-        // "Hablemos" ademas sube desde abajo dentro de su fila (mascara
-        // .line), como el "Get in touch" de russellnumo.nl.
+        // El llamado sube desde abajo dentro de su fila (mascara .line).
         var ctaTexto = cierre.querySelectorAll('.cierre__cta .line > span');
         var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1120,7 +678,6 @@
                 home.style.display = 'block';
                 marcarHashMain();
                 animarHome();
-                actualizarHero();
                 if (window.companero) companero.llegar();
               },
             });
@@ -1137,8 +694,8 @@
       }
 
       // Donde queda y cuanto mide el conejo de la animacion cuando es igual de
-      // grande que el acompanante (sitio.js). El dibujo es el mismo: 1 unidad
-      // de sitio.js son 2.2286 del Lottie.
+      // grande que el acompanante. El dibujo es el mismo: 1 unidad de knox.js son
+      // 2.2286 del Lottie.
       function medidaKnox() {
         var ancho = document.querySelector('.companero').offsetWidth;
         var s = Math.min(bunny.clientWidth / 3840, bunny.clientHeight / 2160);
@@ -1159,7 +716,6 @@
         home.style.display = 'block';
         marcarHashMain();
         animarHome(true);
-        actualizarHero();
         launch.style.zIndex = 100;
         // De la animacion solo queda la palabra KNOX; el conejo ya es el otro.
         bunny.querySelectorAll('svg path').forEach(function (t) {
@@ -1179,6 +735,6 @@
       }
     </script>
 
-    <script src="./mente.js"></script>
+    <script src="./home.js"></script>
   </body>
 </html>

@@ -3,97 +3,104 @@ name: BY KNOX
 description: Portafolio de dirección creativa de Santiago Enciso — la sala oscura donde solo la imagen emite luz.
 colors:
   taupe-profundo: "#211B18"
-  indigo-elevado: "#2F2B4E"
   arena-lectura: "#EDE7E4"
   hueso-titular: "#F6F4F3"
   pizarra-senal: "#788F98"
+  pizarra-texto: "#93A9B2"
+  arena-apagada: "#C9C0BA"
   gris-lectura: "#B1A6A0"
   gris-nota: "#9A8B82"
-  gris-pie: "#A3968F"
+  gris-campo: "#857870"
   tinta-lectura: "#3F3530"
   tinta-suave: "#5E524C"
   tinta-quieta: "#6A5D56"
-  gris-parrafo: "#D9D0CB"
+  hueco-foto: "#2A231F"
   hairline-clara: "rgba(237, 231, 228, 0.16)"
   hairline-oscura: "#3A312C"
+  hairline-tinta: "rgba(33, 27, 24, 0.22)"
   blanco-apertura: "#FFFFFF"
   tinta-apertura: "#111114"
 typography:
   display:
     fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
-    fontSize: "clamp(2.6rem, 15vw, 14rem)"
+    fontSize: "clamp(2.6rem, min(15vw, 53vh - 12.5rem), 14rem)"
     fontWeight: 800
     lineHeight: 0.82
     letterSpacing: "-0.04em"
-  headline:
+  contacto:
     fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
-    fontSize: "clamp(1.8rem, 6vw, 5.5rem)"
-    fontWeight: 700
-    lineHeight: 1.02
-    letterSpacing: "-0.03em"
-  title:
-    fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
-    fontSize: "clamp(1.4rem, 4.5vw, 3.1rem)"
-    fontWeight: 700
-    lineHeight: 1.12
-    letterSpacing: "-0.02em"
+    fontSize: "clamp(3.4rem, min(11.4vw, 17.5vh), 10.5rem)"
+    fontWeight: 800
+    lineHeight: 0.88
+    letterSpacing: "-0.05em"
   cta:
     fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
-    fontSize: "clamp(2.6rem, 13vw, 7.5rem)"
+    fontSize: "clamp(3rem, 11vw, 10rem)"
     fontWeight: 800
     lineHeight: 1
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.04em"
+  pagina:
+    fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+    fontSize: "clamp(2.6rem, 7vw, 6rem)"
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+    fontSize: "clamp(2rem, min(4.5vw, 8vh), 4.5rem)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+  title:
+    fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+    fontSize: "clamp(1.6rem, 3.8vw, 3.4rem)"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.035em"
+  subtitle:
+    fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+    fontSize: "clamp(1.25rem, 1.65vw, 1.6rem)"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "-0.025em"
+  lead:
+    fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+    fontSize: "clamp(1.15rem, 1.4vw, 1.3rem)"
+    fontWeight: 400
+    lineHeight: 1.42
+    letterSpacing: "normal"
   body:
     fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
-    fontSize: "clamp(1.05rem, 2.2vw, 1.3rem)"
+    fontSize: "1.1rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.45
+    letterSpacing: "normal"
+  note:
+    fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 400
+    lineHeight: 1.4
     letterSpacing: "normal"
   label:
     fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
     fontSize: "0.8rem"
-    fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "0.22em"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "0.03em"
 rounded:
-  sm: "2px"
+  none: "0"
   md: "4px"
-  lg: "18px"
-  full: "999px"
+  full: "50%"
 spacing:
-  gutter: "clamp(1.25rem, 5vw, 3.5rem)"
-  grid-gap: "1.25rem"
-  row-y: "clamp(1.4rem, 4vw, 2.4rem)"
-  section-y: "clamp(1.6rem, 4vw, 2.6rem)"
-  block-y: "clamp(2.5rem, 6vw, 4.5rem)"
-  hero-y: "clamp(5rem, 14vh, 10rem)"
+  margen: "clamp(1.4rem, 3vw, 2.6rem)"
+  aire: "clamp(3.5rem, 9vh, 6rem)"
+  barra: "3.5rem"
 components:
-  row-index:
-    textColor: "{colors.hueso-titular}"
-    typography: "{typography.headline}"
-    padding: "clamp(1.4rem, 4vw, 2.4rem) 0.4rem"
-  row-index-hover:
-    textColor: "{colors.hueso-titular}"
-    padding: "clamp(1.4rem, 4vw, 2.4rem) 0.4rem clamp(1.4rem, 4vw, 2.4rem) 1.4rem"
-  button-specular:
-    backgroundColor: "transparent"
-    textColor: "{colors.hueso-titular}"
-    rounded: "{rounded.lg}"
-    padding: "18px 40px"
-  button-specular-lg:
-    backgroundColor: "transparent"
-    textColor: "{colors.hueso-titular}"
-    rounded: "{rounded.lg}"
-    padding: "clamp(20px, 2.4vw, 28px) clamp(44px, 5vw, 60px)"
-  chip:
-    backgroundColor: "transparent"
-    textColor: "{colors.gris-lectura}"
-    rounded: "{rounded.sm}"
-    padding: "0.35rem 0.75rem"
-  site-header:
-    backgroundColor: "rgba(33, 27, 24, 0.72)"
-    textColor: "{colors.hueso-titular}"
-    padding: "1.4rem clamp(1.25rem, 5vw, 3.5rem)"
+  menu-bar:
+    backgroundColor: "{colors.taupe-profundo}"
+    textColor: "{colors.arena-lectura}"
+    typography: "{typography.label}"
+    height: "{spacing.barra}"
   menu-panel:
     backgroundColor: "{colors.taupe-profundo}"
     width: "min(420px, 92vw)"
@@ -103,34 +110,34 @@ components:
     padding: "clamp(0.9rem, 2.4vh, 1.3rem) 0"
   menu-link-hover:
     textColor: "{colors.hueso-titular}"
-  flow-menu-link:
+  row-contact:
     textColor: "{colors.arena-lectura}"
-    typography: "{typography.headline}"
-    padding: "clamp(1rem, 3.5vh, 1.8rem) 1rem"
-  flow-menu-marquee:
+    typography: "{typography.title}"
+    padding: "1.5rem {spacing.margen}"
+  row-contact-hover:
     backgroundColor: "{colors.arena-lectura}"
     textColor: "{colors.taupe-profundo}"
   cta-cierre:
     backgroundColor: "transparent"
     textColor: "{colors.arena-lectura}"
     typography: "{typography.cta}"
-    padding: "clamp(1.6rem, 5vh, 3rem) 1rem"
+    padding: "0.3em {spacing.margen} 0.34em"
   cta-cierre-hover:
     backgroundColor: "{colors.arena-lectura}"
     textColor: "{colors.taupe-profundo}"
-  gallery-item:
-    backgroundColor: "{colors.indigo-elevado}"
-    textColor: "{colors.gris-nota}"
+  button-primary:
+    backgroundColor: "{colors.arena-lectura}"
+    textColor: "{colors.taupe-profundo}"
     rounded: "{rounded.md}"
-  status-dot:
+    padding: "0.95em 1.5em"
+  button-primary-hover:
     backgroundColor: "{colors.pizarra-senal}"
-    rounded: "{rounded.full}"
-    size: "8px"
-  lightbox-nav:
+    textColor: "{colors.taupe-profundo}"
+  field:
     backgroundColor: "transparent"
     textColor: "{colors.arena-lectura}"
-    rounded: "{rounded.full}"
-    size: "48px"
+    rounded: "{rounded.none}"
+    padding: "0.42em 0"
 ---
 
 # Design System: BY KNOX
@@ -139,44 +146,31 @@ components:
 
 **Creative North Star: "La sala oscura"**
 
-El sitio es un cuarto de revelado. Todo lo que no es imagen se apaga hasta quedar en un
-taupe casi negro (#211B18, sombra de PANTONE 2474 C), para que lo único que emita luz sea
-el trabajo: la portada que crece con el scroll, las fotos del archivo, el conejo. El acento
-(#788F98, PANTONE 3526 C puro) funciona como el monitor encendido en un cuarto de revelado
-híbrido: una luz fría siempre prendida, pero tan escasa que cuando aparece —una cursiva, el
-punto de disponibilidad, el anillo de foco— se nota.
+El sitio es un cuarto de revelado. Lo que no es imagen se apaga en un taupe casi negro (#211B18, sombra de
+PANTONE 2474 C) para que la luz la ponga el trabajo. Cuando la sala se prende, pasa a arena (#EDE7E4): positivo y
+negativo de la misma foto. Lo que separa los dos es **una línea**, y encima de las líneas vive Knox. El acento
+(#788F98, PANTONE 3526 C puro) es una luz fría y escasa: el hilo, el hover y el foco del teclado.
 
-La densidad es baja a propósito. El contenido respira en un contenedor de 1120px, pero
-las líneas que lo separan se salen hasta el borde real de la ventana: el texto lee
-centrado y calmado mientras la retícula corta la pantalla entera. No hay tarjetas, no hay
-cajas, no hay íconos decorativos. La unidad de construcción es la **fila separada por una
-hairline**, que se desliza a la derecha cuando el cursor la toca y atenúa a sus hermanas
-—el mismo gesto en trabajos, contacto, menú, ficha y "siguiente proyecto"—. El tipo es
-una sola familia (Helvetica Neue) empujada a sus extremos: 800 con tracking negativo para
-los titulares, versalita de 0.8rem con tracking ancho para todo lo que sea metadato.
+La densidad es baja a propósito. Todo arranca en el mismo margen y las líneas de las listas cortan la ventana de
+lado a lado. No hay tarjetas, cajas ni íconos decorativos: la unidad de construcción es la **fila separada por una
+hairline**. El tipo es una sola familia (Helvetica Neue): 700 y 800 con tracking negativo para titulares, 400 para leer.
 
-El único momento en que el sistema abandona el taupe oscuro es la apertura: la pantalla del
-conejo es blanco puro, y existe para apagarse. Después de eso, el blanco máximo del sitio
-es la tinta clara de PANTONE 2474 C, nunca #FFF. Ese contraste —el paso de la sala
-iluminada a la sala oscura— es la entrada a la marca, no un preloader.
+El único blanco puro está en la apertura: la pantalla del conejo existe para apagarse. Después, el blanco máximo
+del sitio es la tinta clara de PANTONE 2474 C, nunca #FFF. Ese paso de la sala iluminada a la sala oscura es la
+entrada a la marca, no un preloader.
 
-**Excepción desde 2026-09-22: la home cambia de color con el scroll.** A pedido del
-autor (referencia: russellnumo.nl), el fondo de `index.html` ya no es taupe de punta a
-punta. Solo dos colores, marrón y blanco: taupe en el hero y el manifiesto, y Arena de
-Lectura desde las franjas de disciplinas hasta el cierre. El cambio se funde con el
-scroll justo después del manifiesto; en la arena la sala "se prende" y la tinta pasa a
-taupe. Las páginas internas siguen siendo la sala oscura. Ver "La regla de los capítulos".
+**La home cambia de color con el scroll** (2026-09-22, referencia russellnumo.nl). Solo dos colores, marrón y blanco:
+taupe en la portada y el hilo, arena en los proyectos, taupe en la frase de *Dune* y el cierre. Ver "La regla de los
+capítulos".
 
 **Key Characteristics:**
 
-- Taupe dominante (PANTONE 2474 C), su propia tinta clara para leer, gris azulado
-  (PANTONE 3526 C) por debajo del 10%.
-- Una sola familia tipográfica, llevada de 400 a 800 sin pedir refuerzos.
+- Taupe y arena de la misma tinta (PANTONE 2474 C); gris azulado (PANTONE 3526 C) por debajo del 10%.
+- Una sola familia tipográfica, de 400 a 800.
+- Un solo margen lateral para todo el sitio.
 - Hairlines en vez de bordes; filas en vez de tarjetas.
-- Las líneas sangran al borde de la ventana; el texto se queda centrado.
-- Las cursivas son semánticas y siempre en el acento: marcan la palabra que carga el sentido.
-- Metadato en versalita ancha; titulares en negrilla apretada. Nunca al revés.
-- La imagen es la única fuente de luz de la página.
+- Lo que cruza una línea o el borde de una foto se invierte: tinta afuera, arena adentro.
+- Knox es torpe, expresivo y chistoso. Es la única mascota y el único adorno.
 
 **Anti-referencias confirmadas (nunca).** Estética SaaS/startup, plantilla de portafolio
 (Wix/Squarespace/Framer de fábrica), brutalismo ruidoso y agencia corporativa. Las cuatro
@@ -184,50 +178,29 @@ son rechazos duros del sistema, no preferencias.
 
 ## Colors
 
-**Rebranding Pantone (2026-08).** El sitio corrió su primera paleta (grafito neutro /
-marfil / terracota) por una de tres tintas Pantone —2474 C, 3524 C, 3526 C— en la misma
-disciplina 60-30-10, ya normativa en el CSS. La lógica de construcción cambió: en vez de
-tres colores distintos para fondo / lectura / acento, el fondo y el texto de lectura son
-la sombra y la tinta clara del **mismo matiz** (PANTONE 2474 C, hue ~22°) para que la
-"sala oscura" siga funcionando sin perder contraste; el indigo (PANTONE 3524 C) entra tal
-cual, ya casi negro, como superficie elevada; y el gris azulado (PANTONE 3526 C) entra tal
-cual como el único acento, reemplazando la terracota.
+**Rebranding Pantone (2026-08).** Fondo y lectura son la sombra y la tinta clara del **mismo matiz** (PANTONE 2474 C,
+hue ~22°). El gris azulado (PANTONE 3526 C) entra tal cual como único acento. El índigo (3524 C) ya no se usa.
 
 ### Primary
 
-- **Pizarra Señal** (#788F98 — PANTONE 3526 C puro): el único acento del sistema. Vive en
-  las cursivas de énfasis (`em` es el acento globalmente), el punto de disponibilidad que
-  pulsa, el `outline` de foco visible, el `::selection` (la marca aparece hasta al copiar
-  texto) y la etiqueta de una fila de contacto en hover. Nunca como fondo de un área grande.
+- **Pizarra Señal** (#788F98 — PANTONE 3526 C puro): el único acento. Vive en el hilo, el hover de los botones, el
+  `outline` de foco y el `::selection`. Nunca como fondo de un área grande.
+- **Pizarra de Texto** (#93A9B2): el mismo acento, un punto más claro, para cuando el acento es letra sobre taupe
+  (7:1). El puro no alcanza el contraste.
 
 ### Neutral
 
-- **Taupe Profundo** (#211B18 — sombra de PANTONE 2474 C): el fondo de todo el sitio y el
-  color del `theme-color` del navegador. Es el 60% dominante y la sala en la que ocurre
-  todo.
-- **Indigo Elevado** (#2F2B4E — PANTONE 3524 C puro): superficie elevada, con un salto de
-  matiz deliberado sobre el fondo (taupe cálido → indigo frío), no solo de tono. Fondo de
-  tarjeta declarado y base de los placeholders de galería (junto a #241E1B / #2A231F en la
-  trama diagonal de "Próximamente").
-- **Arena de Lectura** (#EDE7E4 — tinta clara de PANTONE 2474 C): el blanco cálido de
-  lectura. Manifiesto, enlaces del menú, marco del bloque "Detrás de Knox", franja del
-  marquee. Es el color con el que la marca habla.
-- **Hueso Titular** (#F6F4F3 — tinta más clara de PANTONE 2474 C): el blanco máximo del
-  sitio, reservado a titulares, wordmark y estados hover/activo. Un grado por encima de
-  la arena, nunca puro.
-- **Gris Lectura** (#B1A6A0): texto secundario y párrafos de las páginas internas, misma
-  familia tonal que el fondo y la arena.
-- **Gris Nota** (#9A8B82): metadato de bajo peso — numeración del menú, el tipo y los
-  "Próximamente" de la vista de proyecto, eyebrow del archivo, servicios y datos del cierre.
-- **Gris Pie** (#A3968F): línea legal y ciudad en los footers. El escalón más bajo.
-- **Hairline Clara** (rgba(237, 231, 228, 0.16)): la línea fina sobre el fondo oscuro en
-  `index.html`. Traslúcida sobre la arena, no gris: la línea es del mismo material que el
-  texto.
-- **Hairline Oscura** (#3A312C): la misma línea en las páginas internas, resuelta en
-  opaco, un paso de tono sobre Taupe Profundo.
-- **Blanco Apertura** (#FFFFFF) y **Tinta de Apertura** (#111114): existen únicamente en
-  la pantalla de bienvenida del conejo. Fuera de esa pantalla no aparecen jamás — el
-  rebranding no las tocó a propósito.
+- **Taupe Profundo** (#211B18): el fondo dominante y el `theme-color`. Sobre arena, es la tinta.
+- **Arena de Lectura** (#EDE7E4): la letra sobre taupe y el fondo cuando la sala se prende.
+- **Hueso Titular** (#F6F4F3): el blanco máximo del sitio. Titulares de las páginas internas y estados activos.
+- **Arena Apagada** (#C9C0BA): títulos que esperan su turno (los capítulos del video) y el tipo de cada proyecto.
+- **Gris Lectura** (#B1A6A0): texto secundario sobre taupe.
+- **Gris Nota** (#9A8B82): lo de menos peso sobre taupe.
+- **Gris de Campo** (#857870): solo el ejemplo adentro de un campo vacío, en letra grande.
+- **Tintas sobre arena** (#3F3530, #5E524C, #6A5D56): texto, texto secundario y lo que no se está leyendo.
+- **Hueco de foto** (#2A231F): la casilla de una foto que falta, con "Próximamente". Plana, sin trama.
+- **Hairlines**: rgba(237, 231, 228, 0.16) sobre taupe, rgba(33, 27, 24, 0.22) sobre arena y #3A312C en las internas.
+- **Blanco Apertura** (#FFFFFF) y **Tinta de Apertura** (#111114): solo en la bienvenida del conejo.
 
 ### Named Rules
 
@@ -235,100 +208,94 @@ cual como el único acento, reemplazando la terracota.
 la razón por la que funciona. Test: si en una captura de pantalla el acento se lee como
 "un color del sitio" y no como "un detalle que resalta", se rompió la regla.
 
-**La regla del blanco único.** #FFFFFF solo existe en la pantalla del conejo. En cualquier
-otro lugar el blanco es Hueso Titular (#F6F4F3) o Arena de Lectura (#EDE7E4). Un
-`#fff` suelto en el CSS del sitio es un error, no un atajo.
+**La regla del blanco único.** #FFFFFF solo existe en la pantalla del conejo. En el resto del sitio el blanco es Hueso
+Titular o Arena de Lectura. No cuenta lo que es de otro mundo: la paleta propia de un proyecto en su ficha y las apps
+de muestra.
 
 **La regla de la línea clara.** Las hairlines no son grises neutros: son el color del
-texto bajado en opacidad. Al agregar una línea nueva, derivarla de Arena de Lectura, no de
+texto bajado en opacidad. Al agregar una línea nueva, derivarla de la tinta de esa sección, no de
 un gris inventado.
 
-**La regla del matiz único.** Fondo, texto de lectura y los tres grises de metadato salen
-todos del mismo matiz de PANTONE 2474 C (~22°), solo variando luminancia. El indigo
-(3524 C) y el acento (3526 C) son las únicas dos veces que el sistema cambia de matiz —
-superficie elevada y detalle, respectivamente. Un color nuevo que no venga de ese matiz
-base, del indigo o del acento no pertenece al sistema.
+**La regla del matiz único.** Fondo, lectura y grises salen todos del matiz de PANTONE 2474 C (~22°), solo variando
+luminancia. El acento es la única vez que el sistema cambia de matiz.
 
-**La regla de los capítulos (solo la home).** Cada sección de `index.html` declara su
-fondo con `data-color` (solo `taupe` o `arena`: el autor pidió marrón y blanco, nada más)
-y el script "COLOR POR SECCION" funde el fondo del `<body>` de un capítulo al siguiente,
-amarrado a la posición del scroll: la mezcla corre mientras el borde superior de la
-sección nueva va del 60% al 10% de la pantalla. Las secciones no llevan fondo propio. La tinta no se elige por sección sino por la
-luminancia real del fondo en cada momento (`data-tema="claro"/"oscuro"` en `#home`
-invierte `--bone`, `--ash`, `--line` y `--bg-final`), así el texto nunca queda del tono
-del fondo a mitad de un cambio. Pizarra Señal nunca es un capítulo (rompería la regla del
-10%) y el blanco puro tampoco (regla del blanco único).
+**La regla de los capítulos (solo la home).** Cada sección de `index.html` declara su fondo con `data-color` (solo
+`taupe` o `arena`: el autor pidió marrón y blanco, nada más) y el script "COLOR POR SECCION" funde el fondo del
+`<body>` de un capítulo al siguiente, amarrado al scroll. Las secciones no llevan fondo propio. La tinta sale de la
+luminancia real del fondo en cada momento (`data-tema` en `#home`), así el texto nunca queda del tono del fondo a mitad
+de un cambio. Pizarra Señal y el blanco puro nunca son un capítulo.
+
+**La regla del velo.** Una letra sobre una foto lleva un velo de taupe detrás, y se mide en los píxeles: hasta el 5% más
+claro de lo que queda debajo del nombre pasa 3:1 (4.5:1 si la letra es chica). En el dial, cada proyecto trae el suyo
+(`sombra` en `proyectos.js`).
+
+**La regla de los mundos ajenos.** Dos cosas traen sus propios colores: la ficha de cada proyecto, sacados de sus
+piezas y no inventados, y las dos apps de muestra de Business. "Balcón" sale de la foto de Cartagena; la otra es fea a
+propósito, porque es el ejemplo de lo que no.
 
 ## Typography
 
-**Display / Body / Label Font:** 'Helvetica Neue', Helvetica, Arial, sans-serif — una sola
-familia para todo el sitio.
+**Familia:** 'Helvetica Neue', Helvetica, Arial, sans-serif — una sola para todo el sitio. (Special Elite aparece un
+instante en la intro del conejo y en ningún otro lado.)
 
-**Character:** Helvetica llevada a sus dos extremos y nada en el medio. Arriba, 700–800
-con tracking negativo (hasta -0.04em) y interlineado por debajo de 1: bloques compactos y
-pesados que funcionan como imagen. Abajo, 0.74–0.82rem en mayúsculas con tracking de
-0.14em a 0.28em: metadato que se lee como pie de foto de catálogo. El contraste entre esos
-dos registros es toda la jerarquía; no hace falta una segunda familia.
+**Character:** un tamaño por nivel. Lo grande va en 700–800, apretado y con interlineado cerca de 1; lo demás, en 400 y
+al mismo tamaño. Cuando un titular vive en una escena de pantalla completa, su tamaño depende también del alto (`vh`).
 
 ### Hierarchy
 
-- **Display** (800, clamp(2.6rem, 15vw, 14rem), lh 0.82, ls -0.04em, mayúsculas): el
-  wordmark "BY KNOX" del hero. Un solo uso en todo el sitio.
-- **CTA** (800, clamp(2.6rem, 13vw, 7.5rem), lh 1, ls -0.03em): reservado a la fila de
-  cierre que lleva a contacto. Es el segundo pico tipográfico de la home —por debajo del
-  wordmark, por encima del flow menu— y existe un solo uso. Si aparece un segundo, deja
-  de ser el paso final.
-- **Headline** (700–800, clamp(1.8rem, 6vw, 5.5rem), lh 1.02, ls -0.02/-0.03em): títulos
-  de página, nombres del índice de trabajos, filas del flow menu, manifiesto de la home.
-- **Title** (700–800, clamp(1.4rem, 4.5vw, 3.1rem), lh 1.12, ls -0.02em): el `statement`
-  ("Human Centered."), los valores de contacto, "Siguiente proyecto".
-- **Body** (400, clamp(1.05rem, 2.2vw, 1.3rem), lh 1.6, máx. 60ch): leads y párrafos, en
-  Gris Lectura. El manifiesto de la home se corta a 52ch por ir centrado; el bloque de
-  Knox, a 46ch.
-- **Label** (400, 0.74–0.82rem, ls 0.14–0.28em, mayúsculas, gris): eyebrows, fechas y
-  herramientas de la ficha, categorías del índice, disponibilidad, chips, pista de scroll.
+De mayor a menor:
+
+- **Display** (800, clamp(2.6rem, min(15vw, 53vh - 12.5rem), 14rem), mayúsculas): "BY KNOX", en Personal y en Business, en
+  el mismo punto exacto de la pantalla.
+- **Contacto** (800, clamp(3.4rem, min(11.4vw, 17.5vh), 10.5rem)): "Cuéntale a Knox". Un solo uso.
+- **CTA** (800, clamp(3rem, 11vw, 10rem)): "Me interesa", el cierre de la home. Un solo uso.
+- **Página** (700, clamp(2.6rem, 7vw, 6rem)): "Proyectos" y "Contacto".
+- **Headline** (700, clamp(2rem, min(4.5vw, 8vh), 4.5rem)): títulos de sección. Las frases que se leen con el scroll (la de
+  ser neurodivergente y la de *Dune*) llegan a 4.2rem.
+- **Title** (700, clamp(1.6rem, 3.8vw, 3.4rem)): nombres de proyecto, servicios y datos de contacto.
+- **Subtitle** (700, clamp(1.25rem, 1.65vw, 1.6rem)): h3, capítulos y pasos.
+- **Lead** (400, clamp(1.15rem, 1.4vw, 1.3rem), máx. 44ch): la entrada de una sección.
+- **Body** (400, 1.1rem): todo lo que se lee, incluidos datos, tipos y fechas, también en celular. En las fichas, que
+  llevan más texto, baja a 1rem y las filas a 0.95rem.
+- **Note** (400, 0.9rem): pies de imagen, notas y el índice de las fichas.
+- **Label** (600, 0.8rem, mayúsculas, 0.03em): solo el menú de arriba.
 
 ### Named Rules
 
 **La regla sin serif.** Nunca una tipografía serif, en ningún rol: ni display, ni cita, ni
 acento, ni firma. Es una regla del autor, no una preferencia estilística.
 
-**La regla de la cursiva con sentido.** La cursiva no decora: marca la palabra que carga
-el argumento (*humano*, *sentirnos humanos*, *sentido*, *design thinking*) y va siempre en
-el acento — `em { font-style: italic; color: var(--accent) }` es global en los dos
-stylesheets. Nunca poner en cursiva una frase entera ni usarla por ritmo.
+**La regla de la cursiva con sentido.** La cursiva no decora: marca la palabra que carga el argumento, o el título de
+una obra (*Dune*). Nunca poner en cursiva una frase entera ni usarla por ritmo.
 
-**La regla de la versalita.** Todo lo que sea metadato —fecha, categoría, herramienta,
-estado, eyebrow— va en mayúsculas, ≤0.82rem, tracking ≥0.14em y en gris. Nunca en el color
-del texto principal y nunca en negrilla.
+**La regla de un tamaño por nivel.** Antes de inventar un tamaño, usar uno de la lista. Dos cosas del mismo nivel miden
+lo mismo en todas las páginas.
+
+**La regla del metadato callado.** Tipo, fecha y ciudad van en gris y al tamaño del texto, sin mayúsculas espaciadas ni
+etiquetas encima de los títulos. Las mayúsculas son de "BY KNOX", la línea que lo acompaña y el menú.
 
 ## Layout
 
-Contenedor centrado de **1120px** (`--max`) con margen lateral fluido
-`clamp(1.25rem, 5vw, 3.5rem)`, compartido por `.page`, `.site-header` y `.site-footer`.
-El ritmo vertical es todo `clamp()`, no una escala numérica: filas en
-`clamp(1.4rem, 4vw, 2.4rem)`, secciones en `clamp(1.6rem, 4vw, 2.6rem)`, divisores en
-`clamp(2.5rem, 6vw, 4.5rem)` y las secciones centradas de la home en
-`clamp(5rem, 14vh, 10rem)`. Las galerías y grids usan un gap fijo de 1.25rem.
+**Un solo margen** (`--m`, clamp(1.4rem, 3vw, 2.6rem)) para todo: menú, títulos, textos y fotos arrancan en la misma
+vertical. Las letras gigantes compensan su margen interno (-0.066em) para arrancar ahí de verdad. Entre secciones va
+`--aire` (clamp(3.5rem, 9vh, 6rem)). El menú mide 3.5rem y ninguna escena pone nada debajo.
 
-El hero de la home no es una sección normal: mide 230dvh de recorrido con un
-`.hero__sticky` de 100dvh adentro, y un motor de scroll manual en rAF lleva la foto de
-56vh a 100vh mientras le quita el `brightness(0.55) blur(3px)` inicial. Ese recorrido es
-la primera unidad de lectura del sitio.
+**Escenas clavadas.** Portada, hilo, proyectos y frase ocupan una pantalla con `position: sticky` y avanzan con el
+scroll. Se miden con el alto además del ancho: una pantalla bajita achica, no corta.
 
-**Breakpoints reales:** 820px (grids a una columna, ficha apilada, marco de Knox a una
-columna), 640px (categoría del índice debajo del
-nombre, contacto en dos líneas, panel de menú a 100vw, hero a 44vh) y 560px (márgenes
-laterales mínimos del manifiesto). La ficha de
-proyecto usa su propio corte en 650px, y la barra pasa del menú a los enlaces en 900px.
+**La portada** mide 460svh. Knox va en gigante sobre un `<canvas>`; al bajar, la cámara entra por su ojo, pasan las fotos
+en profundidad y queda la frase.
+
+**El contacto de Business** cabe entero en una pantalla desde 900px de ancho: título, frase, botón y datos.
+
+**Breakpoints reales:** 1100px (los capítulos del video pasan debajo), 900px (el menú pasa a panel, las rejillas a una
+columna), 720px (la portada de Business crece con su contenido) y 650px (listas y fichas apiladas). Las escenas
+también cambian a su versión vertical si la pantalla es más alta que ancha.
 
 ### Named Rules
 
-**La regla de sangrar.** Las estructuras de navegación e índice se salen del contenedor
-centrado hasta el borde real de la ventana; el JS mide el offset y lo compensa con un
-`margin-left` negativo (flow menu, marco de Knox). El texto se
-queda centrado y tranquilo; las líneas cortan la ventana entera. Ese desajuste deliberado
-es lo que impide que el sitio lea como una plantilla de una sola columna.
+**La regla de sangrar.** Las listas (proyectos, contacto, cierre) cortan la ventana entera, de borde a borde; el texto se
+queda en el margen. Adentro de una sección, las líneas van de margen a margen.
 
 **La regla del sticky nativo.** Lo que se quede pegado al hacer scroll usa
 `position: sticky` (o `fixed`) puro. Está prohibido reimplementarlo con scroll + JS: cualquier imitación va un frame detrás del
@@ -336,25 +303,11 @@ scroll real y produce el temblor que ya se corrigió una vez.
 
 ## Elevation & Depth
 
-Hoy el sistema es plano por construcción. La profundidad no viene de sombras sino de tres
-recursos: **hairlines** que separan sin encerrar, **capas de tono/matiz** cercanas entre sí
-(#211B18 → #2F2B4E, y los overlays `rgba(33,27,24,0.6/0.72/0.88/0.92)`) y **desenfoque de
-fondo** (`backdrop-filter: blur(8–10px)` en el header sticky). Solo dos elementos llevan sombra real: el botón specular y la imagen del
-lightbox.
+El sistema es plano. La profundidad sale de tres recursos: las **hairlines**, que separan sin encerrar; el paso de
+**taupe a arena**, que parte la pantalla en dos; y el **parallax** de las fotos adentro del ojo de Knox. Hoy no hay sombras.
 
-**Decisión del autor:** el sistema queda **abierto a más profundidad**. Las superficies
-que hoy son planas —galería, fichas, contenedores— pueden recibir sombra suave cuando eso
-ayude a separarlas del fondo. Lo que no cambia es el carácter de la sombra.
-
-### Shadow Vocabulary
-
-- **Ambiental de superficie** (`box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18)`): paso
-  autorizado, aún no implementado. Para galería, fichas o contenedores que necesiten
-  despegarse del taupe sin volverse tarjetas.
-- **Ambiental de control** (`box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 8px 24px rgba(0,0,0,0.25)`):
-  el botón specular. El `inset` claro de 1px es el filo de luz superior; no se elimina.
-- **Flotante** (`box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6)`): la imagen del lightbox y
-  cualquier pieza que se superponga a toda la página.
+**Decisión del autor:** el sistema queda **abierto a más profundidad**. Si una superficie necesita despegarse del fondo,
+puede recibir una sombra suave.
 
 ### Named Rules
 
@@ -362,178 +315,128 @@ ayude a separarlas del fondo. Lo que no cambia es el carácter de la sombra.
 baja opacidad. Nunca una sombra corta y dura que dibuje un contorno, y nunca una sombra
 con tinte de color. Si la sombra se lee como un borde, está mal hecha.
 
-**La regla de la capa cercana.** Reformulada por el rebranding: ya no es un paso mínimo de
-luminancia dentro del mismo matiz, sino un salto de matiz controlado a un solo destino —
-taupe cálido (#211B18) a indigo frío (#2F2B4E), y nada más. No hay una tercera superficie
-ni una escalera de tonos entre ambas; ese único salto es la profundidad del sistema.
-
 ## Shapes
 
-El lenguaje formal es casi recto, con radios que crecen según qué tan "encima" de la
-página está el elemento: 2px en chips, 4px en todo lo que muestra imagen (galería,
-masonry, vista previa flotante, lightbox), 18px en el botón specular y círculo completo en
-el punto de disponibilidad y en los controles del lightbox.
+El lenguaje es recto. Radio 0 en filas, bloques y campos; 4px en botones y video; círculo solo en los puntos del hilo y
+en los ojos de Knox. El **cuadrito** es la marca de "aquí estás": en el menú y en la regla de los proyectos.
 
-**El proyecto no adopta una doctrina única de radio.** Cada componente elige el suyo según
-convenga; esta sección describe los valores en uso, no una regla que los uniforme. Lo que
-sí es estable: los bordes son hairlines de 1px (`--line`), nunca gruesos, y las divisiones
-estructurales son líneas —`border-top` / `border-bottom`— y no contenedores cerrados.
-
-La única forma pesada del sistema es el **marco de arena** del bloque "Detrás de Knox":
-un rectángulo de 15px a los lados y ~100px arriba y abajo, con un lienzo taupe adentro.
-Es una pieza enmarcada, y su asimetría (fino a los lados, grueso arriba y abajo) es
-deliberada.
+Los bordes son hairlines de 1px, nunca gruesos, y las divisiones son líneas y no contenedores cerrados. La única forma
+orgánica es el **hilo**: un trazo de grosor parejo que se enreda y se vuelve dibujo.
 
 ## Components
 
-### Fila de índice (componente firma)
+### Knox (componente firma)
 
-- **Carácter:** la unidad base de todo el sitio. Antes de construir una tarjeta, preguntar
-  si puede ser una fila.
-- **Forma:** sin radio ni fondo. `border-top: 1px solid var(--line)` en cada ítem y
-  `border-bottom` en el último, de modo que la lista se lee como una tabla sin tabla.
-- **Estructura:** grid de tres columnas — índice (`01`, 0.85rem, gris) · nombre
-  (Headline, 800) · categoría (Label, alineada a la derecha).
-- **Hover:** la fila entera se desliza `padding-left: 1.4rem` con
-  `cubic-bezier(0.16, 1, 0.3, 1)` en 0.4s **y todas las hermanas bajan a `opacity: 0.35`**
-  mientras la activa se queda en 1. El foco se gana quitándoselo a las demás.
-- **Móvil (≤640px):** la categoría pasa debajo del nombre, alineada con él; nunca se
-  comprime en su columna.
-- **Dónde vive:** índice de trabajos, filas de contacto, enlaces del menú lateral, ficha
-  técnica y "Siguiente proyecto".
+- **Un solo dibujo** (`knox.js`), en dos tintas: `--tinta` es el cuerpo y `--hueco`, los ojos. Sobre una línea se parte en
+  positivo y negativo.
+- **Dónde vive:** en las portadas, Personal y Business. En Proyectos, Contacto y las fichas no está.
+- **Cómo es:** torpe, expresivo y chistoso. Camina por las líneas, se resbala, se queda colgado, se marea y hace pataleta.
+  Reacciona a lo que pasa: con la frase de *Dune* se asusta, se esconde y sale bravo.
+- **Siempre se ve uno solo.** Nunca tapa letras. Con movimiento reducido aparece sentado.
 
-### Fila de cierre (componente firma)
+### La línea (componente firma)
 
-- **Carácter:** el paso final de la home y el único punto donde el sistema se invierte.
-  No es un botón: es una fila a todo el ancho, del mismo material que el flow menu, en
-  escala CTA.
-- **Forma:** hairline arriba y abajo, sin radio ni fondo en reposo, texto en Arena de
-  Lectura centrado a `clamp(2.6rem, 13vw, 7.5rem)`. Sale del padding lateral del cierre
-  negándolo exacto (`margin: … calc(-1 * clamp(1.4rem, 6vw, 4rem))`), sin JS.
-- **Hover / Focus:** el fondo se llena de Arena de Lectura y el texto pasa a Taupe
-  Profundo en 0.45s con `cubic-bezier(0.16, 1, 0.3, 1)`; la flecha avanza 0.18em. El
-  teclado recibe exactamente el mismo estado, más un `outline` del acento a -6px.
-- **Relación con el flow menu:** mismo material, temperamento opuesto. Las filas del
-  índice tantean —la franja entra desde el borde más cercano al cursor y el texto corre en
-  marquee—; la de cierre no tantea: llega entera y se queda. Es la única vez en todo el
-  sitio en que se prende la luz de la sala oscura, y por eso no puede repetirse.
+Separa arena de taupe en la portada de Business, y es donde se para Knox. Se dobla cuando la mueven, sube al servicio que
+señalas y vuelve a quedar recta. El **hilo** es la misma línea enredada: en Personal se vuelve dibujo y en Business cose
+los pasos de una idea.
 
-### Buttons
+### Fila
 
-- **Forma:** radio de 18px (`--sb-radius`), sin borde, fondo transparente con
-  `color-mix` sobre `--sb-tint`.
-- **Primario (specular):** el único botón del sitio, en la sección de archivo. Texto
-  Hueso Titular, peso 500, `padding: 18px 40px` (lg: `clamp(20px,2.4vw,28px)
-  clamp(44px,5vw,60px)`), con un anillo de luz cónico que gira en 3.5s y un brillo WebGL
-  (`lib/ogl.min.js`) que sigue el cursor cuando hay WebGL2.
-- **Degradación:** sin WebGL2 o con `prefers-reduced-motion`, el botón conserva forma,
-  sombra y anillo estático a 35deg. Nunca queda sin identidad.
-- **Hover / Active / Focus:** la flecha `→` avanza 6px en 0.35s; `:active` escala a 0.97;
-  `:focus-visible` traza un outline al 60% del color de texto con 3px de offset.
+- **Carácter:** la unidad base del sitio. Antes de construir una tarjeta, preguntar si puede ser una fila.
+- **Forma:** sin radio ni fondo, una hairline arriba y otra abajo.
+- **Proyectos** (`.franja`): número, nombre y año al mismo tamaño, y el tipo debajo en gris. La que señalas se abre y
+  muestra su foto a todo el ancho; las demás se apagan a 0.35. Sin cursor (celular), cada foto se abre al llegar a ella y
+  se queda abierta: la página no cambia de alto mientras se baja.
+- **Contacto** (`.contactos`): qué es, en gris, y el dato en grande. Al señalarla se llena de arena.
+- **Cierre** (`.cierre__cta`): la misma fila en escala CTA. Dice "Me interesa" y lleva a Business.
 
-### Chips
+### Dial de proyectos
 
-- **Estilo:** solo contorno — `1px solid var(--line)`, radio 2px, sin fondo, texto Label en
-  Gris Lectura, `padding: 0.35rem 0.75rem`.
-- **Estado:** no tienen estados. Son etiquetas de lectura (fechas, herramientas), no
-  filtros ni acciones. Si algo necesita seleccionarse, no es un chip.
-
-### Cards / Containers
-
-El sistema **no tiene tarjetas**. No existe ningún contenedor con fondo, sombra y
-radio que agrupe contenido. Los agrupamientos se hacen con líneas y espacio.
-
-El **item de galería** es lo más cercano: `aspect-ratio` 4/3 (la variante ancha, 16/9),
-`1px solid var(--line)`, radio 4px y una trama diagonal a 45° (#241E1B / #2A231F) con la
-palabra "Próximamente" en versalita mientras no hay foto. Al llegar la imagen real, el
-`<img>` con `object-fit: cover` la tapa por completo.
-
-### Inputs / Fields
-
-No existen. El sitio no tiene formularios: el contacto son enlaces `mailto:`, `tel:` y
-externos, tratados como filas de índice. Si algún día hace falta un campo, debe heredar el
-lenguaje de la fila —hairline inferior, sin caja, foco en el acento— y no una caja con
-fondo.
+En la home, los proyectos pasan uno por uno (referencia: quynh.moe). Número a la izquierda, nombre sobre la foto y año a
+la derecha, todo en una misma fila que se invierte donde cruza la foto. A la izquierda, una regla marca en cuál vas. En
+celular la foto va vertical y número y año quedan debajo. Con movimiento reducido van uno debajo del otro. Al señalarla,
+la foto se acerca; no se aclara, porque se perdería el nombre.
 
 ### Navigation
 
-- **Barra:** una sola en todo el sitio: idioma a la izquierda, Knox al centro (vuelve a la home)
-  y, desde 900px, Proyectos y Contacto a la derecha, siempre a la vista. La página actual va
-  en Hueso Titular.
-- **Botón hamburguesa:** reemplaza esos dos enlaces por debajo de 900px, y en las fichas en
-  cualquier ancho. Tres barras de 26×2px que se cruzan en aspa.
-- **Panel lateral:** entra desde la derecha (`min(420px, 92vw)`; 100vw en ≤640px), fondo
-  taupe, hairline izquierda. Los enlaces son filas sin numerar que se revelan con `yPercent`
-  escalonado a 0.06s. Cierra con ✕, Escape o clic fuera.
-- **Contacto:** los datos van en un solo sitio por página, sin repetirlos en el pie.
+- **Barra:** igual en todas las páginas. A la izquierda Personal, Business, Proyectos y Contacto, con el cuadrito en la
+  actual; a la derecha, el correo y el idioma. Toma el color de lo que tenga debajo.
+- **Por debajo de 900px** quedan Personal, Business, el idioma y el botón del menú. En las fichas, solo el botón.
+- **Panel lateral:** entra desde la derecha, siempre taupe. Los enlaces son filas grandes. Cierra con ✕, Escape o clic
+  fuera, y mientras está abierto no se llega a lo de atrás.
+- **Contacto:** los datos van en un solo sitio por página.
+
+### Buttons
+
+- **Primario:** un bloque sólido, arena sobre taupe o taupe sobre arena, radio 4px, 700. Al señalarlo pasa al acento.
+- **Enlace:** 700 con una línea debajo. Es la acción secundaria ("Prefiero por correo", "Ver el proyecto").
+- **Focus:** contorno de 2px en el acento, a 3px.
+
+### Inputs / Fields
+
+Solo en Business (`#formulario`). Es una frase que se llena: "Tengo una app / Sirve para… / Me llamo…". Hairline inferior,
+sin caja; la opción elegida va subrayada y el foco prende la línea. El mensaje sale por WhatsApp o por correo y no se
+guarda nada. Si falta algo, el error va debajo de su renglón y Knox se pone bravo.
+
+### Muestras de app
+
+El teléfono compara dos versiones de la misma app inventada. Adentro todo se mide por su ancho (`cqi`). No lleva nota que
+lo explique: se entiende solo.
+
+### Video por capítulos
+
+PretorIA va en un solo video con cuatro capítulos al lado. El que suena tiene la barra que avanza; los demás esperan en
+Arena Apagada. Tocar uno salta ahí. Siempre hay botón de pausa, y con movimiento reducido no arranca solo. Se muestra en
+formato de computador, también en celular.
 
 ### Ficha de proyecto (componente firma)
 
-Cada proyecto se abre desde su franja, en la home o en `trabajos.html`. No hay página por
-categoría ni pantalla de carga: con cuatro proyectos eran un paso de más.
+Se lee por capítulos y tiene dos lados que no se confunden. A la izquierda (5/14), una hoja con todo el texto; a la
+derecha (9/14), la pared con lo que ese texto cuenta, pegado al borde: fotos, video, el armado en 3D o una lámina. Entre
+la hoja y las fotos, y entre foto y foto, va la misma junta.
 
-La ficha se lee por capítulos y tiene dos lados que no se confunden. A la izquierda (5/14),
-una hoja de arena con todo el texto; a la derecha (9/14), la pared oscura con lo que ese
-texto cuenta, pegado al borde: fotos, el armado en 3D o una lámina. Entre la hoja y las
-fotos, y entre foto y foto, va la misma junta oscura. Arena y taupe son la paleta de base:
-cada proyecto con identidad propia la cambia por la suya (`[data-ficha]` en `pagina.css`),
-sacada de sus piezas y no inventada. Frontera va en rosa `#E8BFB9` y vino `#661C33`, con el
-armado sobre papel `#F1E6D0`; SIICOR en azul noche `#131A50` y azul vivo `#0F69D9`; Mordiendo
-el polvo en `#0A0A0A` y `#E9E9E9`. El texto siempre a 4.5:1 o más sobre su hoja. Una imagen sola queda centrada en la
-pared y las láminas la llenan. En celular todo va sobre arena. El texto se queda quieto
-mientras pasan sus imágenes, y si la lista tiene una fila por foto se enciende la de la foto
-que se está viendo. "Volver" arriba a la izquierda; abajo, el índice de capítulos.
+Arena y taupe son la paleta de base; cada proyecto con identidad propia la cambia por la suya (`[data-ficha]` en
+`pagina.css`): Frontera en rosa `#E8BFB9` y vino `#661C33`; PretorIA en su vino tinto `#7A1D20` con pared `#EDEFF2`;
+Mordiendo el polvo en `#0A0A0A` y `#E9E9E9`. El texto siempre a 4.5:1 o más sobre su hoja.
 
-Jerarquía de la izquierda: solo el nombre y los títulos de capítulo van en negrita (700); el
-texto va en 400, las filas más pequeñas y las notas en gris. Las láminas de SIICOR usan el
-papel y el carmín de su presentación: son color del proyecto, no del sitio.
+El texto se queda quieto mientras pasan sus imágenes, y si la lista tiene una fila por foto se enciende la de la foto que
+se está viendo. Solo el nombre y los títulos de capítulo van en negrita. "Volver" arriba a la izquierda; abajo, el índice.
+El cursor es una etiqueta: "Ampliar" sobre una foto y "Cerrar" cuando está grande. Termina en el siguiente proyecto, con
+la paleta de ese proyecto. En <650px va apilada, con "Volver" y las pestañas fijos abajo. Todo sale de `proyectos.js` y
+`ficha.js`.
 
-El cursor es una etiqueta: "Ampliar" sobre una foto (la lleva sola al centro) y "Cerrar". La
-ficha termina en el siguiente proyecto, a todo el ancho y con la paleta de ese proyecto. Todo
-sale de `proyectos.js` y `ficha.js`. En <650px va apilada (cada texto con sus imágenes debajo)
-con "Volver" fijo abajo.
+### Pestañas de proyecto
 
-### Disponibilidad
-
-Punto de 8px en el acento que pulsa (`opacity` 1→0.3, `scale` 1→0.75, 2.4s
-`ease-in-out`, infinito) seguido de texto Label. El punto es `inline-block` a propósito:
-si el texto se parte en varias líneas, queda pegado a la primera palabra en vez de flotar.
-Se apaga con `prefers-reduced-motion`.
+Los demás proyectos, siempre a mano mientras se lee una ficha: una pestaña por proyecto, con su número y su color, pegada
+al botón del menú. La actual lleva el mismo cuadrito del menú de arriba. Con el cursor o con el teclado se abre una solapa
+con la foto y el nombre. Se cambia con un clic o con ← y →, y el que llega entra con la cortina diagonal de Personal y
+Business, por el lado hacia donde va. En celular miden 44px y van abajo a la derecha, frente a "Volver", sin solapa.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** construir con filas separadas por hairline antes que con cualquier contenedor
-  cerrado. Es el gesto que unifica trabajos, contacto, menú y ficha.
-- **Do** mantener el acento (Pizarra Señal) por debajo del 10% de cualquier pantalla, y
-  usarlo en énfasis, estado, foco y selección — no en superficies.
-- **Do** aplicar el gesto de hover completo cuando hagas una lista nueva: la fila activa se
-  desliza 1.4rem y las hermanas bajan a 0.35 de opacidad.
-- **Do** poner todo metadato en versalita gris (mayúsculas, ≤0.82rem, tracking ≥0.14em) y
-  todo titular en 700–800 con tracking negativo.
-- **Do** respetar `prefers-reduced-motion` en cada animación nueva; el sitio ya lo hace en
-  el revelado, el punto, el lightbox, el marquee y el titular de presión.
-- **Do** sacar las estructuras de navegación al borde real de la ventana con el patrón de
-  offset medido en JS, dejando el texto en el contenedor centrado.
-- **Do** declarar el vacío ("Próximamente" sobre la trama diagonal) cuando falta una foto,
-  en vez de rellenar con un adorno.
-- **Do** duplicar cualquier cambio del menú lateral o de `.status` en `index.html` (inline)
-  **y** en `pagina.css`. La duplicación es deliberada.
+- **Do** construir con filas separadas por hairline antes que con cualquier contenedor cerrado.
+- **Do** arrancar todo en el margen `--m`.
+- **Do** usar un tamaño de la lista antes de inventar otro.
+- **Do** mantener el acento por debajo del 10% de cualquier pantalla.
+- **Do** medir con el alto además del ancho lo que viva en una escena de pantalla completa.
+- **Do** respetar `prefers-reduced-motion` en cada animación nueva: la escena queda quieta, completa y en orden.
+- **Do** declarar el vacío ("Próximamente") cuando falta una foto, en vez de rellenar con un adorno.
+- **Do** decir que los datos de PretorIA son inventados: se ven reales. Lo que se entiende solo no lleva nota.
 
 ### Don't:
 
 - **Don't** introducir una tipografía serif en ningún rol. Sin excepciones.
 - **Don't** usar #FFFFFF fuera de la pantalla de apertura del conejo.
-- **Don't** poner cursiva por ritmo o decoración: la cursiva marca la palabra que carga el
-  sentido y va en el acento.
-- **Don't** agregar sombras duras, cortas o con tinte de color. Difusas, negras y de baja
-  opacidad, o ninguna.
-- **Don't** convertir el manifiesto de la home en un bloque alineado a la izquierda ni
-  agregarle un riel lateral: va centrado.
+- **Don't** poner cursiva por ritmo o decoración.
+- **Don't** agregar sombras duras, cortas o con tinte de color.
+- **Don't** poner etiquetas en mayúsculas encima de los títulos.
+- **Don't** alinear a la izquierda la frase de adentro del ojo: va centrada.
+- **Don't** escribir en primera persona, salvo la frase sobre ser neurodivergente.
 - **Don't** reimplementar un sticky con scroll + JS.
-- **Don't** usar ScrollTrigger: solo está el core de GSAP. Los efectos de scroll se hacen
-  con IntersectionObserver + `gsap.to`, o con el motor manual en rAF del hero.
+- **Don't** usar ScrollTrigger: solo está el core de GSAP.
+- **Don't** mostrar PretorIA en un celular: no se usa ahí.
 - **Don't** derivar hacia estética SaaS/startup, plantilla de portafolio, brutalismo
   ruidoso o agencia corporativa. Son las cuatro anti-referencias confirmadas del proyecto.
 - **Don't** inventar logos de clientes, testimonios, métricas o casos de estudio para

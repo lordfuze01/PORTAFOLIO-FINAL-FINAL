@@ -6,10 +6,13 @@
 //     derecha. Mientras pasan las imagenes de un capitulo, su texto se queda quieto
 //     (position: sticky). Abajo a la izquierda, el indice.
 //  2. Clic en una foto (el cursor dice "Ampliar"): se enfoca sola al centro; clic o Esc
-//     la devuelve. Si el proyecto trae "video" (YouTube o Vimeo), va de primero.
+//     la devuelve. Si el proyecto trae "video" (YouTube o Vimeo), va de primero. Los
+//     "clip" son videos cortos que se repiten; clic los pausa.
 //  3. La PIEZA VIVA: el capitulo que trae "pieza" es un dibujo en 3D que se carga al
 //     acercarse (Frontera: galopea.js; estilos al final de pagina.css).
-//  4. Al final, el proyecto que sigue, ya con sus colores.
+//  4. Las PESTAÑAS, arriba a la derecha: los demas proyectos, siempre a mano. Se pasa de
+//     uno a otro sin volver a cargar la pagina, con ellas, con las flechas del teclado o,
+//     al final, con el proyecto que sigue.
 // El idioma es el del resto del sitio (sitio.js corre antes que este). Sin GSAP, con
 // "menos movimiento" o en pantallas de menos de 650px todo funciona igual, sin vuelos.
 (function () {
@@ -22,10 +25,11 @@
   var menu = document.getElementById('menuToggle');
   var cursorEl = document.getElementById('fichaCursor');
 
-  // "Volver" regresa a donde estabas (la home o Proyectos), en el mismo punto.
-  // Con un link compartido, o si ya pasaste a otro proyecto, va a Proyectos.
+  // "Volver" regresa a donde estabas (la home, Proyectos o Business), en el mismo punto,
+  // aunque hayas pasado por varios proyectos (pasos). Con un link compartido va a Proyectos.
   var origen = document.referrer.split(/[?#]/)[0];
   var regresa = origen.indexOf(location.origin + '/') === 0 && !/\/trabajos-/.test(origen);
+  var pasos = (history.state && history.state.pasos) || 0;
 
   var hayGsap = typeof gsap !== 'undefined';
   var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,8 +38,8 @@
 
   var es = document.documentElement.lang === 'es';
   var T = es
-    ? { pronto: 'Próximamente', masPronto: 'Próximamente: más sobre este proyecto.', volver: 'Volver', sigue: 'Siguiente proyecto', ampliar: 'Ampliar', cerrar: 'Cerrar', noche: 'Pasar del día a la noche', indice: 'Capítulos' }
-    : { pronto: 'Coming soon', masPronto: 'Coming soon: more about this project.', volver: 'Back', sigue: 'Next project', ampliar: 'Zoom', cerrar: 'Close', noche: 'Go from day to night', indice: 'Chapters' };
+    ? { pronto: 'Próximamente', masPronto: 'Próximamente: más sobre este proyecto.', volver: 'Volver', proyectos: 'Proyectos', sigue: 'Siguiente proyecto', ampliar: 'Ampliar', cerrar: 'Cerrar', noche: 'Pasar del día a la noche', indice: 'Capítulos', pausar: 'Pausar', seguir: 'Seguir' }
+    : { pronto: 'Coming soon', masPronto: 'Coming soon: more about this project.', volver: 'Back', proyectos: 'Projects', sigue: 'Next project', ampliar: 'Zoom', cerrar: 'Close', noche: 'Go from day to night', indice: 'Chapters', pausar: 'Pause', seguir: 'Play' };
   // Los datos de la ficha, en espanol.
   var DATOS = { Date: 'Fecha', Tools: 'Herramientas', Process: 'Proceso', 'Final product': 'Producto final', Course: 'Curso', Materials: 'Materiales', Team: 'Equipo', '3D credits': 'Créditos 3D' };
   // Un campo de proyectos.js en el idioma de la pagina ("campoEs" si existe).
@@ -69,6 +73,8 @@
     return [HUECO];
   }
   function imagen(f, extra) {
+    if (f.clip) return '<video src="' + esc(f.clip) + '" poster="' + esc(f.src) + '" width="' + f.ancho + '" height="' + f.alto +
+      '" aria-label="' + esc(extra.alt) + '" muted loop playsinline preload="none"' + (menosMovimiento ? ' controls' : '') + '></video>';
     if (f.hueco) return '<span class="mz-hueco"><span>' + T.pronto + '</span></span>';
     return '<img src="' + esc(f.src) + '" alt="' + esc(extra.alt) + '" width="' + f.ancho + '" height="' +
       f.alto + '" decoding="async"' + (extra.lazy ? ' loading="lazy"' : '') + ' />';
@@ -97,6 +103,25 @@
     el.style.width = r.width + 'px';
     el.style.height = r.height + 'px';
   }
+
+  // ------------------------------------------------------------------
+  // LAS PESTAÑAS: una por proyecto, de su color. Con el cursor se abren y muestran cual es.
+  // ------------------------------------------------------------------
+  var pestanas = document.createElement('nav');
+  pestanas.className = 'pestanas';
+  pestanas.setAttribute('aria-label', T.proyectos);
+  pestanas.innerHTML = proyectos.map(function (p, i) {
+    var f = window.fichaCorta(p), n = ('0' + (i + 1)).slice(-2);
+    return '<a class="pestana" data-ficha="' + p.id + '" href="' + esc(f.enlace) + '" aria-label="' + n + ' ' + esc(p.nombre) + '">' + n +
+      '<span class="pestana__solapa" aria-hidden="true"><img data-src="' + esc(f.foto) + '" alt=""' +
+      (p.encuadre ? ' style="object-position: ' + esc(p.encuadre) + '"' : '') + ' /><b>' + esc(p.nombre) + '</b></span></a>';
+  }).join('');
+  vista.before(pestanas);
+  // Las fotos se piden cuando alguien se acerca, no antes.
+  function pedirSolapas() {
+    Array.prototype.forEach.call(pestanas.querySelectorAll('img[data-src]'), function (i) { i.src = i.getAttribute('data-src'); i.removeAttribute('data-src'); });
+  }
+  if (conMouse) { pestanas.addEventListener('pointerenter', pedirSolapas); pestanas.addEventListener('focusin', pedirSolapas); }
 
   // ------------------------------------------------------------------
   // LA FICHA
@@ -138,7 +163,7 @@
   }
 
   function foto(f, p, ya) {
-    return '<figure class="vista__foto' + (f.hueco ? ' vista__foto--hueco' : '') + '">' +
+    return '<figure class="vista__foto' + (f.hueco ? ' vista__foto--hueco' : f.clip ? ' vista__foto--clip' : '') + '">' +
       imagen(f, { alt: (es && f.altEs) || f.alt || p.nombre, lazy: !ya }) + '</figure>';
   }
   function filas(lista) {
@@ -298,6 +323,21 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.loading = 'eager'; pedir.unobserve(e.target); } });
     }, { root: vista, rootMargin: '100% 0px' });
     Array.prototype.forEach.call(vista.querySelectorAll('img[loading="lazy"]'), function (i) { pedir.observe(i); });
+    // Los clips solo corren mientras se ven. Un clic los para y los sigue.
+    var clips = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && !v._parado && !menosMovimiento) v.play().catch(function (e) { if (e.name === 'NotAllowedError') v.controls = true; }); else v.pause();
+      });
+    }, { root: vista, threshold: 0.35 });
+    Array.prototype.forEach.call(vista.querySelectorAll('video'), function (v) {
+      clips.observe(v);
+      if (menosMovimiento) return;
+      v.tabIndex = 0;
+      function alternar() { v._parado = !v.paused; if (v.paused) v.play(); else v.pause(); actualizarEtiqueta(); }
+      v.addEventListener('click', alternar);
+      v.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); alternar(); } });
+    });
     // La pieza se carga cuando falta poco para llegar a ella.
     var caja = vista.querySelector('.armado');
     if (caja) {
@@ -327,7 +367,7 @@
   }
   function alClic(e) {
     var fig = e.target.closest('.vista__foto');
-    if (fig && escritorio.matches && !fig.classList.contains('vista__foto--hueco')) enfocar(fig);
+    if (fig && escritorio.matches && !fig.matches('.vista__foto--hueco, .vista__foto--clip')) enfocar(fig);
   }
 
   function vuelo(img, rect) {
@@ -355,6 +395,9 @@
     quitarFoco();
     actual = p;
     document.title = p.nombre + ' · KNOX';
+    Array.prototype.forEach.call(pestanas.children, function (a) {
+      if (a.getAttribute('data-ficha') === p.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
     construirVista(p);
     vista.scrollTop = 0;
     conectarVista();
@@ -409,6 +452,7 @@
     var velo = vista.querySelector('.vista__velo');
     var tl = gsap.timeline({
       onComplete: function () {
+        if (enfoque !== e) return;   // ya se paso a otro proyecto
         estado = 'foco';
         quitarFoco();
         actualizarEtiqueta();
@@ -424,23 +468,61 @@
   function volver(e) {
     if (!regresa || e.metaKey || e.ctrlKey || e.shiftKey) return; // el link va a Proyectos
     e.preventDefault();
-    history.back();
+    history.go(-1 - pasos);
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || (menu && menu.getAttribute('aria-expanded') === 'true')) return;
-    if (estado === 'foco') desenfocar();
-    else if (estado === 'abierta') vista.querySelector('.vista__volver').click();
+    if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (menu && menu.getAttribute('aria-expanded') === 'true')) return;
+    if (e.key === 'Escape') {
+      if (estado === 'foco') desenfocar();
+      else if (estado === 'abierta') vista.querySelector('.vista__volver').click();
+    } else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && estado === 'abierta' && !e.target.closest('input, video, canvas')) {
+      var d = e.key === 'ArrowRight' ? 1 : -1, n = proyectos.length;
+      e.preventDefault();
+      ir(proyectos[(proyectos.indexOf(rumbo || actual) + d + n) % n], d);
+    }
   });
-  // El siguiente proyecto puede ser de esta misma pagina: solo cambia el #.
-  window.addEventListener('hashchange', function () {
-    var p = delHash();
+
+  // DE UN PROYECTO A OTRO. Las tres paginas trabajos-* son iguales: cambia la direccion y
+  // la ficha se arma aqui mismo. El que llega entra como una cortina, por el lado hacia
+  // donde vas (data-pasa: pagina.css).
+  var paso = null, rumbo = null; // rumbo: a cual va, aunque la cortina todavia no abra
+  function pasar(p, sentido) {
+    if (p === (rumbo || actual)) return;
+    rumbo = p;
+    var raiz = document.documentElement;
+    function cambiar() { abrir(p); document.getElementById('vistaTitulo').focus({ preventScroll: true }); }
+    if (!document.startViewTransition || menosMovimiento || !sentido) { cambiar(); return; }
+    raiz.setAttribute('data-pasa', sentido > 0 ? 'sigue' : 'antes');
+    var este = paso = document.startViewTransition(cambiar);
+    function fin() { if (paso === este) raiz.removeAttribute('data-pasa'); }
+    este.ready.catch(function () {}); // si el navegador la salta, igual abre
+    este.finished.then(fin, fin);
+  }
+  function ir(p, sentido) {
+    pasos++;
+    history.pushState({ pasos: pasos }, '', window.fichaCorta(p).enlace);
+    pasar(p, sentido);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.pestana, .vista__sigue');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var p = buscar(a.getAttribute('data-ficha')), de = rumbo || actual;
+    e.preventDefault();
+    if (p !== de) ir(p, a.matches('.vista__sigue') || proyectos.indexOf(p) > proyectos.indexOf(de) ? 1 : -1);
+  });
+  // Atras y adelante del navegador, o una direccion escrita a mano.
+  function porDireccion(e) {
+    var p = delHash(), antes = pasos;
     if (!p) { location.replace('trabajos.html'); return; }
-    regresa = false;
-    function pasar() { abrir(p); document.getElementById('vistaTitulo').focus({ preventScroll: true }); }
-    if (!document.startViewTransition || menosMovimiento) { pasar(); return; }
-    document.startViewTransition(pasar).ready.catch(function () {}); // si el navegador la salta, igual abre
-  });
-  function delHash() { return buscar(decodeURIComponent(location.hash.slice(1))); }
+    pasos = (history.state && history.state.pasos) || 0;
+    pasar(p, e.hasUAVisualTransition ? 0 : pasos < antes ? -1 : 1);
+  }
+  window.addEventListener('popstate', porDireccion);
+  window.addEventListener('hashchange', porDireccion);
+  function delHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    return buscar(id === 'siicor' ? 'pretoria' : id); // el proyecto cambio de nombre: los links viejos siguen sirviendo
+  }
 
   // ------------------------------------------------------------------
   // CURSOR CON ETIQUETA (Ampliar / Cerrar), solo con mouse
@@ -458,6 +540,7 @@
     if (estado === 'foco') return T.cerrar;
     if (estado !== 'abierta' || !t || !t.closest || !escritorio.matches) return '';
     if (t.closest('.vista__foto--hueco, .vista__video, .noche, .lamina')) return '';
+    if (t.closest('.vista__foto--clip')) return t.paused ? T.seguir : T.pausar;
     if (t.closest('.vista__foto')) return T.ampliar;
     if (t.closest('a, button')) return '';
     if (t.closest('[data-cursor]')) return t.closest('[data-cursor]').getAttribute('data-cursor');

@@ -1,13 +1,17 @@
 # BY KNOX — Portafolio
 
 Sitio estático (HTML + CSS + JavaScript). Para verlo en tu máquina basta con
-abrir `index.html` con doble clic.
+abrir `index.html` con doble clic. La transición entre Personal y Business solo se ve con un
+servidor (`python3 -m http.server`).
 
 ## Estructura
 
 **Páginas**
 
-- `index.html` — Home: intro, portada, manifiesto, el hilo, proyectos y dogma.
+- `index.html` — Personal: intro, portada (Knox en gigante; al bajar, la cámara entra por su ojo),
+  el hilo, algunos proyectos, la frase de *Dune* y el cierre.
+- `business.html` (`business.css`, `business.js`) — lo que podemos hacer: los tres servicios,
+  PretorIA y el formulario.
 - `trabajos.html` — los proyectos que se muestran (los que tienen `portada`).
 - `trabajos-grafico.html`, `trabajos-estrategia.html`, `trabajos-audiovisual.html` —
   la ficha de un proyecto (`ficha.js`), según el `#id` de la dirección. Sin `#id` llevan a
@@ -22,17 +26,20 @@ abrir `index.html` con doble clic.
 
 **Código**
 
-- `sitio.css`, `sitio.js` — lo que comparten todas las páginas: menú, idioma, franjas y Knox.
+- `sitio.css`, `sitio.js` — lo que comparten todas las páginas: menú, idioma, lista de proyectos y la frase.
+- `knox.js` — el dibujo de Knox. `acompanante.js` — el que salta por la página: dónde se para,
+  qué caras hace y sus torpezas.
+- `portada.js` — la portada de Personal. `home.js` — el hilo y los proyectos de Personal.
+- `barra.js` — la transición entre Personal y Business (va en el `<head>`).
 - `pagina.css` — páginas internas y fichas.
-- `mente.js` — la escena del hilo.
 - `galopea.js` — el armado en 3D de Frontera; se carga solo al abrir su ficha.
 - `lib/` — librerías locales (GSAP, Lottie) y una fuente.
 - `_headers`, `wrangler.jsonc`, `.assetsignore` — configuración de Cloudflare.
 
 ## Despliegue (Cloudflare)
 
-El sitio está conectado a Cloudflare (proyecto **byknox**) desde este repo de
-GitHub. Cada `git push` a la rama `main` **redespliega el sitio solo**.
+El sitio vive en un Worker de Cloudflare (**byknox**, en la sección Workers del panel)
+conectado a este repo de GitHub. Cada `git push` a la rama `main` **redespliega el sitio solo**.
 
 `wrangler.jsonc` sirve los assets desde la raíz (`"directory": "."`).
 
@@ -48,5 +55,6 @@ git push
 
 ## Notas
 
+- Las fotos que se ven adentro del ojo están en `imagenes/ojo/`; se cambian en `portada.js`.
 - Los originales pesados y lo que el sitio ya no usa están fuera del proyecto, en la
   carpeta vecina `PORTAFOLIO-originales`.

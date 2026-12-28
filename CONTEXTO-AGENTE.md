@@ -1,7 +1,7 @@
 # Contexto para el agente — Portafolio BY KNOX
 
 > Archivo de traspaso. Léelo antes de trabajar en este proyecto para no re-descubrir todo.
-> Última actualización: 2026-12-27.
+> Última actualización: 2026-12-28. Lo vigente está al final; las pasadas viejas son historia.
 
 ## Qué es
 
@@ -13,8 +13,10 @@ JavaScript, sin framework ni build. El logo/mascota es un **conejo** (animación
 
 - **Carpeta local:** `Documents\portafolio` (en el equipo del usuario)
 - **Repo GitHub:** `https://github.com/lordfuze01/PORTAFOLIO-FINAL-FINAL.git` (rama `main`)
-- **Hosting en vivo:** Cloudflare, proyecto **byknox** (config en `wrangler.jsonc`,
-  sirve desde la raíz `"directory": "."`).
+- **Hosting en vivo:** Cloudflare, Worker **byknox** con archivos estáticos (config en
+  `wrangler.jsonc`, sirve desde la raíz `"directory": "."`). En el panel está en Workers
+  ("Trabajadores"), no en Pages: es lo que Cloudflare recomienda hoy para un sitio nuevo.
+  Un dominio propio se conecta a ese mismo Worker; no hay que mover el sitio.
 - **Publicar = `git push` a `main`.** Cloudflare redespliega solo. Editar en VS Code
   NO publica: hay que `git add -A` → `git commit -m "..."` → `git push`.
   **El usuario hace sus propios commits** (no commitear por él salvo que lo pida).
@@ -24,12 +26,13 @@ JavaScript, sin framework ni build. El logo/mascota es un **conejo** (animación
 La lista está en `README.md`. Lo que hay que saber además:
 
 - **Solo está el core de GSAP** (no ScrollTrigger): para efectos de scroll, IntersectionObserver.
-- `index.html` lleva su CSS y su JS inline. Lo común está en `sitio.css` y `sitio.js`.
+- `index.html` lleva inline su CSS, la intro y el cambio de color por sección; la portada está en
+  `portada.js` y el hilo y los proyectos en `home.js`. Lo común está en `sitio.css` y `sitio.js`.
 - Los originales y lo retirado están en `PORTAFOLIO-originales`, al lado de esta carpeta. No
   van al repo: ahí está el teardown de Frontera, con presupuesto y proveedores.
-- **Las pasadas de abajo nombran archivos que ya se unieron** (vigésima pasada): `menu`, `idioma`,
-  `knox`, `franjas` y `companero` son hoy `sitio.js` / `sitio.css`; `barra.css` y `mente.css` están
-  en `sitio.css`; `galopea.css` en `pagina.css`; `galopea-piezas.js` al final de `galopea.js`.
+- **Las pasadas de abajo nombran archivos que ya se unieron** (vigésima pasada): `menu`, `idioma`
+  y `franjas` son hoy `sitio.js`; `companero.js` es `acompanante.js`; `mente.js` está en `home.js`; y los
+  estilos de todos (`barra.css`, `knox.css`, `mente.css`…) en `sitio.css`; `galopea.css` en `pagina.css`; `galopea-piezas.js` al final de `galopea.js`.
 
 ## Estado actual del trabajo
 
@@ -530,8 +533,14 @@ el contenido y la marca del usuario (no el código, la fuente ni las imágenes d
 
 ## Notas técnicas / gotchas
 
-- El hero usa un motor de scroll manual (`actualizarHero()`): la foto crece de 56vh a
-  100vh, se aclara y enfoca al bajar. No romper esa lógica al tocar la intro.
+- La portada de Personal es un `<canvas>` (`portada.js`): Knox en gigante, y al bajar la cámara entra
+  por su ojo. El título de verdad sigue en el HTML, transparente.
+- Un cambio hecho en `pageswap` sobre un canvas NO alcanza a salir en la foto de la transición entre
+  páginas; uno de CSS sí (ver `irse()` en `portada.js`).
+- Un `video.play()` cortado por un `pause()` falla con `AbortError`: no es que el navegador lo prohíba
+  (`NotAllowedError`). Si se confunden, el video no vuelve a arrancar.
+- `python3 -m http.server` no manda archivos por partes: ahí un video no salta a otro minuto. En
+  Cloudflare sí.
 - Al volver desde subpáginas se usa `index.html#main` (clase `skip-intro`) para saltar
   el conejo sin flash blanco.
 - Para previsualizar sin conejo: abrir `index.html`, dejar pasar la intro y hacer scroll,
@@ -542,7 +551,8 @@ el contenido y la marca del usuario (no el código, la fuente ni las imágenes d
 
 ## Preferencias del usuario
 
-- Escribe en español; responder en español. El SITIO está en inglés desde 2026-09-23.
+- Escribe en español; responder en español. El sitio está en español e inglés: abre en el
+  idioma del navegador.
 - Da reglas de diseño claras ("no serif", "centrado") — respetarlas por encima de
   propuestas propias.
 - Normalmente él controla los commits/push; el 2026-09-23 pidió explícitamente commit + push.
@@ -867,3 +877,50 @@ en Business.
 - Se sacaron los proyectos sin terminar: Monchispets, Especiferal y El sabio se parcha.
   Se muestran Frontera, SIICOR y Mordiendo el polvo (ya con su serie: `imagenes/mordiendo-1..4.jpg` y el capitulo Proceso). I Don't Like Sand se queda por pedido del usuario
   y ya se muestra (`portada: 4`), con la info que dio el. El audio es de Star Wars Episodio II: va acreditado en su ficha. Lo borrado esta en el historial de git.
+
+### Vuelve Business, con tres servicios (2026-12-28)
+- Pedido del usuario: Business como estaba (la línea, Knox, el selector y la cortina), pero con servicios que
+  pueda vender y una forma de contacto. Se restauró de `f5ac01d^`; Unlock Your Wings sigue afuera.
+- Servicios: `#app` (consultoría de apps hechas con IA), `#espacio` (visualizaciones y recorridos) e `#idea`
+  (abierto; lleva el hilo y la cita de Herbert). Salieron las automatizaciones y la prueba de la marca.
+- La cifra: 5.845 de 10.646 startups de TrustMRR en $0 en 30 días (Marc Lou, 2026-11-15). Son startups en
+  general y no dice la causa. El "8.817" que traía el usuario no se encontró en ninguna fuente.
+- `#cinco`: prueba de cinco segundos con datos ficticios. Los pasos van en `data-paso`.
+- `#formulario`: arma el mensaje y lo abre en WhatsApp o en el correo. No hay base de datos ni se guarda nada.
+- Probado en WebKit y Chromium: 7 tamaños, ES y EN, axe WCAG A/AA. Falta un celular real y la CSP publicada.
+
+### Menos primera persona, PretorIA y otra portada (2026-12-28, segunda ronda)
+Pedidos del usuario y cómo quedaron:
+- **Menos primera persona.** Los textos hablan del trabajo o de "lo que podemos hacer". La única excepción es
+  `#mente`, que es suya: "Siempre creí que ser neurodivergente me iba a dificultar… Pero me di cuenta de que es
+  solo una forma diferente de hacer las cosas".
+- **Fuera la foto del casco** (Mordiendo el polvo) de las dos portadas; se queda el zoom con scroll. Ahora la
+  cámara entra por el ojo de Knox y adentro hay fotos del usuario.
+- **Fuera "Disponible para proyectos" y "Hablemos".** El cierre dice "Me interesa" y lleva a Business.
+- **Algunos proyectos** (referencia: quynh.moe): número, nombre y año. En la home es un dial; en `trabajos.html`,
+  una lista. El menú de arriba es igual en todas las páginas, con un cuadrito en la actual.
+- **Knox más torpe y expresivo.** Se resbala, se cae, se queda colgado, se marea, hace pataleta. Con la frase de
+  *Dune* lee con los ojos como platos, se esconde detrás de la línea y sale bravo con la respuesta
+  (`leer()` en `acompanante.js`). Las caras están en `sitio.css` (data-gesto) y las torpezas en RUTINAS.
+- **Business: lo que podemos hacer.** Auditar aplicaciones hechas con IA, previsualizar lugares que aún no existen
+  y convertir ideas en cosas tangibles. Se quitaron la cifra de startups y el recorrido de Frontera (se hará uno
+  nuevo en Blender con el usuario; el de día y noche sigue en su ficha). "Balcón" es una app inventada; la nota
+  que lo decía se quitó porque se entiende sola.
+- **PretorIA en vez de SIICOR**, en Business y en Proyectos. SIICOR quedó oculto en `proyectos.js` y su enlace viejo
+  abre PretorIA. Los videos son del prototipo real con casos, entidades, cifras y usuario inventados. PretorIA no se usa en
+  celular: ahí va el mismo video de escritorio.
+- El prototipo exporta carpetas a Excel pero **no tiene botón de compartir**: el texto dice "lista para compartir".
+- **Jerarquía:** un solo margen (`--m`) para todo; un tamaño por nivel (lista al inicio de `business.css`); "Cuéntale a
+  Knox" cabe entero en una pantalla desde 900px de ancho.
+- En celular la lista de Proyectos solo abría la foto del segundo: la página casi no baja y las demás nunca llegaban a la
+  mitad. Ahora cada foto se abre al llegar y se queda. El contraste de los nombres sobre las fotos está medido en píxeles.
+- Audit (impeccable + design, en una sola pasada, sin revisores aparte): axe sin errores en las cinco páginas a
+  320, 390, 720 y 1440px; teclado completo; WebKit y Chromium. Falta un celular real y ver la CSP publicada.
+
+### Pasar de un proyecto a otro sin bajar toda la ficha (2026-12-28)
+- **Pestañas** (`.pestanas`, se arman en `ficha.js`): una por proyecto visible en `proyectos.js`, de su color. Se cambia
+  con clic, con ← y →, con el siguiente del final o con atrás y adelante del navegador. No se recarga la página.
+- "Volver" regresa a la lista aunque se haya pasado por varios proyectos: `history.state.pasos` lleva la cuenta.
+- `rumbo` es el proyecto al que ya se va. Sin él, oprimir la flecha varias veces seguidas contaba mal.
+- **El permiso de la transición entre páginas** (`@view-transition`) va escrito en cada HTML, antes del `viewport`. En
+  `pagina.css` no sirve: en celular, Chrome decide antes de que cargue la hoja y la cancelaba con un error.

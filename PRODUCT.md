@@ -8,31 +8,32 @@ web
 
 ## Users
 
-Dos audiencias con el mismo peso. (La zona Business se quitó el 2026-12-27: no es lo que él hace.)
+Dos audiencias con el mismo peso, una por zona del sitio (selector Personal / Business):
 
-- **Clientes potenciales** — marcas, emprendimientos o personas con una idea cruda que
-  buscan a alguien que dirija el proyecto creativo y están decidiendo si contratarlo.
-- **Estudios, directores creativos y reclutadores** — evalúan el perfil profesional de
-  Santiago para un puesto, una práctica o una colaboración.
+- **Clientes potenciales** (Business) — marcas, emprendimientos o personas con una app, un lugar o una idea
+  cruda, que están decidiendo si escribir. Business dice lo que podemos hacer: auditar aplicaciones hechas con
+  IA para asegurar que funcionen y que la gente las reciba bien, previsualizar lugares que aún no existen y
+  convertir ideas en cosas tangibles.
+- **Estudios, directores creativos y reclutadores** (Personal) — evalúan el perfil de Santiago para un puesto,
+  una práctica o una colaboración.
 
-Ambos llegan sin conocer la marca, hojean en pocos minutos (desktop o móvil) y deciden
-si vale la pena escribir. Todo el contenido está en español.
+Ambos llegan sin conocer la marca, hojean en pocos minutos (computador o celular) y deciden si vale la pena
+escribir. El sitio está en español e inglés y abre en el idioma del navegador.
 
 ## Product Purpose
 
-Portafolio personal de **Santiago Enciso Ballesta**, que trabaja bajo la marca
-**BY KNOX** ("Knox") desde Bogotá, Colombia. Muestra su dirección creativa y su trabajo
-multidisciplinario.
+Portafolio de **Santiago Enciso Ballesta**, que trabaja bajo la marca **BY KNOX** ("Knox") desde Bogotá,
+Colombia. Muestra su dirección creativa y su trabajo multidisciplinario.
 
-El sitio cumple su trabajo cuando **el visitante escribe** (correo, celular o Instagram).
-Leer el manifiesto, recorrer los trabajos o saltar a Behance son caminos hacia ese
-contacto, no fines en sí mismos.
+El sitio cumple su trabajo cuando **el visitante escribe**. El camino principal es "Me interesa" → Business →
+"Cuéntale a Knox": una frase que se llena y sale por WhatsApp o por correo. Correo, celular e Instagram están
+siempre a la mano.
 
 ## Positioning
 
 "Las mejores cosas siempre nacen de las mismas fuentes: la curiosidad y la
 observación." — el manifiesto de la Home ya no vive separado del "quién es
-Knox" (la página dedicada se retiró en 2026-09; su bio se fusionó ahí mismo).
+Knox" (la página dedicada se retiró en 2026-09).
 El tema "Human Centered" sigue presente como hilo del texto, no como frase
 aislada.
 
@@ -46,92 +47,61 @@ verdad.
 
 ## Operating Context
 
-- Sitio estático servido por **Cloudflare Pages** (proyecto `byknox`, `wrangler.jsonc`
-  sirve desde la raíz). **Publicar = `git push` a `main`**; Cloudflare redespliega solo.
-  El usuario hace sus propios commits — no commitear por él salvo que lo pida.
-- Tres páginas principales — Home (`index.html`), Trabajos, Contacto — más una
-  página-mosaico por categoría de Trabajos, donde cada proyecto se abre encima. Menú lateral compartido por todas. (La página
-  `knox.html` se retiró en 2026-09: el "quién es Knox" pasó al manifiesto de
-  la Home, junto con una sección de 3 disciplinas gigantes tipo
-  russellnumo.nl.)
-- El visitante evalúa hojeando: intro del conejo, hero fotográfico que crece con el
-  scroll, manifiesto, galería "Fragmentos del trabajo" con lightbox y cierre con
-  disponibilidad y datos de contacto. Cada categoría de Trabajos es un mosaico de
-  todas sus fotos y cada proyecto se abre encima al hacer clic (referencia
-  gilhuybrecht.com): la información a la izquierda y las fotos a la derecha. La
-  información y las fotos de los proyectos viven en `proyectos.js`.
-- **Behance** (`behance.net/santiagenciso1`) es el archivo extendido del trabajo; el
-  sitio muestra la selección.
-- Canales de contacto reales: `sencisoballesta@gmail.com`, `+57 316 280 1718`,
-  Instagram `@by_kn0x`. Disponibilidad declarada en el sitio: "Disponible para
-  proyectos — Bogotá / remoto".
+- Sitio estático servido por **Cloudflare** (proyecto `byknox`, `wrangler.jsonc` sirve desde la raíz).
+  **Publicar = `git push` a `main`**; Cloudflare redespliega solo. El usuario hace sus propios commits — no
+  commitear por él salvo que lo pida.
+- Páginas: Personal (`index.html`), Business (`business.html`), Proyectos (`trabajos.html`), Contacto
+  (`contacto.html`) y una ficha por proyecto. La información de los proyectos vive solo en `proyectos.js`.
+- Personal: intro del conejo, portada con Knox en gigante (al bajar, la cámara entra por su ojo), la frase
+  sobre ser neurodivergente con el hilo que se enreda y se vuelve dibujo, algunos proyectos, la frase de *Dune*
+  y el cierre "Me interesa".
+- Business: los tres servicios, una prueba de cinco segundos con una app inventada, PretorIA en video, la
+  frase de *Dune*, el hilo de una idea y el formulario.
+- **Behance** (`behance.net/santiagenciso1`) es el archivo extendido del trabajo; el sitio muestra la selección.
+- Canales de contacto reales: `sencisoballesta@gmail.com`, `+57 316 280 1718`, Instagram `@by_kn0x`.
+  El sitio no declara disponibilidad (pedido del usuario).
 
 ## Capabilities and Constraints
 
-- **Stack:** HTML + CSS + JavaScript plano, **sin framework ni build**. Todo el CSS y el
-  JS de `index.html` van inline en ese archivo; `sitio.css` + `sitio.js` son comunes a todas las
-  páginas y `pagina.css` sirve a las internas.
-- Librerías locales en `lib/` (funcionan sin internet): **GSAP solo core, sin
-  ScrollTrigger** → los efectos de scroll se hacen con IntersectionObserver + `gsap.to`;
-  además Lottie.
-- El logo/mascota es un **conejo animado en Lottie** (incrustado en
-  `index.html`).
-- El hero usa un **motor de scroll manual** (`actualizarHero()` con rAF): la foto crece
-  de 56vh a 100vh, se aclara y enfoca. No romper esa lógica.
-- El CSS del menú lateral está en `sitio.css`. El de `.status` sigue en `index.html`
-  (inline) y en `pagina.css`: si se toca uno, hay que tocar el otro.
-- `_headers` define CSP con `'unsafe-inline'`/`'unsafe-eval'` (necesarios por el JS
-  inline y las expresiones de Lottie). **La CSP no se puede probar en local**: se
-  verifica después de publicar.
-- `.assetsignore` controla qué archivos del repo **no** se publican en el sitio (docs
-  internos, `graphify-out/`, `CLAUDE.md`, `CONTEXTO-AGENTE.md`, `PRODUCT.md`).
-- **El repo es público:** nada de claves, tokens ni rutas locales con el nombre de
-  usuario en archivos versionados.
-- Idioma: español (`lang="es"`).
-- Terminología del sitio, respetarla: **Trabajos** (no "Proyectos") en la navegación,
-  **Ficha** para la tabla fecha · proyecto · medios, **Cierre** para el footer de
-  `index.html`, **Archivo** para la galería de fragmentos.
-- Gotcha de verificación: Edge headless tiene un piso de viewport (~492px), así que las
-  capturas a 360px dan falsos desbordes. Para medir overflow real, comparar
-  `document.body.scrollWidth` contra el viewport dentro de la página.
+- **Stack:** HTML + CSS + JavaScript plano, **sin framework ni build**. Qué hace cada archivo: `README.md`.
+- Librerías locales en `lib/` (funcionan sin internet): **GSAP solo core, sin ScrollTrigger**, y Lottie.
+- Knox es el mismo dibujo en todas partes (`knox.js`). Solo acompaña en las portadas (Personal y Business); en
+  Proyectos, Contacto y las fichas no está.
+- El formulario no tiene base de datos: arma el mensaje y lo abre en WhatsApp o en el correo. No se guarda nada.
+- `_headers` define la CSP. **No se puede probar en local**: se verifica después de publicar.
+- `.assetsignore` controla qué archivos del repo **no** se publican en el sitio.
+- **El repo es público:** nada de claves, tokens ni rutas locales con el nombre de usuario en archivos versionados.
+- PretorIA: solo se publican capturas y videos con casos, entidades, cifras y usuario inventados. No se usa en
+  celular: no mostrarla así.
 
 ## Brand Commitments
 
 - Nombre: **BY KNOX / KNOX**. Persona detrás: Santiago Enciso Ballesta, Bogotá.
-- **Voz confirmada: primera persona del singular.** KNOX es la marca personal de
-  Santiago, no un estudio ni un colectivo.
-  *Pendiente:* varios textos ya publicados hablan en plural ("diseñamos", "buscamos",
-  "creamos", "la convertimos"). Unificarlos al singular es una edición de copy que
-  requiere aprobación explícita del usuario, no un arreglo silencioso.
-- **Reglas de diseño dadas por el usuario, por encima de cualquier propuesta propia:**
-  sin tipografías serif; el manifiesto va centrado, sin riel ni columna a la izquierda.
-- El conejo (Lottie) es el símbolo de la marca y abre el sitio.
-- Frases de marca en uso: "Dirección creativa para seres humanos.", "Human Centered.",
-  "Dirección creativa. Human centered creation, desde Bogotá."
-- Servicios declarados: Dirección creativa · Diseño gráfico · Audiovisual · Fotografía ·
-  Editorial · Diseño industrial.
+- **Voz: poca primera persona** (2026-12-28). Los textos hablan del trabajo, de quien lo usa o de "lo que
+  podemos hacer". La excepción es la frase sobre ser neurodivergente, que es de Santiago y va en primera persona.
+- La creatividad es humana; las máquinas construyen. El sitio nunca dice ni insinúa que su obra la hace una IA.
+- **Reglas de diseño dadas por el usuario, por encima de cualquier propuesta propia:** sin tipografías serif;
+  solo marrón y blanco cálido, con el gris azulado de acento; el manifiesto va centrado.
+- El conejo es el símbolo de la marca y abre el sitio. Es torpe, expresivo y chistoso.
+- Frases de marca en uso: "Las mejores cosas siempre nacen de las mismas fuentes: la curiosidad y la
+  observación.", "Las máquinas no piensan por nosotros, solo nos ayudan a llevar nuestras ideas a la realidad."
 
 ## Evidence on Hand
 
 **Real hoy:**
 
-- Fotografía propia publicada: `foto-portada.jpg` (hero, de la colección "Mordiendo el
-  polvo"), `imagenes/masonry/masonry-01…08.jpg` (galería "Fragmentos del trabajo"). Los originales sin comprimir
-  (`FOTO PORTADA FINAL.jpg`, `DSC04623-2.jpg`, `FOTOS MASSONERY/`) viven solo en disco, en
-  la carpeta vecina `PORTAFOLIO-originales`:
-  no se versionan ni se publican.
+- Proyectos completos: **Frontera** y **PretorIA**, los dos en equipo y en la Universidad de los Andes (los
+  créditos van siempre). **Mordiendo el polvo**, serie de fotos de mayo de 2025. **I Don’t Like Sand**, corto de
+  unos 20 segundos. **SIICOR** está completo pero oculto: PretorIA lo reemplaza.
+- El prototipo de PretorIA funciona y está grabado: estadísticas y departamentos que se abren, carpetas por caso y
+  exportar a Excel. No tiene botón de compartir.
 - **Behance** como archivo completo y verificable del trabajo.
-- Proyectos completos: **Frontera** y **SIICOR**. Con sus fotos y su proceso: **Mordiendo el polvo** (mayo de 2025 · Fotografía ·
-  Lightroom · Baja obturación). **I Don't Like Sand** se muestra con su video y
-  sus datos reales.
 
 **Pendiente — no rellenar por cuenta propia:**
 
-- Las secciones Concepto / Proceso / Producto final de las páginas de proyecto siguen en
-  "Próximamente".
-- **No existen clientes con nombre, logos, casos con métricas ni testimonios.** Nunca
-  fabricarlos.
-- No hay archivo de video ni cortometraje grabado.
+- **No existen clientes con nombre, logos, casos con métricas ni testimonios.** Nunca fabricarlos. Los beneficios
+  de PretorIA se dicen como intención ("pensado para…"), no como resultado medido.
+- Un recorrido en Blender para el servicio de lugares: se hará con el usuario.
 
 ## Product Principles
 
@@ -149,11 +119,8 @@ verdad.
 
 ## Accessibility & Inclusion
 
-- Las animaciones existentes respetan `prefers-reduced-motion` (manifiesto, cierre,
-  parallax, transiciones de página). Mantenerlo en todo lo nuevo.
-- Las interacciones que dependen del cursor —la vista previa flotante en Trabajos— están
-  limitadas a `(pointer: fine)` y nunca deben ser el único camino al contenido.
-- Foco visible con `outline` en enlaces y botones; el menú lateral usa `aria-expanded` /
-  `aria-controls` y cierra con Escape.
-- **No se estableció un estándar formal** (nivel WCAG, auditoría externa) con el usuario;
-  queda como decisión abierta.
+- Meta: WCAG 2.1 AA. Todo respeta `prefers-reduced-motion`: con movimiento reducido las escenas quedan quietas,
+  completas y en orden, y Knox aparece sentado.
+- Todo se usa con teclado y con foco visible. Con el menú abierto no se llega a lo de atrás; Escape lo cierra.
+- Nada depende solo del cursor ni del color.
+- Falta probar con un lector de pantalla real y en un celular real.

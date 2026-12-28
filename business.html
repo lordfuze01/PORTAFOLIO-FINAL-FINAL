@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+    <!-- La transicion entre paginas. Va aqui y no en pagina.css: en celular, Chrome decide
+         antes de que cargue la hoja de estilos y la cancelaba. -->
+    <style>
+      @view-transition { navigation: auto; }
+      @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-en="BY KNOX · What we can do">BY KNOX · Lo que podemos hacer</title>
+  <meta name="description" content="Auditoría de apps hechas con IA, previsualización de lugares que aún no existen e ideas convertidas en cosas tangibles. Desde Bogotá." />
+  <meta property="og:title" content="BY KNOX · Lo que podemos hacer" />
+  <meta property="og:description" content="Auditoría de apps hechas con IA, previsualización de lugares que aún no existen e ideas convertidas en cosas tangibles. Desde Bogotá." />
+  <meta name="theme-color" content="#211B18" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23211B18'/%3E%3Ctext x='32' y='47' font-family='Helvetica,Arial,sans-serif' font-size='42' font-weight='800' fill='%23EDE7E4' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./pagina.css" />
+  <link rel="stylesheet" href="./sitio.css" />
+  <script src="./barra.js"></script>
+  <link rel="stylesheet" href="./business.css" />
+</head>
+<body class="negocio">
+  <!-- Knox, el acompanante (acompanante.js). -->
+  <div class="companero" aria-hidden="true"></div>
+      <header class="barra">
+        <nav aria-label="Páginas">
+          <a href="index.html#main">Personal</a>
+          <a href="business.html" aria-current="page"><i class="barra__raya" aria-hidden="true"></i>Business</a>
+          <a href="trabajos.html"><span data-en="Work">Proyectos</span></a>
+          <a href="contacto.html"><span data-en="Contact">Contacto</span></a>
+        </nav>
+        <a class="barra__correo" href="mailto:sencisoballesta@gmail.com">sencisoballesta@gmail.com<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 86L86 14M28 14H86V72" /></svg></a>
+        <button type="button" class="idioma" id="idioma"></button>
+      </header>
+  <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
+    <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+
+  <main>
+    <!-- >>> TEXTOS: el espanol va en el HTML; el ingles, en data-en del mismo elemento. -->
+
+    <!-- LA LINEA: los servicios. La pagina entera esta dos veces, en arena y en taupe, y la
+         linea decide cual se ve: arriba en positivo, abajo en negativo. Se va para el
+         servicio que senalas y Knox va parado en ella (business.js hace la copia).
+         BY KNOX va en el mismo sitio y tamaño que en la home. -->
+    <header class="linea" id="linea" data-libre>
+      <div class="capa capa--frente">
+        <h1>
+          <span class="home__word">BY KNOX</span>
+          <span class="home__name" data-en="What we can do">Lo que podemos hacer</span>
+        </h1>
+        <ul class="servicios">
+          <li><a href="#app">
+            <strong><span data-en="Auditing apps built with AI">Auditar aplicaciones hechas con IA</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg></strong>
+            <small data-en="So they work, and so people take to them.">Para asegurar que funcionen y que la gente las reciba bien.</small>
+          </a></li>
+          <li><a href="trabajos-grafico.html#galopea">
+            <strong><span data-en="Previewing places that don’t exist yet">Previsualizar lugares que aún no existen</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg></strong>
+            <small data-en="Images, walkthroughs and 3D models of what is still on paper. Frontera is one example.">Imágenes, recorridos y modelos en 3D de lo que todavía está en planos. Frontera es un ejemplo.</small>
+          </a></li>
+          <li><a href="#idea">
+            <strong><span data-en="Turning ideas into tangible things">Convertir ideas en cosas tangibles</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg></strong>
+            <small data-en="Brands, objects, events and videos, from the first sketch to the real thing.">Marcas, objetos, eventos y videos, desde el primer boceto hasta la cosa de verdad.</small>
+          </a></li>
+        </ul>
+      </div>
+      <div class="linea__borde" aria-hidden="true"></div>
+      <div class="tirador" id="tirador" aria-hidden="true"></div>
+    </header>
+
+    <!-- 1. AUDITAR UNA APP, con la prueba de cinco segundos (business.js). "Balcón" es una
+         app inventada para esta pagina; la foto es de Knox. Primero sale como la entregaria
+         una IA y despues dice de primero lo que la persona necesita. -->
+    <section class="app claro" id="app" aria-labelledby="tituloApp">
+      <div class="prueba" id="cinco" data-paso="inicio">
+        <div class="prueba__texto">
+          <h2 id="tituloApp" data-en="An app can work and still not be understood">Una app puede funcionar y aun así no entenderse</h2>
+          <p class="entrada" data-en="With AI, an app is ready in days. Finding out whether people understand it takes watching them use it.">Con IA, una app sale en días. Saber si la gente la entiende pide verla usándola.</p>
+          <div class="prueba__panel">
+            <div data-ver="inicio">
+              <h3 data-en="Try it: five seconds">Haz la prueba: cinco segundos</h3>
+              <p data-en="You booked a walk around Cartagena for today. Open the app and find out what time it leaves.">Reservaste una caminata por Cartagena para hoy. Abre la app y mira a qué hora sale.</p>
+              <button type="button" class="boton" id="cincoEmpezar" data-en="Open the app">Abrir la app</button>
+            </div>
+            <div data-ver="mirar" hidden>
+              <h3 id="cincoMira" tabindex="-1" data-en="What time does today’s walk leave?">¿A qué hora sale la de hoy?</h3>
+              <p class="prueba__cuenta" aria-hidden="true">5</p>
+            </div>
+            <div data-ver="pregunta" hidden>
+              <h3 id="cincoPregunta" tabindex="-1" data-en="Did you see it?">¿La viste?</h3>
+              <div class="opciones" role="group" aria-labelledby="cincoPregunta">
+                <button type="button" data-r="mal">9:00 a. m.</button>
+                <button type="button" data-r="bien">4:30 p. m.</button>
+                <button type="button" data-r="mal">5:15 p. m.</button>
+                <button type="button" data-r="nada" data-en="No idea">Ni idea</button>
+              </div>
+            </div>
+            <div data-ver="resultado" hidden>
+              <h3 id="cincoVeredicto" tabindex="-1"></h3>
+              <p data-en="The first screen works: the time was there, lost among everything else. The second one says it first. Drag the line to compare them.">La primera pantalla funciona: la hora estaba ahí, perdida entre todo lo demás. La segunda la dice de primero. Arrastra la línea para compararlas.</p>
+              <button type="button" class="enlace" id="cincoOtra" data-en="Do it again">Hacerla otra vez</button>
+            </div>
+          </div>
+        </div>
+
+        <figure class="telefono">
+          <div class="telefono__pantalla">
+            <div class="balcon">
+              <div class="balcon__foto"><img src="./imagenes/ojo/balcones.jpg" width="900" height="1049" alt="" loading="lazy" decoding="async" /></div>
+              <p class="balcon__barra"><span>3:48</span><b>Balcón</b></p>
+              <div class="balcon__hoja">
+                <p class="balcon__cuando" data-en="Leaves in 42 minutes">Sale en 42 minutos</p>
+                <p class="balcon__hora">4:30</p>
+                <p class="balcon__donde" data-en="At Plaza de la Aduana, by the statue">En la Plaza de la Aduana, junto a la estatua</p>
+                <p class="balcon__boton"><span data-en="How to get there">Cómo llegar</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg></p>
+                <p class="balcon__luego" data-en="Tomorrow, 9 a.m., Bazurto market">Mañana, 9 a. m., mercado de Bazurto</p>
+              </div>
+            </div>
+            <!-- La de la IA: todo del mismo tamaño y nada de primero. Es a proposito. -->
+            <div class="generica" aria-hidden="true">
+              <div class="generica__cabeza">
+                <p class="generica__barra"><span>3:48</span><i>🔔</i></p>
+                <p class="generica__hola" data-en="Welcome back, Traveler! 👋">¡Bienvenido de vuelta, Viajero! 👋</p>
+                <p data-en="Discover unforgettable experiences powered by AI ✨">Descubre experiencias inolvidables potenciadas por IA ✨</p>
+              </div>
+              <ul class="generica__cifras">
+                <li><i>🗺️</i><b>12</b><span data-en="Experiences">Experiencias</span></li>
+                <li><i>⭐</i><b>4.9</b><span>Rating</span></li>
+                <li><i>🔥</i><b data-en="7 days">7 días</b><span data-en="Streak">Racha</span></li>
+                <li><i>🎯</i><b>87%</b><span>AI Match</span></li>
+              </ul>
+              <p class="generica__titulo"><b data-en="Upcoming Experiences">Próximas Experiencias</b><span data-en="See all">Ver todas</span></p>
+              <ul class="generica__lista">
+                <li><i>🎨</i><p><b>Getsemaní Street Art</b><span><time data-dia="0">2027-01-15</time> · 17:15 hrs · 3.2 km</span></p><em>Pending</em></li>
+                <li><i>🏛️</i><p><b>Walled City Experience</b><span><time data-dia="0">2027-01-15</time> · 16:30 hrs · 2.4 km</span></p><em>Booked</em></li>
+                <li><i>🥭</i><p><b>Bazurto Market Tour</b><span><time data-dia="1">2027-01-16</time> · 09:00 hrs · 1.8 km</span></p><em>Booked</em></li>
+              </ul>
+              <p class="generica__nivel"><b data-en="Level 3 Explorer">Explorador Nivel 3</b><span>640 / 1000 XP</span><i></i></p>
+              <p class="generica__ia" data-en="✨ Plan with AI">✨ Planear con IA</p>
+              <p class="generica__menu"><i>🏠</i><i>🔍</i><i>➕</i><i>💜</i><i>👤</i></p>
+            </div>
+            <!-- La portada de la app: lo que se ve antes de abrirla. -->
+            <div class="tapa"><img src="./imagenes/ojo/balcones.jpg" width="900" height="1049" alt="Balcones de colores en Cartagena" data-alt-en="Colourful balconies in Cartagena" loading="lazy" decoding="async" /><p><b>Balcón</b><span data-en="Walks around Cartagena">Caminatas por Cartagena</span></p></div>
+            <span class="telefono__linea" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="0" disabled aria-label="Comparar las dos pantallas" data-label-en="Compare both screens" />
+          </div>
+        </figure>
+      </div>
+
+      <dl class="hago">
+        <div><dt data-en="Does it work?">Que funcione</dt><dd data-en="The paths that matter, end to end: what breaks, what takes too long and what gets lost.">Los caminos importantes, de principio a fin: lo que se rompe, lo que se demora y lo que se pierde.</dd></div>
+        <div><dt data-en="Is it understood?">Que se entienda</dt><dd data-en="Five people who would really use it, a task, and nobody helping them.">Cinco personas que la usarían de verdad, una tarea y nadie que les ayude.</dd></div>
+        <div><dt data-en="Will people want it?">Que la reciban bien</dt><dd data-en="What they expected, what they say about it and what to fix first so that they come back.">Qué esperaban, qué dicen de ella y qué arreglar primero para que vuelvan.</dd></div>
+      </dl>
+      <a class="pedir" href="#hablemos" data-pide="app" data-en="Audit my app">Auditar mi app</a>
+    </section>
+
+    <!-- PRETORIA: el video es del prototipo, con casos, entidades y cifras inventados. Los
+         capitulos y sus segundos estan en data-desde (business.js mueve las rayas). -->
+    <section class="cine" id="pretoria" aria-labelledby="tituloPretoria">
+      <div class="cabeza">
+        <h2 id="tituloPretoria" data-en="PretorIA, the Constitutional Court’s search engine for tutelas">PretorIA, el buscador de tutelas de la Corte Constitucional</h2>
+        <div>
+          <p class="entrada" data-en="A team redesign at Universidad de los Andes, meant to speed up processes and ease the load on the judicial system while respecting the muscle memory of the people who use it.">Un rediseño en equipo, en la Universidad de los Andes, pensado para agilizar procesos y descongestionar el sistema judicial respetando la memoria muscular de quienes lo usan.</p>
+          <a class="enlace" href="trabajos-estrategia.html#pretoria" data-en="See the project">Ver el proyecto</a>
+        </div>
+      </div>
+      <div class="cine__sala">
+      <div class="cine__marco">
+        <video id="cine" src="./imagenes/pretoria.mp4" poster="./imagenes/pretoria.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Recorrido por el prototipo de PretorIA: buscar, abrir las estadísticas, tocar un departamento, guardar en carpetas y exportar" data-label-en="A tour of the PretorIA prototype: searching, opening the statistics, tapping a department, saving to folders and exporting"></video>
+        <div class="cine__pie">
+          <p data-en="Prototype. The cases, entities and figures are made up.">Prototipo. Los casos, las entidades y las cifras son inventados.</p>
+          <button type="button" class="enlace" id="cinePausa"></button>
+        </div>
+      </div>
+      <ol class="cine__partes">
+        <li data-desde="0"><button type="button"><i></i><b data-en="Statistics that open">Estadísticas que se abren</b><span data-en="Every chart leads to the cases it counts.">Cada gráfica lleva a los casos que cuenta.</span></button></li>
+        <li data-desde="9.7"><button type="button"><i></i><b data-en="Each department, its tutelas">Cada departamento, sus tutelas</b><span data-en="One click on the map and only the ones from that place are left.">Un clic en el mapa y quedan solo las de ese lugar.</span></button></li>
+        <li data-desde="14.27"><button type="button"><i></i><b data-en="One folder per case">Una carpeta por caso</b><span data-en="The useful tutelas are saved, sorted and moved by dragging.">Las tutelas que sirven se guardan, se ordenan y se arrastran.</span></button></li>
+        <li data-desde="23.98"><button type="button"><i></i><b data-en="The whole office up to date">Todo el despacho al tanto</b><span data-en="Each folder is exported, ready to share.">Cada carpeta se exporta, lista para compartir.</span></button></li>
+      </ol>
+      </div>
+    </section>
+
+    <!-- El horizonte: la misma cita de la home (sitio.css, sitio.js). La version en espanol
+         es traduccion propia. Knox la lee parado en el piso, que ya es la seccion que sigue. -->
+    <div class="cita" data-libre>
+      <div class="cita__escena">
+        <figure>
+          <blockquote data-en="“Once men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them.”">“Una vez los hombres entregaron su pensamiento a las máquinas, con la esperanza de que eso los haría libres. Pero eso solo permitió que otros hombres con máquinas los esclavizaran.”</blockquote>
+          <figcaption>Frank Herbert, <cite>Dune</cite></figcaption>
+        </figure>
+        <div class="cita__piso"></div>
+      </div>
+    </div>
+
+    <!-- 3. CONVERTIR IDEAS, y como se llega: la misma linea, y el hilo de Personal que se
+         enreda antes de salir derecho. Arriba lo que hace una persona; abajo (class="ia") lo
+         unico que hace la maquina. Si cambia el orden de los pasos hay que rehacer los dos
+         trazos (ancho y celular). -->
+    <section class="idea claro" id="idea" aria-labelledby="tituloIdea">
+      <h2 id="tituloIdea"><span data-en="People do the thinking.">Las ideas las piensa la gente.</span> <span data-en="Machines do the building.">Las máquinas las construyen.</span></h2>
+      <div class="idea__sigue">
+        <p class="entrada" data-en="A brand, a product, an event, a video. If it doesn’t have a name yet, that is a good place to start.">Una marca, un producto, un evento, un video. Si todavía no tiene nombre, ese es buen punto para empezar.</p>
+        <a class="pedir" href="#hablemos" data-pide="idea" data-en="Make my idea real">Volver real mi idea</a>
+      </div>
+      <div class="hilo" id="hilo">
+        <p class="hilo__quien" data-en="A person">Una persona</p>
+        <p class="hilo__quien hilo__quien--ia" data-en="A machine">Una máquina</p>
+        <svg class="hilo__trazo hilo__trazo--h" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.00 10.0L1.50 10.0L3.00 10.0L4.50 10.0L6.00 10.0L7.50 10.0L9.00 10.0L9.31 10.3L9.61 11.1L9.89 12.5L10.13 14.3L10.34 16.4L10.50 18.7L10.62 21.1L10.69 23.4L10.71 25.5L10.69 27.3L10.65 28.7L10.58 29.5L10.50 29.8L10.42 29.5L10.35 28.7L10.31 27.3L10.29 25.5L10.31 23.4L10.38 21.1L10.50 18.7L10.66 16.4L10.87 14.3L11.11 12.5L11.39 11.1L11.69 10.3L12.00 10.0L13.75 10.0L15.50 10.0L17.25 10.0L19.00 10.0L20.75 10.0L22.50 10.0L22.81 10.3L23.11 11.0L23.40 12.3L23.65 13.9L23.87 15.8L24.04 17.9L24.18 20.1L24.27 22.2L24.32 24.1L24.34 25.7L24.33 27.0L24.29 27.7L24.25 28.0L24.21 27.7L24.17 27.0L24.16 25.7L24.18 24.1L24.23 22.2L24.32 20.1L24.46 17.9L24.63 15.8L24.85 13.9L25.10 12.3L25.39 11.0L25.69 10.3L26.00 10.0L26.40 10.0L26.80 10.0L27.20 10.0L27.60 10.4L27.99 11.5L28.34 13.4L28.65 15.8L28.91 18.7L29.11 21.9L29.25 25.1L29.32 28.3L29.33 31.2L29.28 33.6L29.20 35.5L29.08 36.6L28.95 37.0L28.82 36.6L28.70 35.5L28.62 33.6L28.57 31.2L28.58 28.3L28.65 25.1L28.79 21.9L28.99 18.7L29.25 15.8L29.56 13.4L29.91 11.5L30.30 10.4L30.70 10.0L31.10 10.0L31.50 10.0L31.90 10.0L32.39 10.5L32.86 12.1L33.29 14.5L33.66 17.8L33.96 21.6L34.18 25.8L34.31 30.2L34.36 34.4L34.33 38.2L34.23 41.5L34.07 43.9L33.87 45.5L33.65 46.0L33.43 45.5L33.23 43.9L33.07 41.5L32.97 38.2L32.94 34.4L32.99 30.2L33.12 25.8L33.34 21.6L33.64 17.8L34.01 14.5L34.44 12.1L34.91 10.5L35.40 10.0L35.80 10.0L36.20 10.0L36.60 10.0L37.50 10.0L38.40 10.0L39.30 10.0L40.20 10.0L41.10 10.0L42.00 10.0L42.18 10.2L42.55 10.7L43.10 11.4L43.78 12.3L44.55 13.3L45.36 14.3L46.18 15.3L46.96 16.3L47.68 17.2L48.32 18.2L48.86 19.1L49.31 20.0L49.66 20.9L49.92 21.9L50.11 22.9L50.22 24.0L50.26 25.0L50.25 26.0L50.18 27.0L50.15 28.1L50.17 29.2L50.21 30.4L50.27 31.7L50.33 33.0L50.39 34.2L50.43 35.4L50.43 36.6L50.39 37.6L50.30 38.5L50.15 39.3L49.93 39.9L49.65 40.2L49.30 40.4L48.89 40.3L48.43 40.0L47.92 39.5L47.39 38.7L46.83 37.7L46.27 36.5L45.73 35.1L45.23 33.5L44.78 31.8L44.39 30.0L44.10 28.1L43.90 26.1L43.82 24.1L43.86 22.1L44.03 20.2L44.33 18.3L44.76 16.6L45.32 15.0L45.99 13.6L46.77 12.4L47.65 11.4L48.59 10.7L49.58 10.3L50.61 10.1L51.64 10.2L52.64 10.5L53.61 11.2L54.51 12.1L55.32 13.2L56.02 14.6L56.60 16.2L57.04 17.9L57.33 19.8L57.46 21.8L57.43 23.9L57.25 26.0L56.91 28.1L56.44 30.1L55.83 32.1L55.12 34.0L54.31 35.8L53.43 37.4L52.50 38.8L51.54 40.0L50.59 40.9L49.65 41.6L48.75 42.1L47.92 42.4L47.16 42.3L46.50 42.1L45.94 41.6L45.49 40.9L45.16 40.0L44.94 39.0L44.84 37.8L44.85 36.5L44.96 35.1L45.16 33.6L45.43 32.2L45.75 30.7L46.13 29.3L46.52 28.0L46.93 26.7L47.33 25.6L47.72 24.6L48.07 23.8L48.38 23.2L48.64 22.7L48.85 22.4L49.01 22.3L49.11 22.4L49.16 22.7L49.16 23.1L49.13 23.7L49.08 24.4L49.01 25.2L48.94 26.1L48.88 27.0L48.85 28.0L48.86 28.9L48.91 29.8L49.03 30.7L49.20 31.4L49.44 32.1L49.75 32.6L50.13 33.0L50.56 33.2L51.05 33.2L51.59 33.1L52.15 32.8L52.73 32.2L53.31 31.5L53.87 30.7L54.39 29.7L54.86 28.5L55.25 27.3L55.55 26.0L55.75 24.6L55.83 23.2L55.78 21.7L55.60 20.4L55.29 19.1L54.85 17.8L54.28 16.8L53.59 15.8L52.79 15.1L51.91 14.5L50.95 14.2L49.95 14.1L48.91 14.2L47.88 14.6L46.86 15.2L45.89 16.1L44.99 17.2L44.18 18.5L43.48 20.0L42.91 21.7L42.47 23.5L42.19 25.4L42.06 27.5L42.10 29.5L42.28 31.6L42.62 33.7L43.10 35.7L43.70 37.6L44.41 39.4L45.22 41.0L46.09 42.4L47.01 43.6L47.95 44.6L48.89 45.3L49.82 45.8L50.69 46.0L51.51 45.9L52.25 45.5L52.89 44.9L53.44 44.0L53.87 42.9L54.19 41.5L54.39 40.0L54.48 38.3L54.47 36.4L54.36 34.5L54.17 32.5L53.91 30.5L53.59 28.4L53.23 26.4L52.86 24.5L52.47 22.8L52.10 21.1L51.74 19.6L51.42 18.3L51.14 17.2L50.91 16.3L50.73 15.7L50.61 15.3L50.53 15.1L50.51 15.2L50.52 15.5L50.57 16.0L50.64 16.7L50.71 17.5L50.79 18.5L50.84 19.7L50.87 20.9L50.85 22.2L50.78 23.5L50.65 24.8L50.45 26.1L50.19 27.3L49.85 28.5L49.45 29.5L48.98 30.4L48.46 31.2L47.90 31.8L47.31 32.2L46.70 32.5L46.10 32.5L45.54 32.4L45.18 31.8L45.07 30.7L45.23 29.2L45.65 27.5L46.32 25.5L47.20 23.5L48.26 21.5L49.45 19.5L50.70 17.7L51.96 16.0L53.17 14.6L54.28 13.3L55.25 12.3L56.06 11.5L56.67 10.8L57.11 10.4L57.37 10.1L57.50 10.0L60.00 10.0C70 10 70 90 80 90H100"/></svg>
+        <svg class="hilo__trazo hilo__trazo--v" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10.0 0.00L10.0 1.50L10.0 3.00L10.0 4.50L10.0 6.00L10.0 7.50L10.0 9.00L10.3 9.20L11.1 9.39L12.5 9.58L14.3 9.75L16.4 9.91L18.7 10.04L21.1 10.16L23.4 10.25L25.5 10.33L27.3 10.39L28.7 10.43L29.5 10.47L29.8 10.50L29.5 10.53L28.7 10.57L27.3 10.61L25.5 10.67L23.4 10.75L21.1 10.84L18.7 10.96L16.4 11.09L14.3 11.25L12.5 11.42L11.1 11.61L10.3 11.80L10.0 12.00L10.0 13.75L10.0 15.50L10.0 17.25L10.0 19.00L10.0 20.75L10.0 22.50L10.3 22.71L11.0 22.92L12.3 23.12L13.9 23.30L15.8 23.47L17.9 23.63L20.1 23.76L22.2 23.88L24.1 23.97L25.7 24.06L27.0 24.13L27.7 24.19L28.0 24.25L27.7 24.31L27.0 24.37L25.7 24.44L24.1 24.53L22.2 24.62L20.1 24.74L17.9 24.87L15.8 25.03L13.9 25.20L12.3 25.38L11.0 25.58L10.3 25.79L10.0 26.00L10.0 26.40L10.0 26.80L10.0 27.20L10.4 27.45L11.5 27.69L13.4 27.92L15.8 28.13L18.7 28.32L21.9 28.48L25.1 28.62L28.3 28.73L31.2 28.81L33.6 28.86L35.5 28.90L36.6 28.93L37.0 28.95L36.6 28.97L35.5 29.00L33.6 29.04L31.2 29.09L28.3 29.17L25.1 29.28L21.9 29.42L18.7 29.58L15.8 29.77L13.4 29.98L11.5 30.21L10.4 30.45L10.0 30.70L10.0 31.10L10.0 31.50L10.0 31.90L10.5 32.19L12.1 32.47L14.5 32.73L17.8 32.97L21.6 33.17L25.8 33.34L30.2 33.48L34.4 33.58L38.2 33.64L41.5 33.67L43.9 33.68L45.5 33.67L46.0 33.65L45.5 33.63L43.9 33.62L41.5 33.63L38.2 33.66L34.4 33.72L30.2 33.82L25.8 33.96L21.6 34.13L17.8 34.33L14.5 34.57L12.1 34.83L10.5 35.11L10.0 35.40L10.0 35.80L10.0 36.20L10.0 36.60L10.0 37.50L10.0 38.40L10.0 39.30L10.0 40.20L10.0 41.10L10.0 42.00L10.2 42.18L10.7 42.55L11.4 43.10L12.3 43.78L13.3 44.55L14.3 45.36L15.3 46.18L16.3 46.96L17.2 47.68L18.2 48.32L19.1 48.86L20.0 49.31L20.9 49.66L21.9 49.92L22.9 50.11L24.0 50.22L25.0 50.26L26.0 50.25L27.0 50.18L28.1 50.15L29.2 50.17L30.4 50.21L31.7 50.27L33.0 50.33L34.2 50.39L35.4 50.43L36.6 50.43L37.6 50.39L38.5 50.30L39.3 50.15L39.9 49.93L40.2 49.65L40.4 49.30L40.3 48.89L40.0 48.43L39.5 47.92L38.7 47.39L37.7 46.83L36.5 46.27L35.1 45.73L33.5 45.23L31.8 44.78L30.0 44.39L28.1 44.10L26.1 43.90L24.1 43.82L22.1 43.86L20.2 44.03L18.3 44.33L16.6 44.76L15.0 45.32L13.6 45.99L12.4 46.77L11.4 47.65L10.7 48.59L10.3 49.58L10.1 50.61L10.2 51.64L10.5 52.64L11.2 53.61L12.1 54.51L13.2 55.32L14.6 56.02L16.2 56.60L17.9 57.04L19.8 57.33L21.8 57.46L23.9 57.43L26.0 57.25L28.1 56.91L30.1 56.44L32.1 55.83L34.0 55.12L35.8 54.31L37.4 53.43L38.8 52.50L40.0 51.54L40.9 50.59L41.6 49.65L42.1 48.75L42.4 47.92L42.3 47.16L42.1 46.50L41.6 45.94L40.9 45.49L40.0 45.16L39.0 44.94L37.8 44.84L36.5 44.85L35.1 44.96L33.6 45.16L32.2 45.43L30.7 45.75L29.3 46.13L28.0 46.52L26.7 46.93L25.6 47.33L24.6 47.72L23.8 48.07L23.2 48.38L22.7 48.64L22.4 48.85L22.3 49.01L22.4 49.11L22.7 49.16L23.1 49.16L23.7 49.13L24.4 49.08L25.2 49.01L26.1 48.94L27.0 48.88L28.0 48.85L28.9 48.86L29.8 48.91L30.7 49.03L31.4 49.20L32.1 49.44L32.6 49.75L33.0 50.13L33.2 50.56L33.2 51.05L33.1 51.59L32.8 52.15L32.2 52.73L31.5 53.31L30.7 53.87L29.7 54.39L28.5 54.86L27.3 55.25L26.0 55.55L24.6 55.75L23.2 55.83L21.7 55.78L20.4 55.60L19.1 55.29L17.8 54.85L16.8 54.28L15.8 53.59L15.1 52.79L14.5 51.91L14.2 50.95L14.1 49.95L14.2 48.91L14.6 47.88L15.2 46.86L16.1 45.89L17.2 44.99L18.5 44.18L20.0 43.48L21.7 42.91L23.5 42.47L25.4 42.19L27.5 42.06L29.5 42.10L31.6 42.28L33.7 42.62L35.7 43.10L37.6 43.70L39.4 44.41L41.0 45.22L42.4 46.09L43.6 47.01L44.6 47.95L45.3 48.89L45.8 49.82L46.0 50.69L45.9 51.51L45.5 52.25L44.9 52.89L44.0 53.44L42.9 53.87L41.5 54.19L40.0 54.39L38.3 54.48L36.4 54.47L34.5 54.36L32.5 54.17L30.5 53.91L28.4 53.59L26.4 53.23L24.5 52.86L22.8 52.47L21.1 52.10L19.6 51.74L18.3 51.42L17.2 51.14L16.3 50.91L15.7 50.73L15.3 50.61L15.1 50.53L15.2 50.51L15.5 50.52L16.0 50.57L16.7 50.64L17.5 50.71L18.5 50.79L19.7 50.84L20.9 50.87L22.2 50.85L23.5 50.78L24.8 50.65L26.1 50.45L27.3 50.19L28.5 49.85L29.5 49.45L30.4 48.98L31.2 48.46L31.8 47.90L32.2 47.31L32.5 46.70L32.5 46.10L32.4 45.54L31.8 45.18L30.7 45.07L29.2 45.23L27.5 45.65L25.5 46.32L23.5 47.20L21.5 48.26L19.5 49.45L17.7 50.70L16.0 51.96L14.6 53.17L13.3 54.28L12.3 55.25L11.5 56.06L10.8 56.67L10.4 57.11L10.1 57.37L10.0 57.50V88.5"/></svg>
+        <ol>
+          <li><h3 data-en="An idea shows up">Sale la idea</h3><p data-en="From a conversation and from watching how people work.">De una conversación y de mirar cómo se trabaja.</p></li>
+          <li><h3 data-en="First attempts">Primeros acercamientos</h3><p data-en="Sketches, questions and tests. Nothing final yet.">Bocetos, preguntas y pruebas. Nada definitivo todavía.</p></li>
+          <li><h3>Brainstorming</h3><p data-en="Everything goes on the table, even the odd things.">Todo entra a la mesa, hasta lo raro.</p></li>
+          <li><h3 data-en="It takes shape">Toma forma</h3><p data-en="Choosing, cutting and directing until one idea is left.">Se escoge, se corta y se dirige hasta que queda una sola idea.</p></li>
+          <li class="ia"><h3 data-en="It gets built">Se construye</h3><p data-en="This is where machines come in: to build, not to think.">Aquí sí entran las máquinas: a construir, no a pensar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- EL CONTACTO: una frase con espacios que arma el mensaje y lo abre en WhatsApp o en el
+         correo de quien escribe (business.js). El sitio no guarda ni recibe ningun dato. -->
+    <footer class="contacto" id="hablemos">
+      <h2 data-en="Tell Knox">Cuéntale a Knox</h2>
+      <form id="formulario" novalidate>
+        <fieldset class="renglon">
+          <legend data-en="I have">Tengo</legend>
+          <label><input type="radio" name="tengo" value="app" checked /><span data-en="an app">una app</span></label>
+          <label><input type="radio" name="tengo" value="espacio" /><span data-en="a place">un lugar</span></label>
+          <label><input type="radio" name="tengo" value="idea" /><span data-en="an idea">una idea</span></label>
+        </fieldset>
+        <p class="renglon renglon--largo">
+          <label for="fCuenta" id="rCuenta">Hace esto y es para</label>
+          <textarea id="fCuenta" rows="1" maxlength="900" required aria-describedby="eCuenta"></textarea>
+        </p>
+        <p class="error" id="eCuenta" role="alert"></p>
+        <p class="renglon">
+          <label for="fNombre" data-en="My name is">Me llamo</label>
+          <input id="fNombre" type="text" maxlength="80" autocomplete="name" />
+        </p>
+        <div class="contacto__enviar">
+          <button type="submit" class="enviar" data-en="Send by WhatsApp">Enviar por WhatsApp</button>
+          <p><button type="button" class="enlace" id="porCorreo" data-en="I’d rather use email">Prefiero por correo</button></p>
+          <p class="contacto__nota" data-en="It opens in your WhatsApp or your email, ready to send. Nothing is stored here.">Se abre en tu WhatsApp o en tu correo, listo para enviar. Aquí no se guarda nada.</p>
+        </div>
+      </form>
+      <p class="contacto__datos"><a href="mailto:sencisoballesta@gmail.com">sencisoballesta@gmail.com</a><a href="tel:+573162801718">+57 316 280 1718</a><a href="https://www.instagram.com/by_kn0x/" target="_blank" rel="noopener">@by_kn0x</a><span>Bogotá, Colombia</span></p>
+    </footer>
+  </main>
+
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <div class="menu-panel" id="menuPanel">
+      <nav aria-label="Main navigation">
+        <ol class="menu-panel__list">
+          <li class="menu-panel__item"><a class="menu-panel__link" href="index.html#main"><span class="line"><span><span data-en="Home">Inicio</span></span></span></a></li>
+          <li class="menu-panel__item"><a class="menu-panel__link" href="trabajos.html"><span class="line"><span><span data-en="Work">Proyectos</span></span></span></a></li>
+          <li class="menu-panel__item"><a class="menu-panel__link" href="contacto.html"><span class="line"><span><span data-en="Contact">Contacto</span></span></span></a></li>
+        </ol>
+      </nav>
+      <div class="menu-panel__contact">
+        <a href="https://www.instagram.com/by_kn0x/" target="_blank" rel="noopener">@by_kn0x</a>
+        <a href="mailto:sencisoballesta@gmail.com">sencisoballesta@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./lib/gsap.min.js"></script>
+  <script src="./knox.js"></script>
+  <script src="./sitio.js"></script>
+  <script src="./business.js"></script>
+  <script src="./acompanante.js"></script>
+</body>
+</html>

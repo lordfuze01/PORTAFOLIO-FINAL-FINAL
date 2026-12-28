@@ -34,127 +34,6 @@ em { font-style: italic; color: var(--accent); }
 /* Seleccion de texto en el acento: la marca aparece hasta al copiar. */
 ::selection { background: var(--accent); color: var(--bg); }
 
-/* Transicion suave (crossfade) al navegar entre paginas. Solo actua en
-   navegadores que la soportan; los demas navegan normal. */
-@view-transition { navigation: auto; }
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-}
-
-/* ---------- Contenedor / secciones ---------- */
-.page {
-  /* --m y --aire: sitio.css. Mismo margen izquierdo que el resto del sitio;
-     el 3.5rem es lo que ocupa la franja de arriba. */
-  padding: calc(3.5rem + var(--aire)) var(--m) var(--aire);
-}
-
-.page__title {
-  font-size: clamp(1.7rem, 3vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-}
-
-.page__lead {
-  margin-top: 1rem;
-  max-width: 44ch;
-  font-size: 1.1rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-/* ---------- Footer ---------- */
-.site-footer {
-  border-top: 1px solid var(--line);
-  padding: var(--aire) var(--m) var(--m);
-}
-.site-footer__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 3rem;
-  align-items: baseline;
-  justify-content: space-between;
-}
-.site-footer__marca { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.04em; }
-.site-footer a { color: var(--muted); text-decoration: none; transition: color 0.25s; }
-.site-footer a:hover { color: var(--fg); }
-.site-footer__contact { display: flex; flex-direction: column; gap: 0.4rem; text-align: right; }
-.site-footer__legal { margin-top: 2rem; font-size: 0.8rem; color: #A3968F; }
-
-/* ---------- Disponibilidad (punto + texto) ----------
-   El punto es inline: si el texto se parte en varias lineas, queda pegado
-   a la primera palabra en vez de flotar a la izquierda. */
-.status {
-  display: inline-block;
-  margin-top: 1.4rem;
-  color: var(--muted);
-}
-.status__dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-right: 0.55rem;
-  vertical-align: middle;
-  animation: pulso 2.4s ease-in-out infinite;
-}
-@keyframes pulso {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%      { opacity: 0.3; transform: scale(0.75); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .status__dot { animation: none; }
-}
-
-/* ---------- Contacto ---------- */
-.contact-list { list-style: none; margin-top: 2.5rem; }
-.contact-row {
-  border-top: 1px solid var(--line);
-  padding: clamp(1.3rem, 3.5vw, 2rem) 0;
-}
-.contact-row:last-child { border-bottom: 1px solid var(--line); }
-.contact-row a {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: baseline;
-  gap: 0.5rem var(--m);
-  text-decoration: none;
-  color: var(--fg);
-  transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-/* Mismo gesto del indice de trabajos: la fila se desliza y la etiqueta
-   toma el acento (antes solo se atenuaba el valor, que leia al reves). */
-.contact-row a:hover { padding-left: 1.4rem; }
-.contact-row a:hover .contact-row__label { color: var(--accent); }
-.contact-row__label {
-  color: var(--muted);
-}
-.contact-row__value {
-  font-size: clamp(1.4rem, 4vw, 2.6rem); /* 4vw: el correo cabe en su columna */
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-/* ---------- Utilidades ---------- */
-.text-lg { font-size: 1.06rem; color: var(--muted); }
-.mt-sm { margin-top: 0.8rem; }
-
-/* ---------- Responsive ---------- */
-@media (max-width: 820px) {
-  .site-footer__contact { text-align: left; }
-}
-
-@media (max-width: 640px) {
-  /* Contacto: etiqueta arriba y valor abajo (mas limpio en movil) */
-  .contact-row a {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
-  }
-  /* 6vw: el correo completo cabe en una linea desde 320px de ancho. */
-  .contact-row__value { font-size: clamp(1rem, 6vw, 2.2rem); max-width: 100%; overflow-wrap: anywhere; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
@@ -166,19 +45,41 @@ em { font-style: italic; color: var(--accent); }
 .ficha-pagina { overflow: hidden; }   /* la que baja es la ficha */
 
 /* Casilla de un proyecto que aun no tiene fotos (proyectos.js con
-   fotos: []): rayas del mismo taupe y "Coming soon". */
+   fotos: []): un taupe un punto mas claro y "Coming soon". */
 .mz-hueco {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  background: repeating-linear-gradient(45deg, #241E1B 0 12px, #2A231F 12px 24px);
+  background: #2A231F;
   color: var(--muted);
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 .vista__foto--hueco { aspect-ratio: 4 / 3; cursor: default; }
+
+/* LAS PESTAÑAS: los demas proyectos, siempre a mano, al lado del menu (ficha.js). Cada
+   una es del color de su proyecto. La que señalas se abre y muestra cual es. */
+.pestanas { position: fixed; z-index: 50; top: calc(1.4rem - 7px); right: calc(clamp(1.2rem, 3vw, 2rem) + 46px + 6px); display: flex; view-transition-name: pestanas; }
+.pestana { display: flex; align-items: center; justify-content: center; gap: 0.35rem; width: 46px; height: 38px; background: var(--hoja-ficha); color: var(--fg); font-size: 0.95rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; text-decoration: none; }
+.pestana[aria-current]::before { content: ''; width: 0.42rem; height: 0.42rem; background: currentColor; }
+.pestana:focus-visible { outline: 2px solid var(--fg); outline-offset: -5px; }
+.pestana__solapa { position: absolute; top: 100%; right: 0; width: 15rem; padding: 0 0.5rem 0.9rem; background: var(--hoja-ficha); font-size: 1.1rem; letter-spacing: -0.02em; line-height: 1.15; visibility: hidden; clip-path: inset(0 0 100%); transition: clip-path 0.4s var(--curva), visibility 0s 0.4s; }
+.pestana__solapa img { display: block; width: 100%; height: 8.6rem; margin-bottom: 0.75rem; object-fit: cover; }
+.pestana__solapa b { padding-left: 0.3rem; }
+.pestana:not([aria-current]):focus-visible .pestana__solapa { visibility: visible; clip-path: inset(0); transition: clip-path 0.4s var(--curva); }
+@media (hover: hover) { .pestana:not([aria-current]):hover .pestana__solapa { z-index: 1; visibility: visible; clip-path: inset(0); transition: clip-path 0.4s var(--curva); } }
+@media (prefers-reduced-motion: reduce) { .pestana .pestana__solapa { transition: none; } }
+
+/* El paso de un proyecto a otro: la misma cortina de Personal y Business (sitio.css). Las
+   pestañas se quedan quietas encima. */
+html[data-pasa]::view-transition-old(root), html[data-pasa]::view-transition-new(root) { mix-blend-mode: normal; }
+html[data-pasa]::view-transition-old(root) { animation: cortina-apaga 0.8s cubic-bezier(0.77, 0, 0.18, 1) both; }
+html[data-pasa="sigue"]::view-transition-new(root) { animation: cortina-derecha 0.8s cubic-bezier(0.77, 0, 0.18, 1) both; }
+html[data-pasa="antes"]::view-transition-new(root) { animation: cortina-izquierda 0.8s cubic-bezier(0.77, 0, 0.18, 1) both; }
+html[data-pasa]::view-transition-group(pestanas), html[data-pasa]::view-transition-new(pestanas) { animation: none; }
+html[data-pasa]::view-transition-old(pestanas) { display: none; }
 
 /* El boton del menu es una pestana del color del proyecto: se lee sobre lo que sea. */
 .menu-toggle[data-ficha]:not([aria-expanded="true"]) { background: var(--hoja-ficha); }
@@ -210,13 +111,13 @@ em { font-style: italic; color: var(--accent); }
   --quieto: #74304A;
   --line: rgba(102, 28, 51, 0.3);
 }
-[data-ficha="siicor"] {      /* manual de implementacion: azul noche y azul vivo */
-  --hoja-ficha: #131A50;
-  --pared: #0F69D9;
+[data-ficha="pretoria"] {    /* la interfaz: su vino tinto y su papel */
+  --hoja-ficha: #7A1D20;
+  --pared: #EDEFF2;
   --fg: #FFFFFF;
-  --cuerpo: #E6EBFA;
-  --suave: #C9D6F5;
-  --quieto: #A9B8E6;
+  --cuerpo: #F8E9E8;
+  --suave: #F0CFCD;
+  --quieto: #E3B4B1;
   --line: rgba(255, 255, 255, 0.28);
 }
 [data-ficha="mordiendo"] {   /* la foto: blanco y negro puros */
@@ -297,7 +198,7 @@ em { font-style: italic; color: var(--accent); }
 .paso__lista div { padding: 0.7rem 0; border-top: 1px solid var(--line); transition: border-color 0.35s ease; }
 .paso__lista dt { color: var(--fg); }
 .paso__lista dd { color: var(--suave); font-size: 0.95rem; line-height: 1.42; text-wrap: pretty; }
-.paso__nota { margin-top: 1.4rem; max-width: 46ch; font-size: 0.82rem; line-height: 1.45; color: var(--quieto); }
+.paso__nota { margin-top: 1.4rem; max-width: 46ch; font-size: 0.9rem; line-height: 1.45; color: var(--quieto); }
 @media (min-width: 650px) {
   .paso__lista--sigue dt, .paso__lista--sigue dd { color: var(--quieto); transition: color 0.35s ease; }
   .paso__lista--sigue .is-on { border-color: var(--fg); }
@@ -320,7 +221,9 @@ em { font-style: italic; color: var(--accent); }
   background: var(--pared);
   cursor: zoom-in;
 }
-.vista__foto img { display: block; width: 100%; height: auto; }
+.vista__foto :is(img, video) { display: block; width: 100%; height: auto; }
+.vista__foto--clip { cursor: pointer; }
+.vista__foto--clip video:focus-visible { outline: 3px solid var(--hoja-ficha); outline-offset: -6px; }
 /* Video del proyecto (proyectos.js -> video: link de YouTube o Vimeo).
    Ancho de la columna en 16:9, pero nunca mas alto que la pantalla. */
 .vista__video {
@@ -333,14 +236,14 @@ em { font-style: italic; color: var(--accent); }
 }
 .vista__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-/* Las laminas: cuadros hechos con texto (ficha.js -> LAMINAS), con los colores del
-   manual de SIICOR. Las medidas van por el ancho de la lamina. */
+/* Las laminas: cuadros hechos con texto (ficha.js -> LAMINAS), con los colores de
+   PretorIA. Las medidas van por el ancho de la lamina. */
 .lamina {
   --lam-papel: #FFFFFF;
-  --lam-tinta: #131A50;
-  --lam-acento: #0F69D9;
-  --lam-raya: rgba(19, 26, 80, 0.2);
-  --lam-eje: rgba(19, 26, 80, 0.4);
+  --lam-tinta: #14181F;
+  --lam-acento: #8F2326;
+  --lam-raya: rgba(20, 24, 31, 0.18);
+  --lam-eje: rgba(20, 24, 31, 0.4);
 }
 .lamina { container-type: inline-size; background: var(--lam-papel); color: var(--lam-tinta); }
 .lamina__cara { position: relative; min-height: max(100svh, 62.5cqi); padding: clamp(1.3rem, 5.5cqi, 3.4rem); display: grid; align-content: center; }
@@ -417,8 +320,8 @@ em { font-style: italic; color: var(--accent); }
 .ficha-pagina.con-cursor .vista__velo { cursor: none; }
 
 @media (max-width: 649px) {
-  /* La ficha se apila: cada texto con sus imagenes debajo, y un "Volver" fijo
-     abajo al centro. */
+  /* La ficha se apila: cada texto con sus imagenes debajo. Abajo, fijos y a la mano del
+     pulgar, "Volver" y las pestañas. */
   .vista { --margen: 1.1rem; background: var(--hoja-ficha); }
   .vista__panel, .vista__pared, .vista__indice { display: none; }
   .vista__barra { position: static; width: auto; justify-content: flex-start; }
@@ -436,19 +339,21 @@ em { font-style: italic; color: var(--accent); }
   .vista__volver,
   .vista__volver:focus-visible {
     position: fixed;
-    left: 50%;
+    left: var(--margen);
     bottom: 10px;
     z-index: 50;
     display: flex;
     align-items: center;
     min-height: 44px;
     padding: 0 1.1rem !important;
-    transform: translateX(-50%);
-    border-radius: 5px;
+    border-radius: 4px;
     background: var(--fg) !important;
     color: var(--hoja-ficha) !important;
     box-shadow: 0 0 0 1.5px var(--hoja-ficha);   /* para que no se pierda sobre una lamina del mismo color */
   }
+  .pestanas { top: auto; right: 1.1rem; bottom: 10px; overflow: hidden; border-radius: 4px; }
+  .pestana { width: 44px; height: 44px; }
+  .pestana__solapa { display: none; }
 }
 
 /* La pieza viva de Galopea (galopea.js): una hoja de papel que se queda quieta

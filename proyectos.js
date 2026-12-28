@@ -1,7 +1,7 @@
 // ==================================================================
 // PROYECTOS -- la informacion de cada proyecto vive AQUI, una sola vez.
-// La usan las franjas de la home y de trabajos.html (sitio.js) y la ficha de
-// cada proyecto (ficha.js, en las paginas trabajos-*.html).
+// La usan los proyectos de la home (home.js), la lista de trabajos.html (sitio.js) y la
+// ficha de cada proyecto (ficha.js, en las paginas trabajos-*.html).
 //
 // >>> PARA AGREGAR FOTOS a un proyecto: suma una linea en su lista
 //     "fotos", en el orden en que se deben ver:
@@ -42,7 +42,12 @@
 //                tachado, matriz, ciclo o pregunta (ver SIICOR).
 //       nota:    letra pequena, para creditos.
 //     Una foto de  fotos  que ya sale en un capitulo no se repite al comienzo.
-// >>> FOTO DE FONDO CLARO:  clara: true  y en las franjas no se oscurece.
+// >>> UN VIDEO CORTO en vez de una foto: agrega  clip: 'imagenes/video.mp4'  a la linea
+//     de la foto. La foto queda de portada; el video va sin sonido y se repite solo.
+// >>> LA TAPA: la foto que lo muestra en la home y en trabajos.html ( tapa ). Si no
+//     tiene, sale la primera de  fotos.  encuadre: que parte se ve ('50% 30%'). sombra:
+//     que tan oscura va detras del nombre (0 a 1).
+//     El año que sale al lado es el de la fila  Date  de la ficha.
 // ==================================================================
 window.PROYECTOS = [
   // ---------------- GRAPHIC ----------------
@@ -52,6 +57,8 @@ window.PROYECTOS = [
     portada: 1,
     categoria: 'grafico',
     nombre: 'Frontera',
+    tapa: 'imagenes/frontera-dia-1.jpg',
+    sombra: 0.54,
     tipo: 'Visual identity · Modular space',
     tipoEs: 'Identidad visual · Espacio modular',
     descripcion:
@@ -238,9 +245,100 @@ window.PROYECTOS = [
 
   // ---------------- STRATEGY ----------------
   {
-    // Las pantallas son del prototipo, con datos y nombre de ejemplo.
-    id: 'siicor',
+    // El buscador de tutelas de la Corte. Las capturas y los videos son del prototipo: los
+    // casos, las entidades, las cifras y la usuaria son inventados. Si se cambian, que
+    // sigan siendolo. Se hizo en equipo, dentro del mismo curso de SIICOR.
+    id: 'pretoria',
     portada: 3,
+    categoria: 'estrategia',
+    nombre: 'PretorIA',
+    tapa: 'imagenes/pretoria-tapa.jpg',
+    sombra: 0,
+    encuadre: '50% 50%',
+    tipo: 'Interface · Service design',
+    tipoEs: 'Interfaz · Diseño de servicios',
+    descripcion:
+      'PretorIA is the AI search engine for tutelas at the Constitutional Court of Colombia. ' +
+      'The redesign turns it into a tool to work a case from start to end: the statistics open, ' +
+      'each department shows its tutelas, and the useful ones are kept in folders the whole ' +
+      'office can follow. It is meant to speed up processes and ease the load on the judicial system.',
+    descripcionEs:
+      'PretorIA es el buscador de tutelas con IA de la Corte Constitucional de Colombia. El ' +
+      'rediseño lo vuelve una herramienta para trabajar un caso de principio a fin: las ' +
+      'estadísticas se abren, cada departamento muestra sus tutelas y las que sirven se guardan ' +
+      'en carpetas que todo el despacho puede seguir. Está pensado para agilizar procesos y ' +
+      'descongestionar el sistema judicial.',
+    ficha: [
+      ['Course', 'Design for justice, LabJusticia, Universidad de los Andes', 'Diseño para la justicia, LabJusticia, Universidad de los Andes'],
+      ['Date', '2026'],
+      ['Team', 'Diana Daza, Federico Toro, Silvia Reyes, Laura Rodríguez, Santiago Enciso'],
+      ['Tools', 'GitHub, VS Code, Figma'],
+      ['Final product', 'Working prototype', 'Prototipo funcional'],
+    ],
+    fotos: [
+      { src: 'imagenes/pretoria-inicio.jpg', ancho: 1800, alto: 1125, alt: 'PretorIA home: a greeting and a single search field', altEs: 'Inicio de PretorIA: un saludo y un solo campo de búsqueda' },
+    ],
+    proceso: [
+      {
+        titulo: 'Respect the habit', tituloEs: 'Respetar la costumbre',
+        texto: 'The Court works every day with these tools, so the redesign starts from what people already know by heart. Before drawing a screen, the team went to watch and interview those who use them.',
+        textoEs: 'En la Corte se trabaja todos los días con estas herramientas, así que el rediseño parte de lo que la gente ya se sabe de memoria. Antes de dibujar una pantalla, el equipo fue a observar y a entrevistar a quienes las usan.',
+        lamina: {
+          renglones: [
+            ['Muscle memory', 'Those who have used it for years are fond of it. Nothing disruptive.'],
+            ['Alerts', 'They want the home page to tell them what is due.'],
+            ['Small screens', 'Key sections look bad on them and tire the eyes.'],
+            ['Parallel tools', 'For fear of making a mistake, many work first in Word or Excel.'],
+          ],
+          renglonesEs: [
+            ['Memoria muscular', 'Quienes llevan años le tienen cariño. Nada disruptivo.'],
+            ['Alertas', 'Quieren que el inicio les diga qué se vence.'],
+            ['Pantallas pequeñas', 'Secciones clave se ven mal ahí y cansan la vista.'],
+            ['Herramientas paralelas', 'Por miedo al error, muchos trabajan primero en Word o en Excel.'],
+          ],
+        },
+      },
+      {
+        titulo: 'Statistics that open', tituloEs: 'Estadísticas que se abren',
+        texto: 'Every bar, point and slice is a door: tapping it opens exactly the cases it counts. The figure stops being decoration and becomes the shortest way to the file.',
+        textoEs: 'Cada barra, cada punto y cada porción es una puerta: al tocarla se abren justo los casos que cuenta. La cifra deja de ser un adorno y se vuelve el camino más corto al expediente.',
+        nota: 'It is a prototype: the cases, entities and figures are made up.',
+        notaEs: 'Es un prototipo: los casos, las entidades y las cifras son inventados.',
+        fotos: [
+          { src: 'imagenes/pretoria-graficas.jpg', clip: 'imagenes/pretoria-graficas.mp4', ancho: 1440, alto: 900, alt: 'Video: from the results to the statistics, chart by chart', altEs: 'Video: de los resultados a las estadísticas, gráfica por gráfica' },
+        ],
+      },
+      {
+        titulo: 'Each department, its tutelas', tituloEs: 'Cada departamento, sus tutelas',
+        texto: 'The map can be tapped too. Choosing a department shows how many cases there are, and one more click lists the tutelas of that place without losing the search.',
+        textoEs: 'El mapa también se toca. Al escoger un departamento se ve cuántos casos hay, y con otro clic salen las tutelas de ese lugar sin perder la búsqueda.',
+        fotos: [
+          { src: 'imagenes/pretoria-mapa.jpg', clip: 'imagenes/pretoria-mapa.mp4', ancho: 1440, alto: 900, alt: 'Video: tapping Antioquia on the map leaves 46 of 480 cases', altEs: 'Video: al tocar Antioquia en el mapa quedan 46 de 480 casos' },
+        ],
+      },
+      {
+        titulo: 'One folder per case', tituloEs: 'Una carpeta por caso',
+        texto: 'The tutelas that are useful for a case go into its folder, from the list or by dragging them. The same one can be in several, and each folder has the name that person gives it.',
+        textoEs: 'Las tutelas que sirven para un caso van a su carpeta, desde la lista o arrastrándolas. La misma puede estar en varias, y cada carpeta lleva el nombre que quiera quien la arma.',
+        fotos: [
+          { src: 'imagenes/pretoria-carpetas.jpg', clip: 'imagenes/pretoria-carpetas.mp4', ancho: 1440, alto: 900, alt: 'Video: a tutela is saved, put in a folder and dragged to another', altEs: 'Video: una tutela se guarda, se pone en una carpeta y se arrastra a otra' },
+        ],
+      },
+      {
+        titulo: 'For the whole office', tituloEs: 'Para todo el despacho',
+        texto: 'A folder is exported in one click, ready to share with the office. That way everyone works with the same information, and nobody searches twice for what a colleague already found.',
+        textoEs: 'Una carpeta se exporta con un clic, lista para compartirla con el despacho. Así todos trabajan con la misma información y nadie busca dos veces lo que otra persona ya encontró.',
+        fotos: [
+          { src: 'imagenes/pretoria-exportar.jpg', clip: 'imagenes/pretoria-exportar.mp4', ancho: 1440, alto: 900, alt: 'Video: the folder is opened and exported to Excel', altEs: 'Video: la carpeta se abre y se exporta a Excel' },
+          { src: 'imagenes/pretoria-expediente.jpg', ancho: 1800, alto: 1125, alt: 'A ruling open in a side panel, over the list of results', altEs: 'Un fallo abierto en un panel lateral, sobre la lista de resultados' },
+        ],
+      },
+    ],
+  },
+  {
+    // Guardado: no sale en el sitio (sin  portada ). Sus links viejos llevan a PretorIA
+    // (ficha.js). Las pantallas son del prototipo, con datos y nombre de ejemplo.
+    id: 'siicor',
     categoria: 'estrategia',
     nombre: 'SIICOR',
     tipo: 'Service design · Visual identity',
@@ -429,6 +527,9 @@ window.PROYECTOS = [
     portada: 2,
     categoria: 'audiovisual',
     nombre: 'Mordiendo el polvo',
+    tapa: 'imagenes/mordiendo-3.jpg',
+    encuadre: '50% 56%',
+    sombra: 0.48,
     tipo: 'Photography · Audiovisual',
     tipoEs: 'Fotografía · Audiovisual',
     descripcion:
@@ -447,8 +548,8 @@ window.PROYECTOS = [
       {
         titulo: 'Process',
         tituloEs: 'Proceso',
-        texto: 'Slow shutter photography. I move the camera so you can feel the speed in the photos.',
-        textoEs: 'Fotografía de slow shutter. Muevo la cámara para que se sienta la velocidad en las fotos.',
+        texto: 'Slow shutter photography: the camera moves with the bike, and the speed stays in the photo.',
+        textoEs: 'Fotografía de slow shutter: la cámara se mueve con la moto y la velocidad queda en la foto.',
         fotos: [
           { src: 'imagenes/mordiendo-1.jpg', ancho: 1800, alto: 2400, alt: 'Rider in mid-air against blurred trees, in black and white', altEs: 'Piloto en el aire frente a árboles barridos, en blanco y negro' },
           { src: 'imagenes/mordiendo-2.jpg', ancho: 1800, alto: 2400, alt: 'Rider landing a jump over the dust, in black and white', altEs: 'Piloto cayendo de un salto sobre el polvo, en blanco y negro' },
@@ -462,14 +563,14 @@ window.PROYECTOS = [
     id: 'i-dont-like-sand',
     portada: 4,
     categoria: 'audiovisual',
-    nombre: "I Don't Like Sand",
+    nombre: "I Don’t Like Sand",
     tipo: 'Short film',
     tipoEs: 'Corto audiovisual',
     descripcion:
-      "A short of about 20 seconds shot in Galaxy's Edge, at Disney's Hollywood Studios. " +
+      "A short of about 20 seconds shot in Galaxy’s Edge, at Disney’s Hollywood Studios. " +
       'It invites you back to the nostalgia of watching Star Wars.',
     descripcionEs:
-      "Un corto de unos 20 segundos grabado en Galaxy's Edge, en Disney's Hollywood Studios. " +
+      "Un corto de unos 20 segundos grabado en Galaxy’s Edge, en Disney’s Hollywood Studios. " +
       'Invita a la nostalgia de ver Star Wars.',
     ficha: [
       ['Date', 'Published September 2026', 'Publicado en septiembre de 2026'],

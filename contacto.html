@@ -2,56 +2,52 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- La transicion entre paginas. Va aqui y no en pagina.css: en celular, Chrome decide
+         antes de que cargue la hoja de estilos y la cancelaba. -->
+    <style>
+      @view-transition { navigation: auto; }
+      @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-es="Contacto · KNOX">Contact · KNOX</title>
-    <meta name="description" content="Let's talk: get in touch with BY KNOX (Santiago Enciso). Email, phone and Instagram for creative direction projects." />
+    <meta name="description" content="Contact BY KNOX, Santiago Enciso, in Bogotá: email, phone and Instagram." />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23211B18'/%3E%3Ctext x='32' y='47' font-family='Helvetica,Arial,sans-serif' font-size='42' font-weight='800' fill='%23EDE7E4' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
     <meta name="theme-color" content="#211B18" />
     <link rel="stylesheet" href="./pagina.css" />
     <link rel="stylesheet" href="./sitio.css" />
+    <script src="./barra.js"></script>
   </head>
   <body>
-    <nav class="barra" aria-label="Knox"><a href="index.html#main">Knox</a></nav>
+      <header class="barra">
+        <nav aria-label="Pages">
+          <a href="index.html#main">Personal</a>
+          <a href="business.html">Business</a>
+          <a href="trabajos.html"><span data-es="Proyectos">Work</span></a>
+          <a href="contacto.html" aria-current="page"><i class="barra__raya" aria-hidden="true"></i><span data-es="Contacto">Contact</span></a>
+        </nav>
+        <a class="barra__correo" href="mailto:sencisoballesta@gmail.com">sencisoballesta@gmail.com<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 86L86 14M28 14H86V72" /></svg></a>
+        <button type="button" class="idioma" id="idioma"></button>
+      </header>
     <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
       <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
-    <button type="button" class="idioma" id="idioma"></button>
-    <nav class="paginas" aria-label="Pages">
-      <a href="trabajos.html" data-es="Proyectos">Work</a>
-      <a href="contacto.html" aria-current="page" data-es="Contacto">Contact</a>
-    </nav>
 
-    <main class="page">
-      <h1 class="page__title" data-es="Contacto">Contact</h1>
-      <p class="page__lead" data-es="¿Tienes una idea cruda? La hacemos realidad, contigo en cada paso. Escríbeme por donde prefieras.">Got a raw idea? Let's make it real, with you at every step. Reach me wherever you like.</p>
-      <p class="status">
-        <span class="status__dot" aria-hidden="true"></span><span data-es="Disponible para proyectos, en Bogotá o remoto">Available for projects, in Bogotá or remote</span>
-      </p>
-
-      <ul class="contact-list">
-        <li class="contact-row">
-          <a href="mailto:sencisoballesta@gmail.com">
-            <span class="contact-row__label" data-es="Correo">Email</span>
-            <span class="contact-row__value">sencisoballesta@gmail.com</span>
-          </a>
-        </li>
-        <li class="contact-row">
-          <a href="tel:+573162801718">
-            <span class="contact-row__label" data-es="Celular">Phone</span>
-            <span class="contact-row__value">+57 316 280 1718</span>
-          </a>
-        </li>
-        <li class="contact-row">
-          <a href="https://www.instagram.com/by_kn0x/" target="_blank" rel="noopener">
-            <span class="contact-row__label">Instagram</span>
-            <span class="contact-row__value">@by_kn0x</span>
-          </a>
-        </li>
+    <main>
+      <header class="indice">
+        <h1 class="titulo" data-es="Contacto">Contact</h1>
+        <p data-es="Un proyecto, una pregunta o las ganas de hacer algo.">A project, a question or the urge to make something.</p>
+      </header>
+      <ul class="contactos">
+        <li><a href="mailto:sencisoballesta@gmail.com"><span data-es="Correo">Email</span><b>sencisoballesta@gmail.com</b></a></li>
+        <li><a href="tel:+573162801718"><span data-es="Celular">Phone</span><b>+57 316 280 1718</b></a></li>
+        <li><a href="https://www.instagram.com/by_kn0x/" target="_blank" rel="noopener"><span>Instagram</span><b>@by_kn0x</b></a></li>
+        <li><a href="business.html#hablemos"><span data-es="Para negocios">For businesses</span><b data-es="Cuéntale a Knox">Tell Knox</b></a></li>
       </ul>
     </main>
 
-    <footer class="site-footer">
-      <p class="site-footer__legal">© 2026 KNOX</p>
+    <footer class="pie">
+      <span>© 2026 KNOX</span>
+      <span>Bogotá, Colombia</span>
     </footer>
 
     <div class="menu-overlay" id="menuOverlay" hidden>

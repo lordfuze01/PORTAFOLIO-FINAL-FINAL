@@ -2,6 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- La transicion entre paginas. Va aqui y no en pagina.css: en celular, Chrome decide
+         antes de que cargue la hoja de estilos y la cancelaba. -->
+    <style>
+      @view-transition { navigation: auto; }
+      @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-es="Proyecto · KNOX">Project · KNOX</title>
     <meta name="description" content="Strategy projects by BY KNOX: service design and experience strategy." />
