@@ -5,6 +5,7 @@
 .assetsignore
 README.md
 wrangler.jsonc
+worker.js
 
 # Documentacion interna y contexto del agente: NO publicar (contienen
 # notas de trabajo, rutas locales y datos personales).
@@ -26,6 +27,7 @@ frontera-teardown.html
 
 # Basura del sistema y de herramientas (solo aplican al deploy manual).
 node_modules
+.wrangler
 *.log
 .DS_Store
 Thumbs.db

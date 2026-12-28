@@ -924,3 +924,8 @@ Pedidos del usuario y cómo quedaron:
 - `rumbo` es el proyecto al que ya se va. Sin él, oprimir la flecha varias veces seguidas contaba mal.
 - **El permiso de la transición entre páginas** (`@view-transition`) va escrito en cada HTML, antes del `viewport`. En
   `pagina.css` no sirve: en celular, Chrome decide antes de que cargue la hoja y la cancelaba con un error.
+- **Los videos pasan por `worker.js`.** Cloudflare entrega los archivos estáticos siempre enteros, aunque el navegador
+  pida una parte. Así, en Chrome los capítulos de PretorIA volvían al principio, y Safari puede no reproducir. Un `.mp4`
+  nuevo debe ir en `imagenes/` para que le aplique la regla (`run_worker_first` en `wrangler.jsonc`).
+- El servidor local de siempre no muestra eso. Para probar como Cloudflare: `npx wrangler dev`. Ahí las direcciones
+  pierden el `.html`, igual que en vivo.
