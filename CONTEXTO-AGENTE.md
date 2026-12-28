@@ -858,3 +858,9 @@ en Business.
 - Probado en WebKit: axe sin fallas de reglas en 13 vistas, contraste medido sobre píxeles,
   1440, 1280x620, 1024, 768, 844x390 y 390x664, ES y EN, movimiento reducido y la CSP real.
   Falta Chrome y un celular real.
+
+### Se quita Business (2026-12-27)
+- Pedido del usuario: la zona de negocios no es lo que hace. Se borraron `business.html/.css/.js`, `barra.js`,
+  el selector Personal / Business y lo que Knox hacía allá. La franja de arriba queda vacía.
+  Lo anterior de este archivo sobre Business es historia.
+- La franja de arriba dice solo Knox. Se saco el proyecto Unlock Your Wings (pedido del usuario).

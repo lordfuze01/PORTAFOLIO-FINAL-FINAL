@@ -8,9 +8,7 @@ web
 
 ## Users
 
-Dos audiencias con el mismo peso. Desde 2026-12 la home tiene un selector
-Personal / Business (pedido del usuario): Business es el menu de trabajos para
-empresas y negocios; los estudios y reclutadores siguen en Personal.
+Dos audiencias con el mismo peso. (La zona Business se quitó el 2026-12-27: no es lo que él hace.)
 
 - **Clientes potenciales** — marcas, emprendimientos o personas con una idea cruda que
   buscan a alguien que dirija el proyecto creativo y están decidiendo si contratarlo.

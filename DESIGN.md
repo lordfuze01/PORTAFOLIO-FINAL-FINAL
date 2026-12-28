@@ -457,7 +457,7 @@ fondo.
 
 ### Navigation
 
-- **Barra:** una sola en todo el sitio: idioma a la izquierda, Personal y Business al centro
+- **Barra:** una sola en todo el sitio: idioma a la izquierda, Knox al centro (vuelve a la home)
   y, desde 900px, Proyectos y Contacto a la derecha, siempre a la vista. La página actual va
   en Hueso Titular.
 - **Botón hamburguesa:** reemplaza esos dos enlaces por debajo de 900px, y en las fichas en

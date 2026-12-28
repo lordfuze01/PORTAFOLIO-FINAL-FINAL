@@ -1,12 +1,12 @@
 /* ====== LO QUE COMPARTEN TODAS LAS PAGINAS ======
-   1. Base, menu, franja Personal / Business y su transicion
+   1. Base, menu y franja de arriba
    2. Knox y sus gestos
    3. La escena del hilo (home)
    4. Proyectos en franjas
    5. Knox, el acompanante */
 
 /* Lo que comparten todas las paginas: el margen, los titulos, los enlaces,
-   la franja Personal / Business y el boton de idioma. */
+   la franja de arriba y el boton de idioma. */
 :root {
   --m: clamp(1.4rem, 3vw, 2.6rem);        /* el unico margen lateral */
   --aire: clamp(3.5rem, 9vh, 6rem);       /* aire entre secciones */
@@ -134,7 +134,7 @@
   body:not(.ficha-pagina) .menu-toggle { display: none; }
 }
 
-/* ---------- Franja Personal / Business ---------- */
+/* ---------- Franja de arriba ---------- */
 .barra {
   --tinta: #EDE7E4; --fondo: #211B18; --raya: rgba(237, 231, 228, 0.16);
   position: fixed; inset: 0 0 auto; z-index: 55; height: 3.5rem;
@@ -143,46 +143,17 @@
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 .barra a {
-  position: relative; display: flex; align-items: center;
-  color: var(--tinta); opacity: 0.6; text-decoration: none;
+  display: flex; align-items: center; color: var(--tinta); text-decoration: none;
   font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-  transition: opacity 0.25s ease;
 }
-.barra a::after {
-  content: ''; position: absolute; left: 0; right: 0.18em; bottom: -1px; height: 2px;
-  background: var(--tinta); transform: scaleX(0); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.barra a:hover, .barra a[aria-current] { opacity: 1; }
-.barra a:hover::after, .barra a[aria-current]::after { transform: scaleX(1); }
 .barra a:focus-visible { outline: 2px solid #788F98; outline-offset: -6px; }
 body:not(.ficha-pagina) .menu-toggle { top: calc((3.5rem - 38px) / 2); }
 body:not(.ficha-pagina) .menu-toggle .menu-toggle__icon span { background: #EDE7E4 !important; }
 
-/* ---------- Transicion Personal <-> Business ----------
-   La pagina nueva entra como una cortina en diagonal. BY KNOX esta en el
-   mismo sitio en las dos, asi que al pasar el borde las letras se invierten.
-   La franja se queda quieta y su raya se desliza de una palabra a la otra. */
+/* ---------- Entre paginas: lo de arriba se queda quieto ---------- */
 .barra { view-transition-name: barra; }
 .idioma { view-transition-name: idioma; }
 .barra ~ .menu-toggle, .menu-toggle { view-transition-name: menu; }
-.barra__raya { position: absolute; left: 0; right: 0.18em; bottom: -1px; height: 2px; background: var(--tinta); view-transition-name: raya; }
-.barra a[aria-current]::after { display: none; }
-html:active-view-transition-type(a-business, a-personal)::view-transition-group(raya) { animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.77, 0, 0.18, 1); }
-
-html:active-view-transition-type(a-business, a-personal)::view-transition-old(root),
-html:active-view-transition-type(a-business, a-personal)::view-transition-new(root) { mix-blend-mode: normal; }
-html:active-view-transition-type(a-business, a-personal)::view-transition-old(root) { animation: cortina-apaga 0.95s cubic-bezier(0.77, 0, 0.18, 1) both; }
-html:active-view-transition-type(a-business)::view-transition-new(root) { animation: cortina-derecha 0.95s cubic-bezier(0.77, 0, 0.18, 1) both; }
-html:active-view-transition-type(a-personal)::view-transition-new(root) { animation: cortina-izquierda 0.95s cubic-bezier(0.77, 0, 0.18, 1) both; }
-@keyframes cortina-apaga { to { filter: brightness(0.55); } }
-@keyframes cortina-derecha {
-  from { clip-path: polygon(115% 0, 135% 0, 135% 100%, 100% 100%); }
-  to   { clip-path: polygon(-15% 0, 135% 0, 135% 100%, -30% 100%); }
-}
-@keyframes cortina-izquierda {
-  from { clip-path: polygon(-35% 0, -15% 0, 0% 100%, -35% 100%); }
-  to   { clip-path: polygon(-35% 0, 115% 0, 130% 100%, -35% 100%); }
-}
 
 /* Knox (sitio.js). --tinta: cuerpo; --hueco: ojos y orejas. */
 .knox { display: block; width: 100%; height: auto; overflow: visible; }
@@ -218,9 +189,9 @@ html:active-view-transition-type(a-personal)::view-transition-new(root) { animat
 }
 
 /* "Mi cabeza no va en linea recta": la escena del hilo en Personal.
-   Es la misma linea de Business antes de ordenarse. Sin JS o con movimiento
+   Sin JS o con movimiento
    reducido queda quieta: titulo, el enredo dibujado y los pasos en lista. */
-.home:not([data-tema="claro"]) { --ash: #B1A6A0; }   /* el gris de Business: se lee mejor sobre taupe */
+.home:not([data-tema="claro"]) { --ash: #B1A6A0; }   /* este gris se lee mejor sobre taupe */
 .mente { position: relative; color: var(--bone); }
 .mente__escena { position: relative; overflow: hidden; padding: calc(3.5rem + var(--aire)) var(--m) var(--aire); }
 .mente__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

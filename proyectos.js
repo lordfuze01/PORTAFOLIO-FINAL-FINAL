@@ -438,23 +438,6 @@ window.PROYECTOS = [
       },
     ],
   },
-  {
-    // >>> PENDIENTE: tipo, descripcion, ficha y fotos reales.
-    id: 'unlock-your-wings',
-    portada: 4,
-    categoria: 'estrategia',
-    nombre: 'Unlock Your Wings',
-    tipo: 'Strategy',
-    tipoEs: 'Estrategia',
-    descripcion: 'Coming soon: more about this project.',
-    ficha: [
-      ['Date', 'Coming soon'],
-      ['Tools', 'Coming soon'],
-      ['Process', 'Coming soon'],
-      ['Final product', 'Coming soon'],
-    ],
-    fotos: [],
-  },
 
   // ---------------- AUDIOVISUAL ----------------
   {

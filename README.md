@@ -1,15 +1,13 @@
 # BY KNOX — Portafolio
 
 Sitio estático (HTML + CSS + JavaScript). Para verlo en tu máquina basta con
-abrir `index.html` con doble clic. La transición entre Personal y Business solo se ve con un
-servidor (`python3 -m http.server`).
+abrir `index.html` con doble clic.
 
 ## Estructura
 
 **Páginas**
 
-- `index.html` — Personal: intro, portada, manifiesto, el hilo, proyectos y dogma.
-- `business.html` (`business.css`, `business.js`) — la zona de negocios.
+- `index.html` — Home: intro, portada, manifiesto, el hilo, proyectos y dogma.
 - `trabajos.html` — los proyectos que se muestran (los que tienen `portada`).
 - `trabajos-grafico.html`, `trabajos-estrategia.html`, `trabajos-audiovisual.html` —
   la ficha de un proyecto (`ficha.js`), según el `#id` de la dirección. Sin `#id` llevan a
@@ -25,9 +23,8 @@ servidor (`python3 -m http.server`).
 **Código**
 
 - `sitio.css`, `sitio.js` — lo que comparten todas las páginas: menú, idioma, franjas y Knox.
-- `barra.js` — la transición entre Personal y Business (va en el `<head>`).
 - `pagina.css` — páginas internas y fichas.
-- `mente.js` — la escena del hilo en Personal.
+- `mente.js` — la escena del hilo.
 - `galopea.js` — el armado en 3D de Frontera; se carga solo al abrir su ficha.
 - `lib/` — librerías locales (GSAP, Lottie) y una fuente.
 - `_headers`, `wrangler.jsonc`, `.assetsignore` — configuración de Cloudflare.

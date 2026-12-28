@@ -17,7 +17,6 @@
     <!-- Si volvemos desde una subpagina (#main), marcamos ANTES de pintar nada
          para que la pantalla blanca del conejo no aparezca (evita el flash). -->
     <script>
-      if (location.hash === '#business') location.replace('business.html');
       if (location.hash === '#main') {
         document.documentElement.classList.add('skip-intro');
       }
@@ -446,9 +445,8 @@
         letter-spacing: 0.08em;
         margin: clamp(1rem, 3vh, 2rem) 0 0;
       }
-      /* El wordmark baja lo que ocupa la franja Personal / Business. */
-      /* Por alto, deja libre lo que ocupa el nombre: la foto empieza al 44%. Va igual en
-         business.css, para que BY KNOX coincida al cambiar de zona. */
+      /* El wordmark baja lo que ocupa la franja de arriba. */
+      /* Por alto, deja libre lo que ocupa el nombre: la foto empieza al 44%. */
       .home { --word-size: clamp(2.6rem, min(15vw, 53vh - 12.5rem), 14rem); }
       .hero__head { padding-top: 3.2rem; }
 
@@ -457,7 +455,6 @@
       .menu-toggle[aria-expanded="true"] .menu-toggle__icon span { background: #EDE7E4; }
     </style>
     <link rel="stylesheet" href="./sitio.css" />
-    <script src="./barra.js"></script>
   </head>
   <body>
     <!-- Knox, el acompanante (sitio.js). Va de primero para que la transicion
@@ -496,11 +493,8 @@
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
 
-      <!-- Franja Personal / Business (estilos en sitio.css). -->
-      <nav class="barra" aria-label="Personal / Business">
-        <a href="index.html#main" aria-current="page">Personal<i class="barra__raya" aria-hidden="true"></i></a>
-        <a href="business.html">Business</a>
-      </nav>
+      <!-- Franja de arriba: fondo del idioma, las paginas y el menu (sitio.css). -->
+      <nav class="barra" aria-label="Knox"><a href="index.html#main" aria-current="page">Knox</a></nav>
       <button type="button" class="idioma" id="idioma"></button>
       <nav class="paginas" aria-label="Pages">
         <a href="trabajos.html" data-es="Proyectos">Work</a>
@@ -603,9 +597,9 @@
         <ul class="franjas"></ul>
       </section>
 
-      <!-- DOGMA: la misma linea de Business. Arriba, la cita de Dune (Frank
+      <!-- DOGMA: arriba, la cita de Dune (Frank
            Herbert, 1965; la version en espanol es traduccion propia). Abajo, el
-           dogma de Knox, que es lo grande. El enlace lleva a Business. -->
+           dogma de Knox, que es lo grande. -->
       <section class="dogma" id="dogma" data-color="taupe" aria-label="Dogma">
         <div class="dogma__arriba">
           <figure>
@@ -615,7 +609,6 @@
         </div>
         <div class="dogma__abajo">
           <p class="dogma__lema" data-es="Las máquinas no piensan por nosotros, solo nos ayudan a llevar nuestras ideas a la realidad.">Machines don't think for us, they only help us bring our ideas to life.</p>
-          <a class="enlace" href="business.html" data-es="Mira en qué sí ayudan">See where they do help</a>
         </div>
       </section>
 
@@ -752,7 +745,7 @@
         // Altura REAL de la zona pegada (en px) -> robusto en movil aunque
         // la barra de direcciones cambie el alto del viewport.
         var vpH = heroSticky.clientHeight;
-        if (!vpH) return; // vista personal oculta (Business)
+        if (!vpH) return; // vista oculta
         var total = hero.offsetHeight - vpH;         // recorrido mientras esta "pegada"
         var top = hero.getBoundingClientRect().top;
         var scrolled = Math.min(Math.max(-top, 0), total);

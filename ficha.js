@@ -22,7 +22,7 @@
   var menu = document.getElementById('menuToggle');
   var cursorEl = document.getElementById('fichaCursor');
 
-  // "Volver" regresa a donde estabas (la home, Proyectos o Business), en el mismo punto.
+  // "Volver" regresa a donde estabas (la home o Proyectos), en el mismo punto.
   // Con un link compartido, o si ya pasaste a otro proyecto, va a Proyectos.
   var origen = document.referrer.split(/[?#]/)[0];
   var regresa = origen.indexOf(location.origin + '/') === 0 && !/\/trabajos-/.test(origen);

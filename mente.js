@@ -3,7 +3,7 @@
 //   sale la idea -> primeros acercamientos (vueltas que crecen) ->
 //   brainstorming (el enredo, con palabras) -> me distraigo (se va a una
 //   esquina y vuelve) -> se conecta (el hilo se tensa y las palabras quedan
-//   en fila: la misma linea recta de Business).
+//   en fila).
 (function () {
   var sec = document.getElementById('mente');
   if (!sec || !window.knox) return;

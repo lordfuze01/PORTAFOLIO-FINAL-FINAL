@@ -250,8 +250,8 @@ document.querySelectorAll('[data-knox]').forEach(function (el) { el.appendChild(
 //  - Rebota como en un trampolin y la linea se hunde con el.
 //  - Tocarlo lo hace saltar. Con el mouse se agarra y se lanza: rebota en las
 //    lineas de verdad y vuelve solo a su puesto.
-//  - Si cambias de pagina, el salto sigue en la otra (ver barra.js).
-//  - En el hilo de Personal y en la linea de Business le entrega el puesto al
+//  - Si cambias de pagina, el salto sigue en la otra.
+//  - En el hilo le entrega el puesto al
 //    Knox de esa escena ("relevo"), asi que siempre se ve uno solo.
 // Con movimiento reducido no salta: aparece sentado en cada sitio.
 document.addEventListener('DOMContentLoaded', function () {
@@ -274,7 +274,6 @@ document.addEventListener('DOMContentLoaded', function () {
   // suplente: solo si no hay otra a la vista.
   var TAUPE = '#211B18', ARENA = '#EDE7E4';
   var REPISAS = [
-    // Personal
     { en: '#cover', fija: '#hero', canto: ['fondo'] },
     { en: '.hero__sticky', borde: 'abajo', lado: 'izq', fija: '#hero' },
     { en: '.intro__title', letras: true, llama: 0.62, tam: 0.75 },
@@ -284,34 +283,19 @@ document.addEventListener('DOMContentLoaded', function () {
     { en: '.franjas li', borde: 'abajo', raya: 'Bottom', tam: 0.75 },
     { en: '.dogma__abajo', canto: [TAUPE, ARENA], tam: 1.6, celu: 1.3, mira: [-14, -9] },
     { en: '.cierre__cta', raya: 'Top', gesto: 'feliz' },
-    // Business
-    { en: '#tirador', relevo: '#linea' },
-    { en: '.escena', canto: [TAUPE, ARENA], dentro: 14, solo: 'celu', tam: 0.75 },
-    { en: '.escena', canto: [TAUPE, ARENA], dentro: 14, solo: 'ancho', suplente: true, tam: 0.75 },
-    { en: '.auto__lista', raya: 'Top', tam: 0.75 },
-    { en: '.auto__lista button', borde: 'abajo', raya: 'Bottom', tam: 0.75, gesto: 'curioso' },
-    { en: '.demo-pagar .eventos', raya: 'Top', solo: 'celu', tam: 0.75 },
-    { en: '.escena', borde: 'abajo', canto: [ARENA, TAUPE], dentro: 14, solo: 'celu', tam: 0.75 },
-    { en: '.prueba__cabeza', raya: 'Top', tam: 0.75 },
-    { en: '.pieza__cuadro', dentro: 14, tam: 0.75 },
-    { en: '.pieza--foto .pieza__cuadro', borde: 'abajo', dentro: 14, tam: 0.75 },
-    { en: '.adelante__hago', raya: 'Top', tam: 0.75 },
-    { en: '.hilo', borde: 'medio', canto: [ARENA, TAUPE], solo: 'ancho' },
-    { en: '.hilo li.ia', canto: [ARENA, TAUPE], solo: 'celu' },
-    { en: '.contacto__cta', raya: 'Top', gesto: 'feliz' }
   ];
-  // Donde el fondo es arena fijo (Business y el dogma). El resto es taupe, menos
+  // Donde el fondo es arena fijo (el dogma). El resto es taupe, menos
   // la home, que cambia de color con el scroll (data-tema).
-  var CLARAS = '.claro, .dogma__abajo';
+  var CLARAS = '.dogma__abajo';
   // Sobre estas fotos usa la tinta que mas se lea.
-  var FOTOS = '#cover img, .pieza--foto img';
+  var FOTOS = '#cover img';
 
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var home = document.getElementById('home');
   var RAZON = 483 / 489; // alto / ancho del dibujo
 
   // ---- El cuerpo: dos copias, una por tinta. La linea que lo cruza decide que
-  // parte se ve de cada una (positivo y negativo, como en Business). ----
+  // parte se ve de cada una (positivo y negativo). ----
   function hacer(tinta) {
     var copia = document.createElement('div'), cuerpo = document.createElement('div');
     copia.className = 'companero__copia';
@@ -333,7 +317,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var fase = 'fuera'; // fuera, posa (en la intro), quieto, agacha, vuela, toca, cava, agarrado, libre, relevo
   var meta = null, quiere = null;
   var x = 0, y = 0, rx = 0, ry = 0, vx = 0, vy = 0, w = 0, h = 0;
-  var t = 0, T = 1, giro = 0, inclina = 0, ang = 0, ang0 = 0, esc = 1, esc0 = 1, sy = 1, hundido = 0;
+  var t = 0, T = 1, giro = 0, inclina = 0, ang = 0, ang0 = 0, esc = 1, esc0 = 1, sy = 1;
   var big = 0, vBig = 0, animo = 0;   // bigotes, y hacia donde los lleva el gesto
   var lado = 0, ladea = 0;            // se inclina, con los pies en la linea
   var pirueta = false, marea = false; // lo que va a celebrar o a sufrir al caer
@@ -608,10 +592,6 @@ document.addEventListener('DOMContentLoaded', function () {
     tensar(meta);
     arrancar();
   }
-  // En la linea de Business no se para encima: flota, medio cuerpo a cada lado.
-  function calado() {
-    return meta.relevo === '#linea' && window.lineaViva ? Math.max(0, puesto(meta).y - window.lineaViva.y()) : 0;
-  }
   function despegar() {
     var p = ventana(), aire = fase === 'vuela', mismo = quiere === meta, ancho = w * esc;
     if (cuerda.l) cuerda.v = -260;
@@ -622,12 +602,11 @@ document.addEventListener('DOMContentLoaded', function () {
     else if (p.y - h > H) { p.y = H + h; p.x = a.x + limitar(p.x - a.x, -2 * w, 2 * w); }           // o por abajo
     rx = p.x - a.x;
     ry = p.y - a.y;
-    hundido = calado();
 
     var s = salto || {}, tope = Math.min(p.y, a.y) - barra - h * 0.7;
     var sube = s.alto || w * (0.6 + Math.random() * 0.35) + Math.abs(rx) * 0.1;
     if (!s.alto || !mismo) sube = Math.max(p.y - h * 0.8 < barra ? 6 : 26, Math.min(sube, tope));
-    var baja = -(ry + hundido);
+    var baja = -ry;
     trayecto(cae ? 0 : aire && baja > 40 ? vy : -Math.sqrt(2 * G * (Math.max(0, -baja) + sube)));
     var hacia = Math.abs(rx) > 4 ? (rx < 0 ? 1 : -1) : Math.random() < 0.5 ? 1 : -1;
     giro = s.vuelta || (!mismo && T > 0.78) ? 360 * hacia : 0;
@@ -643,7 +622,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Sale con esa velocidad y cae justo en la repisa.
   function trayecto(sale) {
     vy = sale;
-    T = Math.max(0.05, (-vy + Math.sqrt(Math.max(0, vy * vy - 2 * G * (ry + hundido)))) / G);
+    T = Math.max(0.05, (-vy + Math.sqrt(Math.max(0, vy * vy - 2 * G * ry))) / G);
     vx = -rx / T;
     t = 0;
     ang0 = ang % 360;
@@ -657,10 +636,9 @@ document.addEventListener('DOMContentLoaded', function () {
     esc = esc0 = 1;
     tapa = false;
     if (!suelto) rx = vx = 0;
-    if (hundido <= 5) { hundido = 0; ry = 0; }
+    ry = 0;
     vBig += vy * 0.5;
     tensar(meta);
-    if (meta.relevo === '#linea' && window.lineaViva) window.lineaViva.golpe(vy / VMAX);
   }
   function sentar() {
     fase = 'quieto';
@@ -702,26 +680,18 @@ document.addEventListener('DOMContentLoaded', function () {
       ang = ang0 + (giro - ang0) * suave(k) + (giro ? 0 : inclina * Math.sin(Math.PI * k));
       esc = esc0 + (1 - esc0) * k;
       forma = 1 + Math.min(0.14, Math.abs(vy) / 8000);
-      if (vy > 0 && ry >= -hundido) tocar();
+      if (vy > 0 && ry >= 0) tocar();
     } else if (fase === 'toca') {
       ang *= Math.exp(-dt * 20);
-      if (hundido) { // flota en la linea
-        vy += (-90 * ry - 6.5 * vy) * dt;
-        ry += vy * dt;
-        forma = 1 - limitar(vy / 7000, -0.1, 0.14);
-        if (ry < -hundido && vy < 0) botar();
-        else if (Math.abs(ry) < 0.4 && Math.abs(vy) < 7) sentar();
-      } else {
-        vy += (-K * ry - C * vy) * dt;
-        ry += vy * dt;
-        rx += vx * dt;
-        forma = 1 - Math.min(0.32, ry / h * 1.5);
-        if (ry <= 0 && vy < 0) {
-          ry = 0;
-          if (!suelto && quiere && quiere !== meta) despegar(); // sigue de largo con el rebote
-          else if (vy > -75 && Math.abs(vx) < 60) sentar();
-          else botar();
-        }
+      vy += (-K * ry - C * vy) * dt;
+      ry += vy * dt;
+      rx += vx * dt;
+      forma = 1 - Math.min(0.32, ry / h * 1.5);
+      if (ry <= 0 && vy < 0) {
+        ry = 0;
+        if (!suelto && quiere && quiere !== meta) despegar(); // sigue de largo con el rebote
+        else if (vy > -75 && Math.abs(vx) < 60) sentar();
+        else botar();
       }
     } else if (fase === 'cava') { // se esconde detras de la linea, saca las orejas, luego los ojos y sale
       k = t < 0.24 ? 1.04 * Math.pow(t / 0.24, 2) : t < 0.8 ? 1.04 : t < 1 ? 1.04 - 0.44 * suave((t - 0.8) / 0.2)
@@ -759,7 +729,7 @@ document.addEventListener('DOMContentLoaded', function () {
     inclina = (inclina > 0 ? -1 : 1) * Math.min(7, -vy / 60);
   }
   function brincar() { // sale desde donde este, sin agacharse
-    trayecto(-Math.sqrt(2 * G * (Math.max(0, ry + hundido) + salto.alto)));
+    trayecto(-Math.sqrt(2 * G * (Math.max(0, ry) + salto.alto)));
     giro = salto.vuelta ? (ang0 < 0 ? -360 : 360) : 0;
     if (giro) pirueta = true;
     inclina = Math.random() < 0.5 ? 8 : -8;
@@ -788,7 +758,6 @@ document.addEventListener('DOMContentLoaded', function () {
     meta = l;
     rx = x - puesto(l).x;
     ry = 0;
-    hundido = 0;
     vx *= 0.72;
     if (Math.abs(vx) < 60) vx = 0;
     tocar();
@@ -803,10 +772,6 @@ document.addEventListener('DOMContentLoaded', function () {
     prendida = li && { a: r.top, b: r.bottom, tinta: li.querySelector('.franja--foto') || base() === 'oscura' ? 'clara' : 'oscura' };
   }
   function tintaEn(px, py) {
-    var c = window.cortina; // la transicion entre paginas: del lado viejo, la tinta vieja
-    if (c && !c.nueva(px, py)) return c.linea === null ? c.tinta || 'clara' : py < c.linea ? 'oscura' : 'clara';
-    var l = window.lineaViva, fin = l && l.fin();
-    if (l && py < fin) return py < l.y() ? 'oscura' : 'clara';
     var tinta = base(), d = py + scrollY;
     zonas.forEach(function (z) { if (px >= z.l && px < z.r && d >= z.t && d < z.b) tinta = z.tinta; });
     if (prendida && py >= prendida.a && py < prendida.b) tinta = prendida.tinta;
@@ -815,9 +780,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function frontera(px, a, b) { // la linea que lo cruza entre a y b
     var cortes = [];
     zonas.forEach(function (z) { cortes.push(z.t - scrollY, z.b - scrollY); });
-    if (window.lineaViva) cortes.push(window.lineaViva.y(), window.lineaViva.fin());
     if (prendida) cortes.push(prendida.a, prendida.b);
-    if (window.cortina && window.cortina.linea !== null) cortes.push(window.cortina.linea);
     return cortes.find(function (c) { return c > a && c < b && tintaEn(px, c - 1) !== tintaEn(px, c + 1); });
   }
   function ver(c, desde, hasta) { // la parte del cuerpo que se ve de esa copia
@@ -841,17 +804,17 @@ document.addEventListener('DOMContentLoaded', function () {
       k.izq.forEach(function (b) { b.setAttribute('transform', 'rotate(' + (-big).toFixed(1) + ' 216 490)'); });
     });
 
-    var tam = h * esc * sy, cima = y - tam, arriba, abajo, corte, enFoto = telon === null && !window.cortina && tintaFoto(x, y - tam / 2);
+    var tam = h * esc * sy, cima = y - tam, arriba, abajo, corte, enFoto = telon === null && tintaFoto(x, y - tam / 2);
     if (telon !== null) { arriba = 'oscura'; abajo = 'clara'; corte = telon; }
     else if (enFoto) arriba = abajo = enFoto;
-    else if (/vuela|agarrado|libre|toca/.test(fase) && (hundido || prendida || fase !== 'toca') || (meta && meta.relevo === '#linea')) {
+    else if (/vuela|agarrado|libre|toca/.test(fase) && (prendida || fase !== 'toca')) {
       arriba = tintaEn(x, cima + 1);
       abajo = tintaEn(x, y - 1);
       corte = arriba === abajo ? undefined : frontera(x, cima, y);
       if (corte === undefined) abajo = arriba;
     } else arriba = abajo = tintaEn(x, y - ry - 4);
     if (arriba === abajo) {
-      if (window.cortina || partido) cambio = null; // la linea ya lo pinto al cruzarlo
+      if (partido) cambio = null; // la linea ya lo pinto al cruzarlo
       else if (tintaAhora && tintaAhora !== arriba) cambio = { de: tintaAhora, p: 0 };
       partido = false;
       tintaAhora = arriba;
@@ -1085,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (fase === 'quieto' && meta.el === cta && !quieto) { salto = { alto: h * 0.6 }; quiere = meta; agachar(); }
     }
     // Le pasas el cursor por encima y te sonrie.
-    if (/quieto|relevo/.test(fase) && e.target.closest('.companero, .mente__knox, #tirador') && !caja.dataset.gesto) gesto('feliz', 1300);
+    if (/quieto|relevo/.test(fase) && e.target.closest('.companero, .mente__knox') && !caja.dataset.gesto) gesto('feliz', 1300);
   });
   document.addEventListener('focusin', function (e) {
     if (!e.target.matches(':focus-visible')) return;
@@ -1136,9 +1099,9 @@ document.addEventListener('DOMContentLoaded', function () {
   function irse() {
     if (fase === 'fuera') return;
     tomar();
-    var p = ventana(), va = p.y > barra && p.y - h < H, l = window.lineaViva;
+    var p = ventana(), va = p.y > barra && p.y - h < H;
     try {
-      if (va) sessionStorage.setItem('knox', JSON.stringify({ x: p.x, y: p.y, w: w * esc, tinta: tintaAhora, linea: l && l.fin() > barra ? l.y() : null, t: Date.now() }));
+      if (va) sessionStorage.setItem('knox', JSON.stringify({ x: p.x, y: p.y, w: w * esc, tinta: tintaAhora, t: Date.now() }));
       else sessionStorage.removeItem('knox');
     } catch (e) {}
   }
@@ -1203,12 +1166,10 @@ document.addEventListener('DOMContentLoaded', function () {
     },
     llegar: llegar,
     gesto: gesto, // para que cualquier parte de la pagina le cambie la cara
-    // business.js: agarraron la linea antes de que terminara de caer.
-    aqui: function () { if (meta && meta.relevo === '#linea' && fase !== 'relevo') { quiere = meta; suelto = false; sentar(); } },
     estado: function () { return { fase: fase, en: meta && meta.en, borde: meta && meta.borde, x: x, y: y, w: w, ry: ry, tinta: tintaAhora, duerme: duerme, gesto: caja.dataset.gesto || '', repisas: repisas }; }
   };
 
-  relevos(quieto ? '#linea' : null);
+  relevos(null);
   var intro = document.getElementById('launch');
   if (intro && getComputedStyle(intro).display !== 'none') return; // lo llama la intro
   var previo = rastro();

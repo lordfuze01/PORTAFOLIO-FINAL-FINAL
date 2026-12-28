@@ -44,7 +44,7 @@ em { font-style: italic; color: var(--accent); }
 /* ---------- Contenedor / secciones ---------- */
 .page {
   /* --m y --aire: sitio.css. Mismo margen izquierdo que el resto del sitio;
-     el 3.5rem es lo que ocupa la franja Personal / Business. */
+     el 3.5rem es lo que ocupa la franja de arriba. */
   padding: calc(3.5rem + var(--aire)) var(--m) var(--aire);
 }
 
