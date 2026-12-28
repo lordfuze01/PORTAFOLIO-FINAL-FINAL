@@ -121,7 +121,7 @@ verdad.
   la carpeta vecina `PORTAFOLIO-originales`:
   no se versionan ni se publican.
 - **Behance** como archivo completo y verificable del trabajo.
-- Proyectos completos: **Frontera** y **SIICOR**. Con sus fotos y su proceso: **Mordiendo el polvo** (Feb 2025 — Actualidad · Fotografía ·
+- Proyectos completos: **Frontera** y **SIICOR**. Con sus fotos y su proceso: **Mordiendo el polvo** (mayo de 2025 · Fotografía ·
   Lightroom · Baja obturación). **I Don't Like Sand** se muestra con su video y
   sus datos reales.
 

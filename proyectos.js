@@ -432,19 +432,16 @@ window.PROYECTOS = [
     tipo: 'Photography · Audiovisual',
     tipoEs: 'Fotografía · Audiovisual',
     descripcion:
-      'A photographic and graphic collection about motorsport in the region. ' +
-      'Cohesive, dynamic visual pieces.',
+      'A small motocross series, shot in one day in May 2025.',
     descripcionEs:
-      'Colección fotográfica y gráfica sobre el deporte automotor de la región. ' +
-      'Piezas visuales coherentes y dinámicas.',
+      'Pequeña serie de motocross, hecha en un día de mayo de 2025.',
     ficha: [
-      ['Date', 'Feb 2025 — Present', 'Feb 2025 — Actualidad'],
+      ['Date', 'May 2025', 'Mayo de 2025'],
       ['Tools', 'Photography · Lightroom · Slow shutter', 'Fotografía · Lightroom · Baja obturación'],
       ['Final product', 'A small photo series', 'Una pequeña serie de fotos'],
     ],
     fotos: [
       { src: 'foto-portada.jpg', ancho: 2560, alto: 1707, alt: 'Mordiendo el polvo collection' },
-      { src: 'imagenes/mordiendo-6.jpg', ancho: 1800, alto: 1800, alt: 'Rider in mid-air in front of the trees, dust below', altEs: 'Piloto en el aire frente a los árboles, con el polvo abajo' },
     ],
     proceso: [
       {
@@ -457,7 +454,6 @@ window.PROYECTOS = [
           { src: 'imagenes/mordiendo-2.jpg', ancho: 1800, alto: 2400, alt: 'Rider landing a jump over the dust, in black and white', altEs: 'Piloto cayendo de un salto sobre el polvo, en blanco y negro' },
           { src: 'imagenes/mordiendo-3.jpg', ancho: 1800, alto: 1800, alt: 'Side view of the bike in the air over a green blur', altEs: 'La moto de lado, en el aire, sobre un barrido verde' },
           { src: 'imagenes/mordiendo-4.jpg', ancho: 1800, alto: 1800, alt: 'Front of the red bike riding on dirt', altEs: 'Frente de la moto roja rodando sobre la tierra' },
-          { src: 'imagenes/mordiendo-5.jpg', ancho: 1421, alto: 1422, alt: 'Close-up of the bike in the air, front wheel up', altEs: 'Detalle de la moto en el aire, con la rueda delantera arriba' },
         ],
       },
     ],
