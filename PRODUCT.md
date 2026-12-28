@@ -122,8 +122,8 @@ verdad.
   no se versionan ni se publican.
 - **Behance** como archivo completo y verificable del trabajo.
 - Proyectos completos: **Frontera** y **SIICOR**. En curso, con datos reales: **Mordiendo el polvo** (Feb 2025 — Actualidad · Fotografía ·
-  Lightroom · Baja obturación). **I Don't Like Sand** está guardado con su video, sin
-  mostrarse; falta la información.
+  Lightroom · Baja obturación). **I Don't Like Sand** se muestra con su video y
+  sus datos reales.
 
 **Pendiente — no rellenar por cuenta propia:**
 

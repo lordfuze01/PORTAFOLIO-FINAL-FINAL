@@ -448,17 +448,23 @@ window.PROYECTOS = [
     ],
   },
   {
-    // >>> PENDIENTE: tipo, descripcion, ficha y fotos reales.
     id: 'i-dont-like-sand',
+    portada: 4,
     categoria: 'audiovisual',
     nombre: "I Don't Like Sand",
-    tipo: 'Audiovisual',
-    descripcion: 'Coming soon: more about this project.',
+    tipo: 'Short film',
+    tipoEs: 'Corto audiovisual',
+    descripcion:
+      "A short of about 20 seconds shot in Galaxy's Edge, at Disney's Hollywood Studios. " +
+      'It invites you back to the nostalgia of watching Star Wars.',
+    descripcionEs:
+      "Un corto de unos 20 segundos grabado en Galaxy's Edge, en Disney's Hollywood Studios. " +
+      'Invita a la nostalgia de ver Star Wars.',
     ficha: [
-      ['Date', 'Coming soon'],
-      ['Tools', 'Coming soon'],
-      ['Process', 'Coming soon'],
-      ['Final product', 'Coming soon'],
+      ['Date', 'Published September 2026', 'Publicado en septiembre de 2026'],
+      ['Team', 'Solo project: shooting, editing and color', 'Proyecto individual: grabación, edición y color'],
+      ['Tools', 'Sony a6400, DaVinci Resolve'],
+      ['Audio', 'Star Wars: Episode II, Attack of the Clones', 'Star Wars: Episodio II, El ataque de los clones'],
     ],
     video: 'https://www.youtube.com/embed/adVgbqGQa_o',
     fotos: [],
