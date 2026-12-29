@@ -238,8 +238,7 @@ ejemplo de lo que no.
 
 ## Typography
 
-**Familia:** 'Helvetica Neue', Helvetica, Arial, sans-serif — una sola para todo el sitio. (Special Elite aparece un
-instante en la intro del conejo y en ningún otro lado.)
+**Familia:** 'Helvetica Neue', Helvetica, Arial, sans-serif — una sola para todo el sitio, también en la intro.
 
 **Character:** un tamaño por nivel. Lo grande va en 700–800, apretado y con interlineado cerca de 1; lo demás, en 400 y
 al mismo tamaño. Cuando un titular vive en una escena de pantalla completa, su tamaño depende también del alto (`vh`).

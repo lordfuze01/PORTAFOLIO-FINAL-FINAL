@@ -981,3 +981,5 @@ renders.
   Eevee con Cycles; esto es otra cosa: muestra que solo cambian los renders.
 - **Balcón** se rehízo y se puede usar. La ruta que muestra existe: Plaza de la Trinidad, Torre del Reloj, Plaza de la Aduana.
 - En celular, los dos vecinos van en una tira abajo; el botón flotante que había tapaba el texto.
+- **Intro:** el usuario pidió quitar la frase "this loading screen doesn't serve any functional purpose…"; quedan el conejo
+  (con su palabra KNOX) y el contador. Salieron también su fuente (Special Elite) y su filtro.

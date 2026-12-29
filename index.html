@@ -100,39 +100,6 @@
         will-change: contents, opacity;
       }
 
-      /* Nota "sucia" bajo el conejo: el chiste de la pantalla de carga.
-         Special Elite (maquina de escribir gastada, lib/special-elite.woff2)
-         + un filtro SVG que le come los bordes a la tinta. >>> El TEXTO se
-         edita en el HTML, dentro de .launch__note. */
-      @font-face {
-        font-family: 'Special Elite';
-        src: url('./lib/special-elite.woff2') format('woff2');
-        font-display: block;
-      }
-      .launch__note {
-        position: fixed;
-        left: 50%;
-        bottom: clamp(1.6rem, 6vh, 3.2rem);
-        transform: translateX(-50%) rotate(-1.2deg);
-        width: min(92vw, 36rem);
-        z-index: 2;
-        text-align: center;
-        color: var(--fg);
-        font-family: 'Special Elite', 'Courier New', monospace;
-        font-size: clamp(0.9rem, 1.6vw, 1.15rem);
-        line-height: 1.45;
-        letter-spacing: 0.01em;
-        text-transform: lowercase;
-        filter: url(#tintaSucia);
-        opacity: 0;
-      }
-      .launch__note small {
-        display: block;
-        margin-top: 0.35rem;
-        font-size: 0.82em;
-        opacity: 0.6;
-      }
-
       .launch__bunny {
         width: var(--bunny-size);
         height: var(--bunny-size);
@@ -254,22 +221,6 @@
     <div id="launch" class="launch">
       <div id="loader" class="launch__loader">0%</div>
       <div id="bunny" class="launch__bunny"></div>
-      <!-- >>> EDITA AQUI la nota de abajo del conejo. -->
-      <p id="launchNote" class="launch__note">
-        this loading screen doesn't serve any functional purpose.
-        it just looks neat.
-        <small>ft. knox</small>
-      </p>
-      <!-- Filtro de "tinta sucia" para la nota: rompe y mancha los bordes. -->
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <filter id="tintaSucia" x="-5%" y="-20%" width="110%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="ruido" />
-          <feDisplacementMap in="SourceGraphic" in2="ruido" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="corrida" />
-          <feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="1" seed="3" result="grano" />
-          <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.1" result="huecos" />
-          <feComposite in="corrida" in2="huecos" operator="in" />
-        </filter>
-      </svg>
     </div>
 
     <!-- Pagina principal (oculta hasta que termine la animacion) -->
@@ -647,12 +598,6 @@
 
         // Estado inicial: pequeno e invisible.
         gsap.set(bunny, { scale: 0.7, opacity: 0 });
-        // La nota de abajo entra temblando un poco, como impresa a golpes,
-        // y se va con el conejo.
-        var nota = document.getElementById('launchNote');
-        if (nota) {
-          gsap.fromTo(nota, { opacity: 0, y: 8 }, { opacity: 0.85, y: 0, duration: 0.5, delay: 0.25, ease: 'steps(4)' });
-        }
 
         var tl = gsap.timeline({
           // El contador sigue el progreso de la animacion: 0% al inicio, 100% al final.
@@ -662,8 +607,8 @@
           onComplete: function () {
             loader.textContent = '100%';
             if (window.companero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { entrarConLinea(); return; }
-            // El contador y la nota se desvanecen junto con el conejo.
-            gsap.to([loader, nota], { opacity: 0, duration: 0.5, ease: 'power2.in', delay: 0.35 });
+            // El contador se desvanece junto con el conejo.
+            gsap.to(loader, { opacity: 0, duration: 0.5, ease: 'power2.in', delay: 0.35 });
             // El conejo se desvanece...
             gsap.to(bunny, {
               scale: 0.7,
@@ -693,8 +638,8 @@
         // 1) ZOOM al aparecer: crece de inmediato con un rebote suave.
         tl.to(bunny, { opacity: 1, scale: 1.3, duration: 0.7, ease: 'back.out(2)' })
           // 2) Se mantiene grande mientras PARPADEA.
-          //    (1.5s: tiempo justo para leer la nota de abajo.)
-          .to(bunny, { scale: 1.3, duration: 1.5 })
+          //    (1.2s: lo que falta para que termine de parpadear.)
+          .to(bunny, { scale: 1.3, duration: 1.2 })
           // 3) Despues del parpadeo se hace CHIQUITO: del tamaño del acompanante.
           .to(bunny, { scale: medidaKnox().escala, duration: 0.5, ease: 'power2.inOut' });
       }

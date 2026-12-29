@@ -40,7 +40,7 @@ servidor (`python3 -m http.server`).
 - `barra.js` — la transición entre Personal y Business (va en el `<head>`).
 - `pagina.css` — páginas internas y fichas.
 - `galopea.js` — el armado en 3D de Frontera; se carga solo al abrir su ficha.
-- `lib/` — librerías locales (GSAP, Lottie) y una fuente.
+- `lib/` — librerías locales (GSAP, Lottie).
 - `_headers`, `wrangler.jsonc`, `.assetsignore` — configuración de Cloudflare.
 - `worker.js` — entrega los videos por partes; el resto del sitio no pasa por ahí.
 
