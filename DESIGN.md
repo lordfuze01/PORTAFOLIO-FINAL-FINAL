@@ -212,8 +212,7 @@ la razón por la que funciona. Test: si en una captura de pantalla el acento se 
 "un color del sitio" y no como "un detalle que resalta", se rompió la regla.
 
 **La regla del blanco único.** #FFFFFF solo existe en la pantalla del conejo. En el resto del sitio el blanco es Hueso
-Titular o Arena de Lectura. No cuenta lo que es de otro mundo: la paleta propia de un proyecto en su ficha y las apps
-de muestra.
+Titular o Arena de Lectura. No cuentan las apps de muestra, que son de otro mundo.
 
 **La regla de la línea clara.** Las hairlines no son grises neutros: son el color del
 texto bajado en opacidad. Al agregar una línea nueva, derivarla de la tinta de esa sección, no de
@@ -232,9 +231,10 @@ de un cambio. Pizarra Señal y el blanco puro nunca son un capítulo.
 claro de lo que queda debajo del nombre pasa 3:1 (4.5:1 si la letra es chica). En el dial, cada proyecto trae el suyo
 (`sombra` en `proyectos.js`).
 
-**La regla de los mundos ajenos.** Dos cosas traen sus propios colores: la ficha de cada proyecto, sacados de sus
-piezas y no inventados, y las dos apps de muestra de Business. "Balcón" sale de la foto de Cartagena; la otra es fea a
-propósito, porque es el ejemplo de lo que no.
+**La regla de los dos colores.** Todo va en taupe y arena; los demás colores los ponen las imágenes. Un proyecto no trae
+paleta propia: su color es su foto (antes cada ficha tenía la suya y eran demasiados). Lo único con colores propios son
+las dos apps de muestra de Business. "Balcón" los saca de la foto de Cartagena; la otra es fea a propósito, porque es el
+ejemplo de lo que no.
 
 ## Typography
 
@@ -347,9 +347,8 @@ los pasos de una idea.
 
 - **Carácter:** la unidad base del sitio. Antes de construir una tarjeta, preguntar si puede ser una fila.
 - **Forma:** sin radio ni fondo, una hairline arriba y otra abajo.
-- **Proyectos** (`.franja`): número, nombre y año al mismo tamaño, y el tipo debajo en gris. La que señalas se abre y
-  muestra su foto a todo el ancho; las demás se apagan a 0.35. Sin cursor (celular), cada foto se abre al llegar a ella y
-  se queda abierta: la página no cambia de alto mientras se baja.
+- **Proyectos** (`.fila`): nombre y tipo. La que señalas se voltea (taupe con letra arena) y su foto llena la pared. En
+  celular cada una lleva su foto encima.
 - **Contacto** (`.contactos`): qué es, en gris, y el dato en grande. Al señalarla se llena de arena.
 - **Cierre** (`.cierre__cta`): la misma fila en escala CTA. Dice "Me interesa" y lleva a Business.
 
@@ -357,14 +356,16 @@ los pasos de una idea.
 
 En la home, los proyectos pasan uno por uno (referencia: quynh.moe). Número a la izquierda, nombre sobre la foto y año a
 la derecha, todo en una misma fila que se invierte donde cruza la foto. A la izquierda, una regla marca en cuál vas. En
-celular la foto va vertical y número y año quedan debajo. Con movimiento reducido van uno debajo del otro. Al señalarla,
+celular la foto va vertical y número y año quedan debajo. Salen los cuatro primeros; si hay más, arriba a la derecha dice
+"Ver los 7" y lleva a Proyectos. Con movimiento reducido van uno debajo del otro. Al señalarla,
 la foto se acerca; no se aclara, porque se perdería el nombre.
 
 ### Navigation
 
 - **Barra:** igual en todas las páginas. A la izquierda Personal, Business, Proyectos y Contacto, con el cuadrito en la
   actual; a la derecha, el correo y el idioma. Toma el color de lo que tenga debajo.
-- **Por debajo de 900px** quedan Personal, Business, el idioma y el botón del menú. En las fichas, solo el botón.
+- **Por debajo de 900px** quedan Personal, Business, el idioma y el botón del menú. En Proyectos y sus fichas queda "Proyectos", que
+  devuelve a la lista, y al lado en cuál vas ("2/4").
 - **Panel lateral:** entra desde la derecha, siempre taupe. Los enlaces son filas grandes. Cierra con ✕, Escape o clic
   fuera, y mientras está abierto no se llega a lo de atrás.
 - **Contacto:** los datos van en un solo sitio por página.
@@ -384,7 +385,14 @@ guarda nada. Si falta algo, el error va debajo de su renglón y Knox se pone bra
 ### Muestras de app
 
 El teléfono compara dos versiones de la misma app inventada. Adentro todo se mide por su ancho (`cqi`). No lleva nota que
-lo explique: se entiende solo.
+lo explique: se entiende solo. La fea es la que sale cuando nadie la dirige. La buena es **Balcón**:
+
+- **Una cosa manda.** La hora va en el cielo de la foto, metida detrás de los techos. Es la misma foto dos veces, y la de
+  adelante solo deja ver los techos (`imagenes/ojo/balcones-techos.png`).
+- **Dos colores,** sacados de la foto: vinotinto `#4B0A14` y crema `#FFF5E6`.
+- **Una acción por pantalla.** "Cómo llegar" abre la ruta en la misma hoja, que crece hacia arriba. "Avísame para salir"
+  contesta en el mismo botón.
+- **Se usa de verdad** cuando la prueba termina. La línea se arrastra desde cualquier parte; un toque sin mover es para la app.
 
 ### Video por capítulos
 
@@ -392,41 +400,41 @@ PretorIA va en un solo video con cuatro capítulos al lado. El que suena tiene l
 Arena Apagada. Tocar uno salta ahí. Siempre hay botón de pausa, y con movimiento reducido no arranca solo. Se muestra en
 formato de computador, también en celular.
 
-### Ficha de proyecto (componente firma)
+### El marco de Proyectos (componente firma)
 
-Se lee por capítulos y tiene dos lados que no se confunden. A la izquierda (5/14), una hoja con todo el texto; a la
-derecha (9/14), la pared con lo que ese texto cuenta, pegado al borde: fotos, video, el armado en 3D o una lámina. Entre
-la hoja y las fotos, y entre foto y foto, va la misma junta.
+La lista y las fichas son una sola pantalla que nunca cambia de forma. Arriba, el menú del sitio. A la izquierda (5/14),
+la **hoja** en arena, con lo que se lee. A la derecha (9/14), la **pared** en taupe, con lo que se ve, pegada al borde. De
+un proyecto a otro solo cambia el contenido. Todo sale de `proyectos.js` y lo mueve `ficha.js`.
 
-Arena y taupe son la paleta de base; cada proyecto con identidad propia la cambia por la suya (`[data-ficha]` en
-`pagina.css`): Frontera en rosa `#E8BFB9` y vino `#661C33`; PretorIA en su vino tinto `#7A1D20` con pared `#EDEFF2`;
-Ni un ladrillo en arena cálida `#F1DCC2` y terracota `#5A1D0C`; Mordiendo el polvo en `#0A0A0A` y `#E9E9E9`. El texto siempre a 4.5:1 o más sobre su hoja.
+- **La lista.** Los nombres en la hoja y, en la pared, la foto del que se señala. Con más de seis proyectos las filas se
+  aprietan y sale un filtro por tipo que dice cuántos hay de cada uno; al volver de una ficha sigue como estaba.
+- **La ficha.** Va por capítulos. El texto se queda quieto mientras pasan sus imágenes, y si la lista tiene una fila por
+  foto se enciende la de la foto que se está viendo. Solo el nombre y los títulos de capítulo van en negrita. El cursor
+  es una etiqueta: "Ampliar" sobre una foto y "Cerrar" cuando está grande.
+- **La tira.** Abajo en la hoja, siempre en el mismo sitio: los capítulos y los dos vecinos, con su nombre y nunca solo
+  con una flecha. En celular quedan los vecinos. También sirven ← y →, y Esc vuelve a la lista.
+- **El paso.** Los nombres viajan de su puesto viejo al nuevo y la pared cambia detrás. Los nombres se mueven con
+  `animate()` y no con `view-transition-name`: Safari los escondía a mitad de camino.
+- **La puerta.** El final de una ficha ya es el comienzo de la otra: su nombre y su foto, volteados. Al tocarla, la foto
+  sube a su lugar.
 
-El texto se queda quieto mientras pasan sus imágenes, y si la lista tiene una fila por foto se enciende la de la foto que
-se está viendo. Solo el nombre y los títulos de capítulo van en negrita. "Volver" arriba a la izquierda; abajo, el índice.
-El cursor es una etiqueta: "Ampliar" sobre una foto y "Cerrar" cuando está grande. Termina en la puerta del siguiente
-proyecto. En <650px va apilada, con "Volver" y el que sigue fijos abajo. Todo sale de `proyectos.js` y
-`ficha.js`.
+### 3D Live Visualizer en Business (`#lugar`)
 
-### El canto (componente firma)
+El plano escoge el ambiente y la tira debajo de la foto, los renders: mañana, tarde o noche. El plano está a escala, en
+metros, y cada ambiente es un botón que se voltea. La tira es igual a la barra de la app y queda en su mismo puesto: al
+entrar, la foto se vuelve 3D con el mismo ambiente y la misma luz. Desde ahí el plano lleva a cada ambiente y muestra
+dónde está la persona y hacia dónde mira.
 
-Los demás proyectos, siempre a mano mientras se lee una ficha, como el índice cortado de una agenda. Una columna de
-3,25rem en el borde derecho, afuera de las fotos: arriba el botón del menú y debajo una pestaña por proyecto, con su
-**nombre** en vertical y su color. La abierta se funde con la pared y lleva el cuadrito. Con el cursor o el teclado sale una
-solapa con la foto, el nombre y el tipo. La hoja nueva se abre desde la pestaña que se tocó. También sirven ← y →.
+### La app (`recorrido/`)
 
-En celular no hay columna: abajo van "Volver" y el nombre del proyecto que sigue, de 44px.
-
-### La puerta
-
-El final de una ficha ya es el comienzo de la otra: su nombre en el sitio y el tamaño del título, y su foto en la pared, con su
-paleta. Al tocarla, la hoja sube y la foto viaja a su lugar. Cuando está a la vista, el botón de abajo en celular se esconde.
-
-### El plano (Business, `#lugar`)
-
-El plano del inmueble es el control. Está a escala, en metros, y cada ambiente es un botón: el escogido va en negativo y
-cambia la foto de la derecha. Con el recorrido abierto, el mismo plano lleva a cada ambiente y muestra dónde está la
-persona y hacia dónde mira. Los muros se dibujan al llegar.
+- **Nada tapa la vista.** Todo vive en una sola barra abajo, con palabras y no con íconos: a dónde ir, con qué luz y qué
+  más ver. En celular son dos filas.
+- **Lo escogido se voltea,** igual que en el resto del sitio.
+- **Las medidas se pintan en el piso,** donde son. El plano sale de la barra, encima de su botón.
+- **Un aro** muestra a dónde se va a caminar antes de hacer clic, y se queda ahí hasta llegar.
+- **Una luz nueva** se trae la primera vez que se pide: su botón se va llenando y la vista cambia fundida. Después es
+  inmediata.
+- **La app no sabe nada del inmueble.** Lo que cambia de uno a otro está en `recorrido/inmueble/`.
 
 ## Do's and Don'ts
 

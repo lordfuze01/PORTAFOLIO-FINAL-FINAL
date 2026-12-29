@@ -960,3 +960,24 @@ Pedidos del usuario y cómo quedaron:
   sección completa en una pantalla desde 1280×800. Probado en WebKit de 320 a 1920px. Falta un celular real y un lector
   de pantalla.
 - Para probar en local, un servidor sin caché: con `python -m http.server`, WebKit sirve el JS viejo.
+
+### Dos colores, la lista que crece y 3D Live Visualizer (2026-12-28)
+Pedidos del usuario: menos colores en Proyectos y que sea fácil de navegar, con libertad creativa; pensar en más de cuatro
+proyectos; quitar la frase de Herbert de Business (en la home se queda); mejorar la app que se muestra; y que el proyecto
+inmobiliario se llame simplemente **3D Live Visualizer**, con la idea de que la app y el código ya están y solo cambian los
+renders.
+- **Proyectos:** un solo marco para la lista y las fichas, en arena y taupe (DESIGN.md, "El marco de Proyectos"). Se fueron
+  el canto, las solapas y la paleta de cada proyecto. Referencias: Exo Ape, Éliot Besson, Kononenko, NN/g.
+- **Más de cuatro:** la home corta en cuatro y muestra "Ver los N" (`TOPE`, en `home.js`); la lista se aprieta y saca filtro
+  desde siete (`MUCHOS`, en `ficha.js`). Probado con 12 proyectos inventados.
+- **Los nombres que viajan** van con `animate()`. Con `view-transition-name`, Safari los escondía a mitad de camino.
+- **La app** (`recorrido/`) se rehízo: una barra abajo, medidas en el piso, aro de destino y tres luces. Lo que cambia de un
+  inmueble a otro está en `recorrido/inmueble/`. Direcciones: `?luz=manana|noche`, `#bano`, `#closet`, `?plano=afuera`.
+  `window.recorrido` da `sala`, `luz`, `yo`, `ruta`, `irSala()` y `cambiarLuz()`; de ahí lee el plano de Business.
+- **Los EXR los abren dos ayudantes** (`luz.js`, workers): al cambiar de luz, caminar no se traba. `EXRLoader.js` importa
+  `three.core.js` para que el ayudante no cargue todo Three.js. La CSP los deja pasar (probado con `wrangler dev`).
+- **Las fotos por luz** son `imagenes/cuarto-<foto>[-manana|-noche][-m].jpg`. Business las pide cuando alguien se acerca.
+- **Mañana y noche** salen de `scripts/web_luz.sh <hora>`, en el proyecto original. El usuario había descartado comparar
+  Eevee con Cycles; esto es otra cosa: muestra que solo cambian los renders.
+- **Balcón** se rehízo y se puede usar. La ruta que muestra existe: Plaza de la Trinidad, Torre del Reloj, Plaza de la Aduana.
+- En celular, los dos vecinos van en una tira abajo; el botón flotante que había tapaba el texto.

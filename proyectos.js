@@ -1,7 +1,7 @@
 // ==================================================================
 // PROYECTOS -- la informacion de cada proyecto vive AQUI, una sola vez.
-// La usan los proyectos de la home (home.js), la lista de trabajos.html (sitio.js) y la
-// ficha de cada proyecto (ficha.js, en las paginas trabajos-*.html).
+// La usan los proyectos de la home (home.js) y la lista y las fichas de Proyectos (ficha.js,
+// en trabajos.html y las paginas trabajos-*.html).
 //
 // >>> PARA AGREGAR FOTOS a un proyecto: suma una linea en su lista
 //     "fotos", en el orden en que se deben ver:
@@ -11,7 +11,11 @@
 // >>> PARA AGREGAR UN PROYECTO: copia uno de los bloques { ... } y
 //     cambia los datos. "categoria" decide en que pagina se abre
 //     ('grafico', 'estrategia' o 'audiovisual') e "id" es el nombre que
-//     sale en la direccion (trabajos-grafico.html#cuarto).
+//     sale en la direccion (trabajos-grafico.html#3d-live-visualizer).
+//     No hay que tocar nada mas: la home muestra los cuatro primeros y un enlace para ver
+//     todos; en Proyectos, cuando son mas de seis, la lista se aprieta y sale un filtro.
+// >>> "grupo" es en que filtro sale: 'espacio', 'interfaz' o 'video'. Para uno nuevo se
+//     agrega su nombre en GRUPOS (ficha.js).
 // >>> Un dato que aun no existe se escribe 'Coming soon' (sale en gris).
 // >>> PROYECTO SIN FOTOS TODAVIA: deja  fotos: []  y en su ficha sale
 //     una casilla rayada "Coming soon".
@@ -48,7 +52,7 @@
 //     tiene, sale la primera de  fotos.  encuadre: que parte se ve ('50% 30%'). sombra:
 //     que tan oscura va detras del nombre (0 a 1).
 // >>> UN RECORRIDO EN 3D:  recorrido: { enlace, titulo, boton, alt }  (y sus Es). Sale de
-//     primero en la ficha, sobre la  tapa  (ver El cuarto y la carpeta recorrido/).
+//     primero en la ficha, sobre la  tapa  (ver 3D Live Visualizer y la carpeta recorrido/).
 //     El año que sale al lado es el de la fila  Date  de la ficha.
 // ==================================================================
 window.PROYECTOS = [
@@ -248,9 +252,9 @@ window.PROYECTOS = [
 
   {
     // Los cuadros del muro son de Hirohiko Araki: el credito va siempre. El 3D esta en recorrido/.
-    // La muestra es el cuarto de recorrido/. Antes se llamaba "El cuarto" (#cuarto).
     // El inmueble de la muestra vive en recorrido/inmueble/: la app es la misma para cualquier
-    // otro, y se cambia esa carpeta (ver README).
+    // otro, y se cambia esa carpeta (ver README). Los enlaces viejos (#cuarto, #ni-un-ladrillo)
+    // siguen sirviendo (ANTES, en ficha.js).
     id: '3d-live-visualizer',
     portada: 2,
     categoria: 'grafico',
@@ -259,10 +263,10 @@ window.PROYECTOS = [
     tapa: 'imagenes/cuarto-ventanal.jpg',
     encuadre: '50% 50%',
     sombra: 0.4,
-    tipo: 'App for real-estate companies · Interactive 3D',
+    tipo: 'App for real estate companies · Interactive 3D',
     tipoEs: 'App para inmobiliarias · 3D interactivo',
     descripcion:
-      'An app for real-estate companies to show their properties. Buyers walk through the place in ' +
+      'An app for real estate companies to show their properties. Buyers walk through the place in ' +
       'the browser, look out of the window and check the measurements, even before it is built. The ' +
       'app and the code are already there: to show another property, only the renders change.',
     descripcionEs:
@@ -289,7 +293,7 @@ window.PROYECTOS = [
         titulo: 'Only the renders change', tituloEs: 'Solo cambian los renders',
         texto: 'The same room at three times of the day. The app does not know: it opens the renders it finds in the property’s folder. Another light, another finish or another property go in the same way.',
         textoEs: 'El mismo cuarto a tres horas del día. La app no se entera: abre los renders que encuentra en la carpeta del inmueble. Otra luz, otros acabados u otro inmueble entran igual.',
-        lista: [['Afternoon', 'The light it was designed for'], ['Morning', 'Clean light, lamps off'], ['Night', 'Lamps on and the city lit']],
+        lista: [['Sunset', 'The light it was designed for'], ['Morning', 'Clean light, lamps off'], ['Night', 'Lamps on and the city lit']],
         listaEs: [['Tarde', 'La luz con la que se pensó'], ['Mañana', 'Luz limpia y lámparas apagadas'], ['Noche', 'Lámparas prendidas y la ciudad encendida']],
         fotos: [
           { src: 'imagenes/cuarto-ventanal.jpg', ancho: 2000, alto: 1250, alt: 'The bedroom at sunset', altEs: 'El cuarto al atardecer' },
@@ -604,7 +608,7 @@ window.PROYECTOS = [
 
   // ---------------- AUDIOVISUAL ----------------
   {
-    // Guardado desde el 2026-12-28: su puesto lo tomo El cuarto. Para volver a mostrarlo,
+    // Guardado desde el 2026-12-28: su puesto lo tomo 3D Live Visualizer. Para volver a mostrarlo,
     // ponle  portada.
     id: 'mordiendo',
     grupo: 'espacio',

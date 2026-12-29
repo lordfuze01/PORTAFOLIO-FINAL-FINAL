@@ -71,7 +71,8 @@
 
     <!-- 1. AUDITAR UNA APP, con la prueba de cinco segundos (business.js). "Balcón" es una
          app inventada para esta pagina; la foto es de Knox. Primero sale como la entregaria
-         una IA y despues dice de primero lo que la persona necesita. -->
+         una IA y despues dice de primero lo que la persona necesita. La silueta de los
+         techos (balcones-techos.png) sale de la misma foto: si cambia la foto, cambia ella. -->
     <section class="app claro" id="app" aria-labelledby="tituloApp">
       <div class="prueba" id="cinco" data-paso="inicio">
         <div class="prueba__texto">
@@ -98,7 +99,7 @@
             </div>
             <div data-ver="resultado" hidden>
               <h3 id="cincoVeredicto" tabindex="-1"></h3>
-              <p data-en="The first screen works: the time was there, lost among everything else. The second one says it first. Drag the line to compare them.">La primera pantalla funciona: la hora estaba ahí, perdida entre todo lo demás. La segunda la dice de primero. Arrastra la línea para compararlas.</p>
+              <p data-en="On the first one the time was there, lost among everything else. This one says it first and takes you there. Tap it, it works, or drag the line to compare them.">En la primera la hora estaba, perdida entre todo lo demás. Esta la dice de primero y te lleva hasta allá. Tócala, que funciona, o arrastra la línea para compararlas.</p>
               <button type="button" class="enlace" id="cincoOtra" data-en="Do it again">Hacerla otra vez</button>
             </div>
           </div>
@@ -106,15 +107,31 @@
 
         <figure class="telefono">
           <div class="telefono__pantalla">
-            <div class="balcon">
-              <div class="balcon__foto"><img src="./imagenes/ojo/balcones.jpg" width="900" height="1049" alt="" loading="lazy" decoding="async" /></div>
+            <!-- La buena: la hora va en el cielo, detras de los techos, y es lo primero. Un toque abre la
+                 ruta. Se usa de verdad (business.js), pero solo cuando la prueba termina. -->
+            <div class="balcon" id="balcon" data-vista="hoy" inert>
+              <div class="cielo">
+                <img class="cielo__foto" src="./imagenes/ojo/balcones.jpg" width="900" height="1049" alt="" loading="lazy" decoding="async" />
+                <p class="cielo__letra"><span data-en="Leaves in 42 minutes">Sale en 42 minutos</span><b>4:30</b></p>
+                <img class="cielo__techos" src="./imagenes/ojo/balcones.jpg" width="900" height="1049" alt="" loading="lazy" decoding="async" />
+              </div>
               <p class="balcon__barra"><span>3:48</span><b>Balcón</b></p>
-              <div class="balcon__hoja">
-                <p class="balcon__cuando" data-en="Leaves in 42 minutes">Sale en 42 minutos</p>
-                <p class="balcon__hora">4:30</p>
-                <p class="balcon__donde" data-en="At Plaza de la Aduana, by the statue">En la Plaza de la Aduana, junto a la estatua</p>
-                <p class="balcon__boton"><span data-en="How to get there">Cómo llegar</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg></p>
-                <p class="balcon__luego" data-en="Tomorrow, 9 a.m., Bazurto market">Mañana, 9 a. m., mercado de Bazurto</p>
+              <div class="balcon__hoja balcon__hoja--ruta" data-hoja="ruta" inert>
+                <button type="button" class="balcon__cerrar" id="balconCerrar" aria-label="Cerrar la ruta" data-label-en="Close the route"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20L80 80M80 20L20 80" /></svg></button>
+                <p class="balcon__lugar" data-en="Head out at 4:15">Sal a las 4:15</p>
+                <p data-en="It’s a 12-minute walk">Son 12 minutos a pie</p>
+                <ol class="balcon__pasos">
+                  <li><b>Plaza de la Trinidad</b><span data-en="You are here">Estás aquí</span></li>
+                  <li><b>Torre del Reloj</b><span data-en="Go through the arch">Pasa por el arco</span></li>
+                  <li><b>Plaza de la Aduana</b><span data-en="By the statue">Junto a la estatua</span></li>
+                </ol>
+                <button type="button" class="balcon__boton" id="balconAviso"><span data-en="Tell me when to leave">Avísame para salir</span><span hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 54L38 80L88 24" /></svg><span data-en="We’ll tell you at 4:15">Te avisamos a las 4:15</span></span></button>
+              </div>
+              <div class="balcon__hoja" data-hoja="hoy">
+                <p class="balcon__lugar">Plaza de la Aduana</p>
+                <p data-en="By the statue, 12 minutes away">Junto a la estatua, a 12 minutos</p>
+                <button type="button" class="balcon__boton" id="balconIr" data-en="How to get there">Cómo llegar</button>
+                <p class="balcon__luego" data-en="Tomorrow at 9:00, Bazurto market">Mañana a las 9:00, mercado de Bazurto</p>
               </div>
             </div>
             <!-- La de la IA: todo del mismo tamaño y nada de primero. Es a proposito. -->
@@ -141,7 +158,13 @@
               <p class="generica__menu"><i>🏠</i><i>🔍</i><i>➕</i><i>💜</i><i>👤</i></p>
             </div>
             <!-- La portada de la app: lo que se ve antes de abrirla. -->
-            <div class="tapa"><img src="./imagenes/ojo/balcones.jpg" width="900" height="1049" alt="Balcones de colores en Cartagena" data-alt-en="Colourful balconies in Cartagena" loading="lazy" decoding="async" /><p><b>Balcón</b><span data-en="Walks around Cartagena">Caminatas por Cartagena</span></p></div>
+            <div class="tapa" id="tapa">
+              <div class="cielo">
+                <img class="cielo__foto" src="./imagenes/ojo/balcones.jpg" width="900" height="1049" alt="Balcones de colores en Cartagena" data-alt-en="Colourful balconies in Cartagena" loading="lazy" decoding="async" />
+                <p class="cielo__letra"><span data-en="Walks around Cartagena">Caminatas por Cartagena</span><b>Balcón</b></p>
+                <img class="cielo__techos" src="./imagenes/ojo/balcones.jpg" width="900" height="1049" alt="" loading="lazy" decoding="async" />
+              </div>
+            </div>
             <span class="telefono__linea" aria-hidden="true"></span>
             <input type="range" min="0" max="100" value="0" disabled aria-label="Comparar las dos pantallas" data-label-en="Compare both screens" />
           </div>
@@ -183,15 +206,15 @@
       </div>
     </section>
 
-    <!-- 2. PREVISUALIZAR UN LUGAR: "Ni un ladrillo", el visualizador para inmobiliarias. El plano
-         es el control: esta a escala, con las medidas del modelo (en metros), y cada ambiente
-         es un boton que cambia la foto. La foto es un enlace a recorrido/: en pantallas
-         grandes sitio.js lo abre ahi mismo, y entonces el plano lo lleva caminando (business.js). -->
+    <!-- 2. PREVISUALIZAR UN LUGAR: 3D Live Visualizer, la app para inmobiliarias. La app no
+         cambia; cambian los renders. El plano (a escala, en metros del modelo) escoge el ambiente
+         y la tira debajo de la foto, los renders. La foto es un enlace a recorrido/: en
+         pantallas grandes sitio.js lo abre ahi mismo, y el plano lo lleva caminando (business.js). -->
     <section class="lugar claro" id="lugar" aria-labelledby="tituloLugar">
-      <h2 id="tituloLugar" data-en="Show a property before the first brick">Mostrar un inmueble antes del primer ladrillo</h2>
+      <h2 id="tituloLugar"><span data-en="The app is ready,">La app ya está lista,</span> <span data-en="only the renders change">solo cambian los renders</span></h2>
       <div class="lugar__sala">
         <div class="lugar__hoja">
-          <p class="entrada" data-en="Ni un ladrillo is a viewer for real-estate companies. Buyers walk through the place in the browser, look out of the window and check the measurements, even while it is still on paper.">Ni un ladrillo es un visualizador para inmobiliarias. Quien quiere comprar camina el lugar en el navegador, mira por la ventana y revisa las medidas, aunque siga en planos.</p>
+          <p class="entrada" data-en="3D Live Visualizer is an app for real estate companies. Buyers walk through the property in the browser, look out of the window and check the measurements, even while it is still on paper. To show yours, it’s the same app with your renders.">3D Live Visualizer es una app para inmobiliarias. Quien quiere comprar camina el inmueble en el navegador, mira por la ventana y revisa las medidas, aunque siga en planos. Para mostrar el tuyo es la misma app, con tus renders.</p>
           <div class="plano" id="plano" data-sala="cuarto" role="group" aria-label="Plano del inmueble de muestra" data-label-en="Floor plan of the sample property">
             <svg viewBox="-5.2 -.2 10 6.4" aria-hidden="true"><path class="plano__muro" pathLength="1" d="M-5 6V3.6H-.2V6Z" /><path class="plano__muro" pathLength="1" d="M-3.4 3.4V1.5H-.2V3.4Z" /><path class="plano__muro" pathLength="1" d="M0 6V1.3H-.5V0H4.6V6Z" /><g data-sala="cuarto"><path class="plano__piso" d="M0 6V1.3H-.5V0H4.6V6Z" /><path class="plano__mueble" d="M1.44 .62H3.26V2.76H1.44ZM1.6 .75H2.28V1.2H1.6ZM2.42 .75H3.1V1.2H2.42ZM1.44 1.55H3.26M0 2.95H.33V4.65H0M0 3.8H.33M1.65 5.05H4.05M1.95 5.05Q2.85 4.3 3.75 5.05Q2.85 5.8 1.95 5.05" /></g><g data-sala="bano"><path class="plano__piso" d="M-5 6V3.6H-.2V6Z" /><path class="plano__mueble" d="M-4.863 4.308A.363 .363 0 0 1 -4.137 4.308V5.292A.363 .363 0 0 1 -4.863 5.292ZM-3.95 3.6V4.55H-3.05M-3 3.6V4.55M-1.2 3.6V4.55M-2.9 3.6V4.1H-1.3V3.6M-.85 3.6V3.96A.18 .18 0 0 0 -.49 3.96V3.6" /></g><g data-sala="closet"><path class="plano__piso" d="M-3.4 3.4V1.5H-.2V3.4Z" /><path class="plano__mueble" d="M-3.4 1.8H-.2M-3.4 2.8H-1.2V3.4M-2.7 1.5V1.8M-1.9 1.5V1.8M-1.1 1.5V1.8M-2.6 2.8V3.4M-1.9 2.8V3.4" /></g><path class="plano__puerta" d="M-.2 5.7V4.8H0V5.7ZM-.2 2.45V1.65H0V2.45Z" /><path class="plano__vidrio" d="M.2 6.1H4.4M-4.8 6.1H-1.4" /><g class="plano__yo"><path d="M0 0L-.75 -1.3A1.5 1.5 0 0 1 .75 -1.3Z" /><circle r=".2" /></g></svg>
             <button type="button" data-sala="cuarto" aria-pressed="true"><b data-en="Bedroom">Cuarto</b> <span data-en="28.25 m²">28,25 m²</span></button>
@@ -201,29 +224,23 @@
           <p class="lugar__nota" data-en="The sample is 45.66 m². Pick a room to see it.">La muestra tiene 45,66 m². Toca un ambiente para verlo.</p>
           <div class="lugar__pie">
             <a class="pedir" href="#hablemos" data-pide="espacio" data-en="Show my property">Mostrar mi inmueble</a>
-            <a class="enlace" href="trabajos-grafico.html#ni-un-ladrillo" data-en="See the project">Ver el proyecto</a>
+            <a class="enlace" href="trabajos-grafico.html#3d-live-visualizer" data-en="See the project">Ver el proyecto</a>
           </div>
         </div>
-        <a class="paseo" href="recorrido/" data-paseo="Recorrido en 3D del inmueble de muestra" data-paseo-en="3D walkthrough of the sample property">
-            <img class="is-on" data-sala="cuarto" src="./imagenes/cuarto-ventanal.jpg" srcset="./imagenes/cuarto-ventanal-m.jpg 1100w, ./imagenes/cuarto-ventanal.jpg 2000w" sizes="(max-width: 899px) 100vw, 65vw" width="2000" height="1250" alt="Cuarto con hamaca, estantería y un ventanal hacia la ciudad al atardecer" data-alt-en="Bedroom with a hammock, a bookcase and a large window over the city at sunset" loading="lazy" decoding="async" />
-            <img data-sala="bano" data-src="./imagenes/cuarto-bano.jpg" data-srcset="./imagenes/cuarto-bano-m.jpg 1100w, ./imagenes/cuarto-bano.jpg 2000w" sizes="(max-width: 899px) 100vw, 65vw" width="2000" height="1250" alt="Baño con tina, muro de madera y mármol" data-alt-en="Bathroom with a tub, a wood wall and marble" loading="lazy" decoding="async" />
-            <img data-sala="closet" data-src="./imagenes/cuarto-closet.jpg" data-srcset="./imagenes/cuarto-closet-m.jpg 1100w, ./imagenes/cuarto-closet.jpg 2000w" sizes="(max-width: 899px) 100vw, 65vw" width="2000" height="1250" alt="Closet con ropa colgada, cajones y un espejo al fondo" data-alt-en="Closet with hanging clothes, drawers and a mirror at the end" loading="lazy" decoding="async" />
-          <span class="paseo__ir"><span data-en="Step in and walk">Entrar y caminar</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg></span>
-        </a>
+        <div class="lugar__vista">
+          <a class="paseo" href="recorrido/" data-paseo="Recorrido en 3D del inmueble de muestra" data-paseo-en="3D walkthrough of the sample property">
+            <img class="is-on" src="./imagenes/cuarto-ventanal.jpg" srcset="./imagenes/cuarto-ventanal-m.jpg 1100w, ./imagenes/cuarto-ventanal.jpg 2000w" sizes="(max-width: 899px) 100vw, 65vw" width="2000" height="1250" alt="Cuarto con hamaca, estantería y un ventanal hacia la ciudad, al atardecer" loading="lazy" decoding="async" />
+            <span class="paseo__ir"><span data-en="Step in and walk">Entrar y caminar</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg></span>
+          </a>
+          <div class="luces" id="luces" role="group" aria-label="Renders de la muestra" data-label-en="Renders of the sample">
+            <button type="button" data-luz="manana" aria-pressed="false" data-en="Morning">Mañana</button>
+            <button type="button" data-luz="tarde" aria-pressed="true" data-en="Sunset">Tarde</button>
+            <button type="button" data-luz="noche" aria-pressed="false" data-en="Night">Noche</button>
+            <p data-en="Three sets of renders, one app">Tres juegos de renders, una sola app</p>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- El horizonte: la misma cita de la home (sitio.css, sitio.js). La version en espanol
-         es traduccion propia. Knox la lee parado en el piso, que ya es la seccion que sigue. -->
-    <div class="cita" data-libre>
-      <div class="cita__escena">
-        <figure>
-          <blockquote data-en="“Once men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them.”">“Una vez los hombres entregaron su pensamiento a las máquinas, con la esperanza de que eso los haría libres. Pero eso solo permitió que otros hombres con máquinas los esclavizaran.”</blockquote>
-          <figcaption>Frank Herbert, <cite>Dune</cite></figcaption>
-        </figure>
-        <div class="cita__piso"></div>
-      </div>
-    </div>
 
     <!-- 3. CONVERTIR IDEAS, y como se llega: la misma linea, y el hilo de Personal que se
          enreda antes de salir derecho. Arriba lo que hace una persona; abajo (class="ia") lo

@@ -247,9 +247,9 @@ window.fichaCorta = function (p) {
   mirar();
 })();
 
-// La cita de Dune (.cita, en la home y en Business): se queda clavada y se prende palabra
-// por palabra. Avisa por donde va con el evento 'lectura', y Knox reacciona
-// (acompanante.js): p va de 0 a 1 mientras se lee y pasa de 1 cuando llega la respuesta.
+// La cita de Dune (.cita, en la home): se queda clavada y se prende palabra por palabra. Avisa
+// por donde va con el evento 'lectura', y Knox reacciona (acompanante.js): p va de 0 a 1
+// mientras se lee y pasa de 1 cuando llega la respuesta.
 (function () {
   var zona = document.querySelector('.cita');
   if (!zona || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -291,7 +291,9 @@ document.addEventListener('click', function (e) {
   marco.allow = 'fullscreen';
   marco.addEventListener('load', function () { marco.focus({ preventScroll: true }); });
   // En Business el plano de la pagina hace de plano del recorrido (business.js).
-  marco.src = a.closest('.lugar') ? a.getAttribute('href').replace('recorrido/', 'recorrido/?plano=afuera') : a.getAttribute('href');
+  var donde = new URL(a.href);
+  if (a.closest('.lugar')) donde.searchParams.set('plano', 'afuera');
+  marco.src = donde.href;
   caja.appendChild(marco);
   a.replaceWith(caja);
   caja.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); // entero, debajo del menu

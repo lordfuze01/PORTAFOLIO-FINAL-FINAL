@@ -55,8 +55,8 @@ verdad.
 - Personal: intro del conejo, portada con Knox en gigante (al bajar, la cámara entra por su ojo), la frase
   sobre ser neurodivergente con el hilo que se enreda y se vuelve dibujo, algunos proyectos, la frase de *Dune*
   y el cierre "Me interesa".
-- Business: los tres servicios, una prueba de cinco segundos con una app inventada, PretorIA en video, la
-  frase de *Dune*, el hilo de una idea y el formulario.
+- Business: los tres servicios, una prueba de cinco segundos con una app inventada que se puede usar, PretorIA en video,
+  3D Live Visualizer, el hilo de una idea y el formulario.
 - **Behance** (`behance.net/santiagenciso1`) es el archivo extendido del trabajo; el sitio muestra la selección.
 - Canales de contacto reales: `sencisoballesta@gmail.com`, `+57 316 280 1718`, Instagram `@by_kn0x`.
   El sitio no declara disponibilidad (pedido del usuario).
@@ -91,8 +91,9 @@ verdad.
 **Real hoy:**
 
 - Proyectos completos: **Frontera** y **PretorIA**, los dos en equipo y en la Universidad de los Andes (los
-  créditos van siempre). **Ni un ladrillo**, un visualizador para que las inmobiliarias
-  muestren sus inmuebles: se caminan en el navegador, aunque estén en planos. La muestra es un cuarto con baño y closet
+  créditos van siempre). **3D Live Visualizer**, una app para que las inmobiliarias
+  muestren sus inmuebles: se caminan en el navegador, aunque estén en planos. Lo que se vende es que la app y el código ya
+  están y solo cambian los renders. La muestra es un cuarto con baño y closet, con renders de mañana, tarde y noche
   (los cuadros del muro son de Hirohiko Araki: el crédito va siempre). No tiene clientes: es una muestra propia. **I Don’t Like Sand**, corto de
   unos 20 segundos. **SIICOR** está completo pero oculto: PretorIA lo reemplaza.
 - El prototipo de PretorIA funciona y está grabado: estadísticas y departamentos que se abren, carpetas por caso y

@@ -138,11 +138,24 @@
     d.setDate(d.getDate() + +t.dataset.dia);
     t.textContent = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   });
+  // Balcon, la buena, es una app chiquita de verdad: abre la ruta, la cierra y avisa.
+  var balcon = document.getElementById('balcon'), ir = document.getElementById('balconIr'), cerrar = document.getElementById('balconCerrar'), aviso = document.getElementById('balconAviso');
+  function ver(v, foco) {
+    balcon.dataset.vista = v;
+    balcon.querySelectorAll('[data-hoja]').forEach(function (h) { h.inert = h.dataset.hoja !== v; });
+    if (foco) foco.focus({ preventScroll: true });
+  }
+  function avisar(si) { aviso.children[0].hidden = si; aviso.children[1].hidden = !si; aviso.classList.toggle('is-listo', si); }
+  ir.addEventListener('click', function () { ver('ruta', cerrar); });
+  cerrar.addEventListener('click', function () { ver('hoy', ir); });
+  aviso.addEventListener('click', function () { avisar(!aviso.children[0].hidden); if (aviso.children[0].hidden) gesto('feliz', 1600); });
   function cortar(v) { mando.value = v; pantalla.style.setProperty('--corte', v + '%'); }
   function paso(que, foco) {
     cinco.dataset.paso = que;
     cinco.querySelectorAll('[data-ver]').forEach(function (d) { d.hidden = d.dataset.ver !== que; });
     mando.disabled = que !== 'resultado';
+    balcon.inert = que !== 'resultado';
+    if (que === 'mirar') { ver('hoy'); avisar(false); }
     if (foco) foco.focus({ preventScroll: true });
     if (window.companero) window.companero.revisar();
     if (que !== 'inicio') encuadrar(que === 'mirar');
@@ -180,25 +193,35 @@
     veredicto.textContent = DICE[lengua()][respuesta];
     paso('resultado', veredicto);
     gesto(respuesta === 'bien' ? 'feliz' : respuesta === 'mal' ? 'harto' : 'sorpresa', 2200, 'feliz');
-    if (quieto) { cortar(30); return; }
-    // Se queda un momento en la primera, pasa a la segunda y se devuelve un poco, para
-    // que se note que la linea se mueve.
+    if (quieto) { cortar(0); return; }
+    // Se queda un momento en la primera, pasa a la segunda y al final se asoma otra vez, para
+    // que se note que la linea se mueve. La buena queda entera, para poder usarla.
     var t0 = performance.now(), suave = function (q) { return q < 0 ? 0 : q > 1 ? 1 : q * q * (3 - 2 * q); };
     (function barrer(t) {
       var s = (t - t0) / 1000;
-      cortar(100 * (1 - suave((s - 0.8) / 1.1)) + 24 * suave((s - 2.7) / 0.6));
-      if (s < 3.4) barrido = requestAnimationFrame(barrer);
+      cortar(100 * (1 - suave((s - 0.8) / 1.1)) + 16 * (suave((s - 2.8) / 0.45) - suave((s - 3.35) / 0.6)));
+      if (s < 4.1) barrido = requestAnimationFrame(barrer);
     })(t0);
   });
   mando.addEventListener('input', function () { cancelAnimationFrame(barrido); cortar(+mando.value); });
-  function comparar(e) {
-    if (cinco.dataset.paso !== 'resultado' || e.type === 'pointermove' && !e.buttons) return;
-    cancelAnimationFrame(barrido);
+  // La linea se arrastra desde cualquier parte de la pantalla; un toque sin mover es para la app.
+  var agarre = null;
+  pantalla.addEventListener('pointerdown', function (e) {
+    agarre = cinco.dataset.paso === 'resultado' && !e.button ? { x: e.clientX, id: e.pointerId, mueve: false } : null;
+  });
+  pantalla.addEventListener('pointermove', function (e) {
+    if (!agarre || agarre.id !== e.pointerId) return;
+    if (!agarre.mueve) {
+      if (Math.abs(e.clientX - agarre.x) < 6) return;
+      agarre.mueve = true;
+      cancelAnimationFrame(barrido);
+      pantalla.setPointerCapture(e.pointerId); // y asi el boton de abajo no se entera
+    }
     var r = pantalla.getBoundingClientRect();
     cortar(limitar((e.clientX - r.left) / r.width * 100, 0, 100));
-  }
-  pantalla.addEventListener('pointerdown', comparar);
-  pantalla.addEventListener('pointermove', comparar);
+  });
+  ['pointerup', 'pointercancel'].forEach(function (t) { pantalla.addEventListener(t, function () { agarre = null; }); });
+  document.getElementById('tapa').addEventListener('click', function () { if (cinco.dataset.paso === 'inicio') empezar(); });
 
   // ==================== EL VIDEO DE PRETORIA ====================
   // Corre solo mientras se ve. La raya de cada capitulo se llena con el video, y tocar uno
@@ -243,34 +266,69 @@
   }, { threshold: 0.3 }).observe(cine);
   avanzar();
 
-  // ==================== EL PLANO de "Ni un ladrillo" ====================
-  // Cada ambiente es un boton. Cierra o abre la foto que le toca y, si el recorrido en 3D ya
-  // esta abierto (sitio.js avisa con 'paseo'), lo lleva caminando hasta alla. Entonces el
-  // plano tambien dice donde estas y hacia donde miras.
+  // ==================== 3D LIVE VISUALIZER: el plano y los renders ====================
+  // El plano escoge el ambiente y la tira de abajo, los renders: entre los dos dicen que foto
+  // va, y con que luz y en que sitio se abre el recorrido. Cuando ya esta abierto (sitio.js
+  // avisa con 'paseo') la tira se va, porque la app trae la suya, y el plano lo lleva
+  // caminando y dice donde estas y hacia donde miras.
   var plano = document.getElementById('plano'), salas = Array.prototype.slice.call(plano.querySelectorAll('button'));
-  var yo = plano.querySelector('.plano__yo'), marco = null, pedida = '';
+  var luces = document.getElementById('luces'), enlace = document.querySelector('.lugar a.paseo');
+  var yo = plano.querySelector('.plano__yo'), marco = null, pedida = '', luz = 'tarde';
+  // >>> Las fotos: imagenes/cuarto-<foto>[-<luz>][-m].jpg. La de la tarde no lleva la luz en el nombre.
+  var FOTOS = {
+    cuarto: ['ventanal', 'Cuarto con hamaca, estantería y un ventanal hacia la ciudad', 'Bedroom with a hammock, a bookcase and a large window over the city'],
+    bano: ['bano', 'Baño con tina, muro de madera y mármol', 'Bathroom with a tub, a wood wall and marble'],
+    closet: ['closet', 'Closet con ropa colgada, cajones y un espejo al fondo', 'Closet with hanging clothes, drawers and a mirror at the end']
+  };
+  var CUANDO = { manana: ['en la mañana', 'in the morning'], tarde: ['al atardecer', 'at sunset'], noche: ['de noche', 'at night'] };
+  function foto(k, l) {
+    var i = new Image(), cual = './imagenes/cuarto-' + FOTOS[k][0] + (l === 'tarde' ? '' : '-' + l);
+    i.sizes = '(max-width: 899px) 100vw, 65vw';
+    i.srcset = cual + '-m.jpg 1100w, ' + cual + '.jpg 2000w';
+    i.src = cual + '.jpg';
+    return i;
+  }
+  function contar() { // lo que se ve, para quien no la ve
+    var en = lengua() === 'en' ? 1 : 0, k = plano.dataset.sala, i = enlace.querySelector('img:last-of-type');
+    i.alt = FOTOS[k][1 + en] + ', ' + CUANDO[luz][en];
+  }
+  function cambiarFoto() {
+    var k = plano.dataset.sala, l = luz, nueva = foto(k, l);
+    enlace.href = 'recorrido/' + (l === 'tarde' ? '' : '?luz=' + l) + (k === 'cuarto' ? '' : '#' + k);
+    function poner() {
+      if (k !== plano.dataset.sala || l !== luz || !nueva.naturalWidth) return; // ya escogieron otra
+      var viejas = enlace.querySelectorAll('img');
+      enlace.insertBefore(nueva, enlace.querySelector('.paseo__ir'));
+      contar();
+      nueva.getBoundingClientRect();
+      nueva.classList.add('is-on'); // entra encima de la que estaba
+      setTimeout(function () { viejas.forEach(function (v) { v.remove(); }); }, 650);
+    }
+    nueva.decode().then(poner, poner);
+  }
+  // Las que siguen se piden cuando alguien se acerca, para que cambien de una.
+  ['pointerenter', 'focusin', 'touchstart'].forEach(function (e) {
+    plano.addEventListener(e, function () { if (!marco) Object.keys(FOTOS).forEach(function (k) { foto(k, luz); }); }, { passive: true });
+    luces.addEventListener(e, function () { Object.keys(CUANDO).forEach(function (l) { foto(plano.dataset.sala, l); }); }, { passive: true });
+  });
   function prender(k) {
-    if (plano.dataset.sala === k) return;
+    if (plano.dataset.sala === k) return false;
     plano.dataset.sala = k;
     salas.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sala === k); });
+    return true;
   }
-  function traerFotos() { // las otras dos se piden cuando alguien se acerca al plano
-    document.querySelectorAll('.lugar img[data-src]').forEach(function (i) {
-      i.srcset = i.dataset.srcset; i.src = i.dataset.src;
-      i.removeAttribute('data-src'); i.removeAttribute('data-srcset');
-      i.loading = 'eager';
-    });
-  }
-  ['pointerenter', 'focusin', 'touchstart'].forEach(function (e) { plano.addEventListener(e, traerFotos, { passive: true, once: true }); });
   plano.addEventListener('click', function (e) {
-    var b = e.target.closest('button'), enlace = document.querySelector('.lugar a.paseo');
+    var b = e.target.closest('button');
     if (!b) return;
-    var k = pedida = b.dataset.sala;
-    traerFotos();
-    prender(k);
-    if (marco) { if (mundo()) mundo().irSala(k); return; }
-    enlace.href = 'recorrido/' + (k === 'cuarto' ? '' : '#' + k);
-    enlace.querySelectorAll('img').forEach(function (i) { i.classList.toggle('is-on', i.dataset.sala === k); });
+    pedida = b.dataset.sala;
+    if (marco) { prender(pedida); if (mundo()) mundo().irSala(pedida); } else if (prender(pedida)) cambiarFoto();
+  });
+  luces.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.dataset.luz === luz) return;
+    luz = b.dataset.luz;
+    luces.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+    cambiarFoto();
   });
   function mundo() { try { return marco.contentWindow.recorrido; } catch (e) { return null; } }
   document.addEventListener('paseo', function (e) {
@@ -284,7 +342,7 @@
       if (!plano.classList.contains('is-vivo')) { plano.classList.add('is-vivo'); if (pedida !== desde) r.irSala(pedida); }
       var p = 'translate(' + r.yo.x.toFixed(3) + ' ' + (6 - r.yo.y).toFixed(3) + ') rotate(' + (-r.yo.g * 180 / Math.PI).toFixed(1) + ')';
       if (p !== antes) yo.setAttribute('transform', antes = p);
-      if (!r.ruta) prender(r.yo.x > -0.1 ? 'cuarto' : r.yo.y < 2.5 ? 'bano' : 'closet'); // mientras va en camino queda prendido el destino
+      if (!r.ruta) prender(r.sala); // mientras va en camino queda prendido el destino
     })();
   });
   if (!quieto) {
@@ -375,6 +433,7 @@
     if (respuesta) veredicto.textContent = DICE[lengua()][respuesta];
     error.textContent = '';
     copiar();
+    contar();
     acomodar();
     preguntar();
     rotularPausa();

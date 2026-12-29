@@ -171,7 +171,7 @@ em { font-style: italic; color: var(--accent); }
 .paso h1 { width: fit-content; }
 .vista h2 { font-size: clamp(1.6rem, 2.3vw, 2.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; color: var(--fg); text-wrap: balance; }
 .vista h2 + p { margin-top: 0.9rem; }
-.vista__tipo { margin-top: 0.7rem; color: var(--suave); }
+.vista__tipo { margin-top: 0.7rem; color: var(--suave); text-wrap: balance; }
 .vista__desc { margin-top: 1.8rem; }
 .vista__desc, .vista h2 + p { max-width: 46ch; font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.45; text-wrap: pretty; }
 .vista__ficha { margin-top: 1.9rem; font-size: 0.95rem; line-height: 1.42; }
@@ -242,7 +242,8 @@ html[data-pasa]::view-transition-new(tapa) { animation: tapa-llega 0.5s 0.1s bot
 .vista__foto :is(img, video) { display: block; width: 100%; height: auto; }
 .vista__foto--clip { cursor: pointer; }
 .vista__foto--clip video:focus-visible { outline: 3px solid var(--hoja-ficha); outline-offset: -6px; }
-@media (min-width: 650px) { .vista .paseo { height: var(--alto); max-height: none; aspect-ratio: auto; border-radius: 0; } }
+.vista .paseo { border-radius: 0; }
+@media (min-width: 650px) { .vista .paseo { height: var(--alto); max-height: none; aspect-ratio: auto; } }
 /* Video del proyecto (proyectos.js -> video: link de YouTube o Vimeo).
    Ancho de la columna en 16:9, pero nunca mas alto que la pantalla. */
 .vista__video {
@@ -349,7 +350,7 @@ html[data-pasa]::view-transition-new(tapa) { animation: tapa-llega 0.5s 0.1s bot
   .ficha-pagina .barra { background: var(--hoja-ficha); color: #211B18; padding-left: var(--margen); }
   .ficha-pagina .menu-toggle[aria-expanded="false"] .menu-toggle__icon span { background: #211B18; }
   .vista { background: var(--hoja-ficha); }
-  .vista__panel, .vista__pared, .tira__capitulos, .vecino--antes, .vecino__foto { display: none; }
+  .vista__panel, .vista__pared, .tira__capitulos, .vecino__foto { display: none; }
 
   .lista { padding-top: 1.4rem; }
   .lista__filas { margin-top: 0; padding-top: 1.8rem; }
@@ -373,7 +374,7 @@ html[data-pasa]::view-transition-new(tapa) { animation: tapa-llega 0.5s 0.1s bot
   .paso--inicio .paso__texto { display: contents; }
   .paso--inicio :is(h1, .vista__tipo, .vista__desc, .vista__ficha) { margin-inline: var(--margen); }
   .paso--inicio h1 { margin-top: 1.4rem; }
-  .paso--inicio .paso__media { margin-top: 1.4rem; }
+  .paso--inicio .paso__media { align-self: stretch; margin-top: 1.4rem; }
   .paso--inicio :is(.vista__desc, .vista__ficha) { order: 1; }
   .paso--inicio:last-of-type { min-height: var(--alto); }   /* un solo capitulo: la puerta queda abajo */
   .paso__media { min-height: 0; padding-left: 0; }
@@ -384,12 +385,12 @@ html[data-pasa]::view-transition-new(tapa) { animation: tapa-llega 0.5s 0.1s bot
   .lamina--pregunta .lamina__cara, .lamina--tachado .lamina__cara { min-height: 90cqi; }
   .lamina--ciclo .lamina__cara, .lamina--matriz .lamina__cara { min-height: 110cqi; }
   .lamina--ciclo li { width: 19cqi; }
-  /* El que sigue, a la mano del pulgar. Se va cuando ya esta su puerta. */
-  .tira { left: auto; right: var(--margen); bottom: 10px; width: auto; background: none; transition: opacity 0.25s, visibility 0s; }
+  /* Los dos vecinos, a la mano del pulgar, en el mismo sitio de siempre. Se van cuando ya
+     esta la puerta del que sigue. */
+  .tira { padding-bottom: env(safe-area-inset-bottom, 0px); transition: opacity 0.25s, visibility 0s; }
   .tira::before { display: none; }
-  .tira > * { border-top: 0; }
   .is-final .tira { opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
-  .vecino--sigue, .vecino--sigue:hover { min-height: 44px; max-width: calc(100vw - 2.2rem); padding: 0 1.1rem; border-radius: 4px; background: #211B18; color: #EDE7E4; box-shadow: 0 0 0 1.5px #EDE7E4; }
+  .vecino { flex: 1 1 auto; font-size: 0.95rem; }
   @keyframes pared-entra { from { transform: none; } }
 }
 

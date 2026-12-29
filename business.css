@@ -55,7 +55,7 @@
 .prueba { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 8vw, 9rem); padding-right: clamp(0rem, 7vw, 8rem); }
 .prueba__texto { display: flex; flex-direction: column; }
 .prueba__texto .entrada { margin-top: 1.5rem; }
-.prueba__panel { margin-top: auto; padding-top: 2.5rem; min-height: 19rem; display: flex; align-items: flex-end; }
+.prueba__panel { margin-top: auto; padding-top: 2.5rem; min-height: clamp(15rem, calc(100svh - 28rem), 19rem); display: flex; align-items: flex-end; }
 .prueba__panel > div { width: 100%; }
 .prueba__panel p { margin: 0.7rem 0 1.4rem; max-width: 42ch; font-size: 1.1rem; line-height: 1.45; color: var(--suave); }
 .prueba__panel [tabindex="-1"]:focus { outline: none; }
@@ -72,24 +72,44 @@
 .telefono__pantalla > div { position: absolute; inset: 0; }
 .telefono__pantalla img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* La buena: la hora es lo primero, y los colores salen de la foto. */
-.balcon { background: #B5371A; color: #FFF1DC; font-size: 5.4cqi; line-height: 1.22; }
-.balcon__foto { position: absolute; inset: 0 0 47%; }
-.balcon__foto img { object-position: 50% 78%; }
-.balcon__barra { position: absolute; left: 7.5cqi; right: 7.5cqi; top: 5cqi; display: flex; justify-content: space-between; color: #0C332D; font-size: 4.6cqi; font-weight: 700; }
-.balcon__barra span { color: #FFF1DC; }   /* va sobre la baranda oscura */
-.balcon__hoja { position: absolute; left: 0; right: 0; bottom: 0; height: 47%; padding: 6.5cqi 7.5cqi 7cqi; display: flex; flex-direction: column; font-weight: 600; }
-.balcon__hora { margin: 3.4cqi 0 4.6cqi -1.6cqi !important; font-size: 41cqi; font-weight: 800; line-height: 0.76; letter-spacing: -0.065em; }
-.telefono__pantalla .balcon__donde { text-wrap: balance; }
-.balcon__boton { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding: 4cqi 4.6cqi; border-radius: 1.6cqi; background: #FFF1DC; color: #8A270F; font-weight: 700; }
-.balcon__boton svg { width: 5cqi; height: 5cqi; fill: none; stroke: currentColor; stroke-width: 11; }
-.balcon__luego { margin-top: 3.4cqi !important; font-size: 4.1cqi; font-weight: 500; }
+/* Balcon. La letra va en el cielo de la foto y los techos la tapan un poco: es la misma foto dos
+   veces, y la de adelante solo deja ver los techos. Dos colores: el vinotinto de la baranda y
+   crema. El cielo sigue hacia arriba con su mismo color. */
+.balcon, .tapa { --vino: #4B0A14; --crema: #FFF5E6; background: #97E0DE; color: var(--vino); font-size: 5cqi; line-height: 1.3; }
+.cielo { position: absolute; inset: 0; }
+.cielo img { position: absolute; left: 0; top: 22cqi; width: 100cqi; height: 194cqi; object-position: 100% 0; }
+.cielo .cielo__foto { -webkit-mask-image: linear-gradient(transparent, #000 16cqi); mask-image: linear-gradient(transparent, #000 16cqi); }
+.cielo .cielo__techos { -webkit-mask: url("./imagenes/ojo/balcones-techos.png") 0 0 / 100cqi auto no-repeat; mask: url("./imagenes/ojo/balcones-techos.png") 0 0 / 100cqi auto no-repeat; }
+.cielo__letra { position: absolute; right: 7cqi; top: 21cqi; font-weight: 700; }
+.cielo__letra span { display: block; font-size: 5.4cqi; letter-spacing: -0.01em; }
+.cielo__letra b { display: block; margin: 3.4cqi 0 0 -0.05em; font-size: 45cqi; font-weight: 800; line-height: 0.74; letter-spacing: -0.065em; }
+.balcon__barra { position: absolute; left: 7.5cqi; right: 7.5cqi; top: 5.4cqi; display: flex; justify-content: space-between; font-size: 4.6cqi; font-weight: 700; }
+.balcon__hoja { position: absolute; left: 2.6cqi; right: 2.6cqi; bottom: 2.6cqi; height: 62cqi; padding: 6cqi 5cqi 4.6cqi; display: flex; flex-direction: column; border-radius: 9.6cqi; background: var(--crema); transition: opacity 0.25s ease, clip-path 0.5s var(--curva); }
+.telefono__pantalla .balcon__lugar { margin: 0 0 1cqi; font-size: 8.2cqi; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
+.balcon__boton { display: block; flex: none; width: 100%; height: 16.5cqi; margin-top: auto; padding: 0; border: 0; border-radius: 5cqi; background: var(--vino); color: var(--crema); font: 700 5.4cqi/1 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; transition: background-color 0.2s, transform 0.2s; }
+.balcon__boton:active { transform: scale(0.98); }
+@media (hover: hover) { .balcon__boton:hover { background: #6D0F1E; } }
+.balcon__boton.is-listo { background: none; color: var(--vino); box-shadow: inset 0 0 0 0.6cqi var(--vino); }
+.balcon__boton svg { width: 4.6cqi; height: 4.6cqi; margin-right: 2cqi; vertical-align: -0.6cqi; fill: none; stroke: currentColor; stroke-width: 13; }
+.telefono__pantalla .balcon__luego { margin-top: 3.6cqi; font-size: 4.2cqi; text-align: center; }
+/* La ruta es la misma hoja, que crece hacia arriba. */
+.balcon__hoja--ruta { height: 114cqi; clip-path: inset(52cqi 0 0 round 9.6cqi); opacity: 0; }
+[data-vista="ruta"] .balcon__hoja--ruta { clip-path: inset(0 round 9.6cqi); opacity: 1; }
+[data-vista="ruta"] [data-hoja="hoy"] { opacity: 0; }
+.balcon__cerrar { position: absolute; right: 2.4cqi; top: 2.4cqi; width: 15.5cqi; height: 15.5cqi; padding: 5.2cqi; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.balcon__cerrar svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 12; }
+.telefono__pantalla .balcon__pasos { margin-top: 7cqi; }
+.balcon__pasos li { position: relative; padding: 0 0 6.6cqi 9.4cqi; }
+.balcon__pasos li::before { content: ''; box-sizing: border-box; position: absolute; left: 0; top: 0.9cqi; width: 5.4cqi; height: 5.4cqi; border: 1.2cqi solid var(--vino); border-radius: 50%; }
+.balcon__pasos li:last-child::before { background: var(--vino); }
+.balcon__pasos li:not(:last-child)::after { content: ''; position: absolute; left: 2.1cqi; top: 6cqi; bottom: -1.2cqi; width: 1.2cqi; background: var(--vino); }
+.balcon__pasos :is(b, span) { display: block; }
+.balcon__pasos b { font-size: 5.6cqi; line-height: 1.25; }
 
-/* La portada de la app: la misma foto, y el nombre. */
-.tapa { background: #B5371A; color: #FFF1DC; transition: clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1); clip-path: inset(0); }
-.tapa img { position: absolute; inset: 0 0 30%; height: 70%; object-position: 50% 60%; }
-.tapa p { position: absolute; left: 7.5cqi; right: 7.5cqi; bottom: 9cqi; font-size: 5.4cqi; font-weight: 600; line-height: 1.2; }
-.tapa b { display: block; margin: 0 0 3.4cqi -0.6cqi; font-size: 26cqi; font-weight: 800; line-height: 0.8; letter-spacing: -0.06em; }
+/* La portada de la app: la misma foto, y el nombre donde va a ir la hora. */
+.tapa { transition: clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1); clip-path: inset(0); }
+.tapa .cielo__letra b { font-size: 29cqi; }
+[data-paso="inicio"] .tapa { cursor: pointer; }
 [data-paso="mirar"] .tapa, [data-paso="resultado"] .tapa { clip-path: inset(0 0 100% 0); }
 
 /* La generica, a proposito: degradado, tarjetas, emojis y todo gritando igual. */
@@ -118,12 +138,13 @@
 .generica__ia { margin: 5cqi 5cqi 0 !important; padding: 3.6cqi !important; border-radius: 9cqi; background: linear-gradient(90deg, #7C3AED, #EC4899); color: #FFF; font-weight: 700; text-align: center; font-size: 4.1cqi; }
 .generica__menu { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 3.6cqi 4cqi 6cqi !important; background: #FFF; border-radius: 6cqi 6cqi 0 0; font-size: 5.4cqi; }
 /* La linea que las compara, como la de la portada pero de lado. */
-.telefono__linea { position: absolute; top: 0; bottom: 0; left: var(--corte); width: 3px; margin-left: -1.5px; background: #EDE7E4; opacity: 0; }
-.telefono__linea::after { content: ''; position: absolute; left: 50%; top: 50%; width: 2.6rem; height: 2.6rem; margin: -1.3rem; border-radius: 50%; background: #EDE7E4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23211B18' stroke-width='8'%3E%3Cpath d='M40 30L20 50L40 70M60 30L80 50L60 70'/%3E%3C/svg%3E") center / 80%; }
+.telefono__linea { position: absolute; top: 0; bottom: 0; left: var(--corte); width: 3px; margin-left: -3px; background: #EDE7E4; opacity: 0; }
+.telefono__linea::after { content: ''; position: absolute; left: 50%; top: 36%; width: 14cqi; height: 14cqi; margin: -7cqi; border-radius: 50%; background: #EDE7E4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23211B18' stroke-width='8'%3E%3Cpath d='M40 30L20 50L40 70M60 30L80 50L60 70'/%3E%3C/svg%3E") center / 80%; }
 [data-paso="resultado"] .telefono__linea { opacity: 1; transition: opacity 0.3s 0.9s; }
 .telefono__pantalla input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 [data-paso="resultado"] .telefono__pantalla { cursor: ew-resize; touch-action: pan-y; }
-.telefono__pantalla:focus-within { outline: 3px solid #6A818B; outline-offset: 4px; }
+.telefono__pantalla:has(input:focus-visible) { outline: 3px solid #6A818B; outline-offset: 4px; }
+.negocio .telefono__pantalla button:focus-visible { outline: 3px solid #6A818B; outline-offset: 2px; }
 
 .hago { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--m); margin-top: calc(var(--aire) * 1.2); }
 .hago > div { border-top: 1px solid var(--tinta); padding: 1.1rem 0 0; }
@@ -146,17 +167,27 @@
 .cine__pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.6rem 2rem; margin-top: 1rem; }
 .cine__pie p { font-size: 0.9rem; color: var(--suave); }
 
-/* ---------- 2. Previsualizar un lugar: el plano y lo que se ve adentro ----------
+/* ---------- 2. Previsualizar un lugar: 3D Live Visualizer ----------
    La hoja a la izquierda y la pared a la derecha, pegada al borde, como en las fichas
-   (.paseo esta en sitio.css). El ambiente escogido se ve en negativo. */
+   (.paseo esta en sitio.css). El plano escoge el ambiente y la tira de abajo los renders; la
+   tira es igual a la barra de la app, que queda en ese mismo puesto cuando se abre. */
 .negocio .lugar { padding-top: calc(3.5rem + 1.8rem); }
-.lugar h2 { max-width: 19ch; }
-.lugar__sala { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: var(--m); margin: clamp(2rem, 5vh, 3.2rem) calc(var(--m) * -1) 0 0; }
-.lugar__hoja { display: flex; flex-direction: column; }
-.lugar .paseo { aspect-ratio: auto; height: 100%; min-height: min(38rem, calc(100svh - 16.5rem)); max-height: none; border-radius: 4px 0 0 4px; }
-.lugar .paseo img { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s 0.5s; }
-.lugar .paseo img.is-on { opacity: 1; visibility: visible; transition: opacity 0.5s ease, visibility 0s; }
-.plano { position: relative; container-type: inline-size; aspect-ratio: 10 / 6.4; width: min(100%, max(18rem, (100svh - 24rem) * 1.5625)); margin-top: auto; }   /* en una pantalla bajita se achica, no se corta */
+.lugar h2 { max-width: none; }
+.lugar__sala { --muro: min(38rem, calc(100svh - 16.5rem)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: var(--m); margin: clamp(2rem, 5vh, 3.2rem) calc(var(--m) * -1) 0 0; }
+.lugar__hoja, .lugar__vista { display: flex; flex-direction: column; }
+.lugar .paseo { flex: 1; aspect-ratio: auto; height: auto; min-height: calc(var(--muro) - 3.5rem); max-height: none; border-radius: 4px 0 0 0; }
+.lugar .paseo:has(iframe) { min-height: var(--muro); }
+.lugar .paseo:has(iframe) + .luces { display: none; }
+.lugar .paseo img { opacity: 0; transition: opacity 0.6s ease; }
+.lugar .paseo img.is-on { opacity: 1; }
+.lugar__vista { border-bottom: 1px solid var(--raya); }
+.luces { display: flex; align-items: center; padding-right: var(--m); }
+.luces button { height: 3.5rem; padding: 0 1.25rem; border: 0; background: none; color: var(--tinta); font: 700 1.1rem/1 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.luces button[aria-pressed="true"] { background: var(--tinta); color: var(--hueco); }
+@media (hover: hover) { .luces button:not([aria-pressed="true"]):hover { background: rgba(33, 27, 24, 0.09); } }
+.negocio .luces button:focus-visible { outline: 3px solid #6A818B; outline-offset: -3px; }
+.luces p { margin-left: auto; font-size: 0.9rem; color: var(--suave); }
+.plano { position: relative; container-type: inline-size; aspect-ratio: 10 / 6.4; width: min(100%, max(16rem, (100svh - 34rem) * 1.5625)); margin-top: auto; }   /* en una pantalla bajita se achica, no se corta */
 .lugar .entrada { margin-bottom: 1.8rem; }
 .plano svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .plano path { fill: none; }
@@ -173,7 +204,7 @@
 .plano button:not([aria-pressed="true"]):hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .plano button:focus-visible { outline-offset: -5px; }
 /* Donde va cada uno, en metros sobre los 10 x 6,4 del dibujo. */
-.plano button[data-sala="cuarto"] { left: 52%; top: 3.125%; width: 46%; height: 93.75%; padding-top: 15%; }
+.plano button[data-sala="cuarto"] { left: 52%; top: 3.125%; width: 46%; height: 93.75%; padding: 15% 4% 0; }
 .plano button[data-sala="closet"] { left: 18%; top: 26.5625%; width: 32%; height: 29.6875%; }
 .plano button[data-sala="bano"] { left: 2%; top: 59.375%; width: 48%; height: 37.5%; padding: 10% 1% 0 10%; }   /* a la derecha de la tina */
 /* Adentro del recorrido: donde estas y hacia donde miras. */
@@ -182,9 +213,9 @@
 .plano .plano__yo path { fill: #788F98; opacity: 0.45; }
 .plano__yo circle { fill: #788F98; stroke: #F6F4F3; stroke-width: 0.07; }
 .plano.is-vivo button { --tapa: transparent; }
-.plano.is-vivo button[aria-pressed="true"] span { display: none; }   /* adentro, los metros ya los dice el recorrido */
+.plano.is-vivo button[aria-pressed="true"] { text-shadow: 0 0 3px #211B18, 0 0 3px #211B18, 0 0 3px #211B18, 0 0 6px #211B18; }   /* se lee aunque le pases por encima */
 .lugar__nota { margin-top: 0.9rem; font-size: 0.9rem; line-height: 1.4; color: var(--suave); }
-.lugar__pie { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin-top: 1.6rem; font-size: 1.1rem; }
+.lugar__pie { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.2rem; margin-top: 1.6rem; font-size: 1.1rem; }
 .lugar__pie .enlace { position: relative; }
 .lugar__pie .enlace::after { content: ''; position: absolute; inset: -0.6rem -0.4rem; }   /* 44px para el dedo */
 /* Se dibuja al llegar: primero los muros, despues lo de adentro. */
@@ -195,11 +226,11 @@
 .plano.espera :is(.plano__puerta, .plano__vidrio, .plano__mueble, button) { opacity: 0; }
 .plano.espera g[data-sala] { --hueco: #EDE7E4 !important; }
 
-/* ---------- 3. Convertir ideas: la linea otra vez ----------
-   Dos filas iguales (arena arriba, taupe abajo) y un hilo que las cose. */
+/* ---------- 3. Convertir ideas ----------
+   La linea otra vez: dos filas iguales (arena arriba, taupe abajo) y un hilo que las cose. */
 .negocio .idea { padding-top: 0; padding-bottom: 0; scroll-margin-top: calc(3.5rem + var(--aire) * 0.6); }
 .negocio .idea h2 { max-width: none; }
-.idea h2 span { display: block; }
+:is(.lugar, .idea) h2 span { display: block; }
 .idea__sigue { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem var(--m); margin-top: 2rem; }
 .hilo { --banda: 7rem; position: relative; margin: calc(var(--aire) * 1.1) calc(var(--m) * -1) 0; padding: 0 var(--m); background: linear-gradient(#EDE7E4 50%, #211B18 50%); }
 .hilo ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; min-height: 25rem; }
@@ -261,7 +292,12 @@ fieldset.renglon label { position: relative; display: inline-block; margin-right
   .lugar__hoja { display: contents; }
   .lugar .entrada { margin-bottom: calc(var(--knox) * 0.85 + 1rem); }   /* aqui Knox va parado en el plano */
   .plano { width: 100%; max-width: 34rem; margin-top: 0; }
-  .lugar .paseo { grid-row: 4; height: auto; min-height: 0; aspect-ratio: 16 / 11; margin: 1.2rem calc(var(--m) * -1) 0; width: calc(100% + var(--m) * 2); border-radius: 0; }
+  .lugar__vista { grid-row: 4; margin: 1.2rem calc(var(--m) * -1) 0; }
+  .lugar .paseo { flex: none; min-height: 0; aspect-ratio: 16 / 11; border-radius: 0; }
+  .luces { flex-wrap: wrap; padding: 0; }
+  .luces button { flex: 1; }
+  .lugar__pie { margin-top: 2.4rem; }
+  .luces p { order: -1; width: 100%; margin: 0; padding: 0.8rem var(--m); }
   .servicios a { padding-right: var(--m); }
   .servicios strong { padding-right: calc(var(--knox) + 0.7rem); }   /* ahi va Knox */
   .servicios svg { opacity: 1; transform: none; }
@@ -308,6 +344,6 @@ fieldset.renglon label { position: relative; display: inline-block; margin-right
   .enviar { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .plano *, .lugar .paseo img { transition: none !important; }
-  .hilo .hilo__trazo, .opciones button, .tapa, .servicios svg, [data-paso="resultado"] .telefono__linea { transition: none; }
+  .plano *, .lugar .paseo img, .luces button, .balcon *, .tapa { transition: none !important; }
+  .hilo .hilo__trazo, .opciones button, .servicios svg, [data-paso="resultado"] .telefono__linea { transition: none; }
 }
