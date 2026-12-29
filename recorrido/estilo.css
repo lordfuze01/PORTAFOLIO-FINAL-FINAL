@@ -1,25 +1,106 @@
-/* La letra y los colores son los del sitio: arena, taupe y Helvetica. */
-:root{color-scheme:light;--crema:#EDE7E4;--tinta:#211B18;--barro:#211B18;--izq:max(20px,env(safe-area-inset-left));--der:max(20px,env(safe-area-inset-right));--aba:max(20px,env(safe-area-inset-bottom));--arr:max(20px,env(safe-area-inset-top))}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;background:#4a2a18;color:var(--tinta);font:16px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#vista{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}#vista:active{cursor:grabbing}#vista:focus-visible{box-shadow:inset 0 0 0 3px var(--crema)}
-header{position:fixed;left:var(--izq);top:var(--arr);color:#fff;text-shadow:0 1px 14px #211B18cc,0 0 3px #211B1899;pointer-events:none}
-h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:700;letter-spacing:-.04em}
-header p{margin:4px 0 0;font-size:clamp(18px,2.4vw,22px);font-variant-numeric:tabular-nums}
-button,#volver{font:inherit;font-size:15px;font-weight:700;color:var(--tinta);background:var(--crema);border:0;border-radius:4px;min-height:44px;padding:0 16px;cursor:pointer}
-button:hover,#volver:hover{background:#fff}:is(button,#volver):focus-visible{outline:3px solid #788F98;outline-offset:2px}#volver{display:flex;align-items:center;text-decoration:none}[hidden]{display:none!important}button[aria-pressed=true],nav button[aria-current]{background:var(--barro);color:#fff}
-#acciones{position:fixed;right:var(--der);top:var(--arr);display:flex;gap:8px}
-nav{position:fixed;left:var(--izq);bottom:var(--aba);display:flex;gap:8px}nav span{opacity:.78;font-weight:400;margin-left:7px;font-variant-numeric:tabular-nums}
-#plano{position:fixed;right:var(--der);bottom:var(--aba);width:clamp(150px,20vw,250px);background:var(--crema);border-radius:4px;padding:8px;cursor:pointer}
-#plano .s{fill:#D9D0CB;stroke:var(--tinta);stroke-width:.09}#plano .s.on{fill:#A9BAC1}#plano .v{stroke:#fff;stroke-width:.07}#plano .p{stroke:#D9D0CB;stroke-width:.2}#plano .yo{fill:var(--barro)}#plano .cono{fill:var(--barro);opacity:.3}
-#ayuda{position:fixed;left:50%;bottom:calc(var(--aba) + 68px);transform:translateX(-50%);margin:0;padding:9px 16px;border-radius:4px;background:#211B18d9;color:var(--crema);font-size:15px;text-align:center;width:max-content;max-width:calc(100vw - 40px);pointer-events:none;transition:opacity .5s}
-#cotas{position:fixed;inset:0;pointer-events:none;overflow:hidden}#cotas b{position:absolute;left:0;top:0;padding:4px 9px;border-radius:3px;background:var(--crema);font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-#palanca{display:none;position:fixed;left:calc(var(--izq) + 4px);bottom:calc(var(--aba) + 72px);width:112px;height:112px;border-radius:50%;background:#EDE7E438;border:2px solid #EDE7E499;touch-action:none}#palanca i{position:absolute;left:31px;top:31px;width:46px;height:46px;border-radius:50%;background:var(--crema)}
-@media(pointer:coarse){#palanca{display:block}#ayuda{bottom:auto;top:calc(var(--arr) + 92px)}}
-#carga{position:fixed;inset:0;display:grid;place-items:end start;padding:clamp(24px,6vw,72px);background:linear-gradient(#211B181a,#211B18cc),url(modelo/portada.jpg) center/cover #6b3a20;color:#fff;transition:opacity .7s}#carga.fuera{opacity:0;pointer-events:none}
-h2{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.04em}#carga p{margin:10px 0 14px}progress{display:block;width:min(340px,70vw);height:6px;appearance:none;border:0;border-radius:3px;overflow:hidden;background:#ffffff4d}progress::-webkit-progress-bar{background:#ffffff4d}progress::-webkit-progress-value{background:#fff}progress::-moz-progress-bar{background:#fff}
-@media(max-width:640px){#ayuda{bottom:auto;top:calc(var(--arr) + 92px)}button{padding:0 12px}#completa{display:none}nav{right:var(--der)}nav button{flex:1;padding:6px 4px;line-height:1.2}nav span{display:block;margin:0;font-size:13px}#plano{bottom:calc(var(--aba) + 72px);width:138px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 3D Live Visualizer. La letra y los colores son los del sitio: arena, taupe y Helvetica. Lo que
+   esta escogido se voltea (taupe con letra arena). Nada tapa la vista: todo vive en la barra. */
+:root {
+  color-scheme: light;
+  --papel: #EDE7E4; --tinta: #211B18; --suave: #5F544E; --raya: rgba(33, 27, 24, 0.2); --foco: #6A818B; --acento: #788F98;
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+  --izq: env(safe-area-inset-left, 0px); --der: env(safe-area-inset-right, 0px); --aba: env(safe-area-inset-bottom, 0px); --arr: env(safe-area-inset-top, 0px);
+  --alto: 3.5rem;                              /* de cada fila de la barra */
+  --barra: calc(var(--alto) + var(--aba));
+  --mapa: clamp(13rem, 22vw, 19rem);           /* el ancho del plano */
+}
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--tinta); color: var(--tinta); font: 16px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+svg { fill: none; stroke: currentColor; stroke-width: 11; }
 
-/* Dentro de Business el plano va afuera; en pantalla completa vuelve el de aqui. */
-html:not(:fullscreen) .plano-afuera :is(#plano,nav){display:none}
+#vista, #fundido { position: fixed; left: 0; top: 0; width: 100%; height: calc(100% - var(--barra)); display: block; }
+#vista { touch-action: none; cursor: grab; outline: 0; }
+#vista:active { cursor: grabbing; }
+#vista:focus-visible { box-shadow: inset 0 0 0 3px var(--papel); }
+#fundido { pointer-events: none; opacity: 0; transition: opacity 0.9s ease; }      /* la luz de antes, que se va */
+#fundido.is-on { opacity: 1; transition: none; }
+
+/* ---------- La barra ---------- */
+#barra { position: fixed; left: 0; right: 0; bottom: 0; height: var(--barra); padding: 0 var(--der) var(--aba) var(--izq); display: flex; justify-content: space-between; background: var(--papel); }
+#barra > div { display: flex; }
+#luces { border: solid var(--raya); border-width: 0 1px; }
+button, .boton { font: inherit; font-size: 1rem; font-weight: 700; color: var(--tinta); cursor: pointer; }
+#barra button { position: relative; height: var(--alto); padding: 0 1.25rem; border: 0; border-radius: 0; background: none; white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+#barra button + button { box-shadow: inset 1px 0 0 var(--papel); }   /* dos escogidos juntos no se pegan */
+#barra button span { font-weight: 400; font-variant-numeric: tabular-nums; }
+#salas button span { margin-left: 0.35em; color: var(--suave); transition: color 0.2s; }
+#barra :is([aria-pressed="true"], [aria-current="true"]) { background: var(--tinta); color: var(--papel); }
+#barra [aria-current="true"] span { color: inherit; }
+@media (hover: hover) { #barra button:not([aria-pressed="true"], [aria-current="true"]):hover { background: rgba(33, 27, 24, 0.09); } }
+:is(button, .boton):focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; }
+#completa { display: flex; align-items: center; gap: 0.6rem; }
+#completa svg { width: 1rem; height: 1rem; }
+#completa span { font-weight: 700 !important; }
+/* Mientras llega una luz nueva, su boton se va llenando. */
+#luces button::before { content: ''; position: absolute; inset: 0; background: var(--acento); opacity: 0; transform: scaleX(var(--va, 0)); transform-origin: 0 50%; transition: transform 0.3s ease-out, opacity 0.3s; }
+#luces button[aria-busy="true"]::before { opacity: 0.45; }
+#luces button i { position: relative; font-style: normal; }
+
+/* ---------- Encima de la vista ---------- */
+.boton { position: fixed; left: calc(1.25rem + var(--izq)); top: calc(1.25rem + var(--arr)); display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 4px; background: var(--papel); text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+.boton svg { width: 0.9rem; height: 0.9rem; }
+@media (hover: hover) { .boton:hover { background: var(--tinta); color: var(--papel); } }
+/* El plano sale de la barra, encima de su boton. */
+#plano { position: fixed; right: 0; bottom: var(--barra); width: var(--mapa); padding: 1rem calc(1rem + var(--der)) 1rem 1rem; background: var(--papel); border-bottom: 1px solid var(--raya); clip-path: inset(100% 0 0 0); visibility: hidden; transition: clip-path 0.45s var(--curva), visibility 0s 0.45s; }
+#plano.is-on { clip-path: inset(0); visibility: visible; transition: clip-path 0.45s var(--curva); }
+#plano svg { display: block; width: 100%; cursor: pointer; }
+.muro { fill: none; stroke: var(--tinta); stroke-width: 0.22; }
+.piso { fill: var(--papel); stroke: none; transition: fill 0.25s; }
+.mueble { stroke: rgba(33, 27, 24, 0.5); stroke-width: 0.05; pointer-events: none; transition: stroke 0.25s; }
+.puerta { fill: var(--papel); stroke: none; }
+.vidrio { stroke: var(--papel); stroke-width: 0.07; }
+#plano .is-on .piso { fill: var(--tinta); }
+#plano .is-on .mueble { stroke: rgba(237, 231, 228, 0.6); }
+#yo { pointer-events: none; stroke: none; }
+#yo path { fill: var(--acento); opacity: 0.55; }
+#yo circle { fill: var(--acento); stroke: #F6F4F3; stroke-width: 0.07; }
+#ayuda { position: fixed; left: 50%; bottom: calc(var(--barra) + 1.25rem); transform: translateX(-50%); padding: 0.6rem 1rem; border-radius: 4px; background: var(--tinta); color: var(--papel); text-align: center; text-wrap: balance; width: max-content; max-width: calc(100vw - 2.5rem); pointer-events: none; transition: opacity 0.4s; }
+#ayuda:empty, .con-medidas #ayuda, #ayuda.fuera { opacity: 0; }
+@media (pointer: fine) { body:not(.plano-afuera):has(#plano.is-on) #ayuda { left: calc(50% - var(--mapa) / 2); max-width: calc(100vw - var(--mapa) - 2.5rem); } }   /* no se mete debajo del plano */
+#cotas { position: fixed; left: 0; top: 0; width: 100%; height: calc(100% - var(--barra)); pointer-events: none; overflow: hidden; }
+#cotas b { position: absolute; left: 0; top: 0; padding: 0.25rem 0.6rem; border-radius: 4px; background: var(--papel); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#palanca { display: none; position: fixed; left: calc(1.25rem + var(--izq)); bottom: calc(var(--barra) + 1.25rem); width: 112px; height: 112px; border-radius: 50%; background: rgba(237, 231, 228, 0.22); border: 2px solid rgba(237, 231, 228, 0.6); touch-action: none; }
+#palanca i { position: absolute; left: 31px; top: 31px; width: 46px; height: 46px; border-radius: 50%; background: var(--papel); }
+@media (pointer: coarse) { #palanca { display: block; } #ayuda { bottom: auto; top: calc(1.25rem + var(--arr)); } .con-volver #ayuda { top: calc(5rem + var(--arr)); } }
+
+/* ---------- Mientras carga ---------- */
+#carga { position: fixed; inset: 0; display: grid; align-items: end; padding: clamp(1.5rem, 6vw, 4.5rem); background: linear-gradient(rgba(33, 27, 24, 0) 40%, rgba(33, 27, 24, 0.85)), var(--portada, none) center / cover, var(--tinta); color: var(--papel); transition: opacity 0.7s; }
+#carga.fuera { opacity: 0; pointer-events: none; }
+#titulo { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1; font-weight: 700; letter-spacing: -0.045em; }
+#estado { margin: 0.6rem 0 1rem; max-width: 34rem; }
+progress { display: block; width: min(21rem, 70vw); height: 4px; appearance: none; border: 0; background: rgba(237, 231, 228, 0.3); }
+progress::-webkit-progress-bar { background: rgba(237, 231, 228, 0.3); }
+progress::-webkit-progress-value { background: var(--papel); transition: width 0.2s; }
+progress::-moz-progress-bar { background: var(--papel); }
+
+/* ---------- Tamaños ---------- */
+@media (max-width: 1240px) {
+  #salas button:not([aria-current="true"]) span, #completa span { display: none; }
+}
+@media (max-width: 900px) { #barra button { padding: 0 0.9rem; } }
+/* Celular: arriba a donde ir, abajo la luz y lo demas. */
+@media (max-width: 700px) {
+  :root { --alto: 3.25rem; --barra: calc(var(--alto) * 2 + var(--aba)); }
+  #barra { flex-wrap: wrap; }
+  #salas { width: 100%; border-bottom: 1px solid var(--raya); }
+  #luces { flex: 3 1 0; border-width: 0 1px 0 0; }
+  #ver { flex: 2 1 0; }
+  #barra button { flex: 1 1 auto; padding: 0 0.35rem; font-size: 0.95rem; }
+  #salas button span { font-size: 0.9rem; }
+  #completa { display: none; }
+  #plano { width: min(50vw, 13rem); padding: 0.75rem; }
+  #cotas b { font-size: 0.9rem; }
+}
+/* Dentro de una pagina que ya trae el plano. En pantalla completa vuelve todo. */
+html:not(:fullscreen) .plano-afuera :is(#plano, #salas, #verPlano) { display: none; }
+html:not(:fullscreen):has(.plano-afuera) { --barra: calc(var(--alto) + var(--aba)); }
+html:not(:fullscreen) .plano-afuera #luces { border: 0; }
+html:not(:fullscreen) .plano-afuera #barra button { padding: 0 1.25rem; font-size: 1.1rem; }   /* igual a la tira de la pagina (.luces) */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -8,7 +8,7 @@ import {
 	RedFormat,
 	RGFormat,
 	RGBAFormat
-} from 'three';
+} from '../../three.core.js'; // KNOX: lo usa luz.js, donde el mapa de importaciones no llega
 import { unzlibSync } from '../libs/fflate.module.js';
 
 // Referred to the original Industrial Light & Magic OpenEXR implementation and the TinyEXR / Syoyo Fujita

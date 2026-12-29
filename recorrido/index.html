@@ -1,21 +1,33 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Ni un ladrillo · KNOX</title>
-<meta name="description" content="Un visualizador para que las inmobiliarias muestren sus inmuebles: se caminan en el navegador, con sus medidas. BY KNOX.">
+<title>3D Live Visualizer · KNOX</title>
+<meta name="description" content="Una app para que las inmobiliarias muestren sus inmuebles: se caminan en el navegador, con sus medidas y a distintas horas del día. BY KNOX.">
 <meta name="theme-color" content="#211B18">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="estilo.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<link rel="modulepreload" href="lib/three.module.js">
 </head><body>
-<canvas id="vista" tabindex="0" aria-label="Vista en 3D del cuarto. Flechas o WASD para caminar, arrastra para mirar."></canvas>
+<h1 class="oculto">3D Live Visualizer</h1>
+<canvas id="vista" tabindex="0"></canvas>
+<canvas id="fundido" aria-hidden="true"></canvas>
 <div id="cotas" aria-hidden="true"></div>
-<header><h1 id="sala" aria-live="polite">Cuarto</h1><p id="area">28,25 m²</p></header>
-<div id="acciones"><a id="volver" href="../business.html#lugar">Volver</a><button id="medidas" aria-pressed="false">Medidas</button><button id="completa">Pantalla completa</button></div>
-<svg id="plano" viewBox="-5.35 -.35 10.3 6.75" role="img" aria-label="Plano con tu posición"></svg>
-<nav aria-label="Ambientes"></nav>
+<a id="volver" class="boton" href="../business.html#lugar"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M92 50H10M46 14L10 50L46 86"/></svg><span>Volver</span></a>
 <p id="ayuda"></p>
 <div id="palanca" aria-hidden="true"><i></i></div>
-<section id="carga"><div><h2 id="titulo">Ni un ladrillo</h2><p id="estado">Cargando el modelo</p><progress id="barra" max="1" value="0"></progress></div></section>
-<script>if(location.protocol==='file:'){document.getElementById('estado').textContent='Para verlo en tu Mac, abre "Abrir recorrido.command", en la carpeta de arriba. Con doble clic en este archivo el navegador no deja cargar el 3D.';document.getElementById('barra').hidden=true}</script>
+<div id="plano"><svg role="img"></svg></div>
+<!-- La barra: a donde ir, con que luz y que mas ver. Los nombres los pone recorrido.js. -->
+<div id="barra" inert>
+  <div id="salas" role="group"></div>
+  <div id="luces" role="group"></div>
+  <div id="ver" role="group">
+    <button type="button" id="medidas" aria-pressed="false"></button>
+    <button type="button" id="verPlano" aria-pressed="false" aria-controls="plano"></button>
+    <button type="button" id="completa"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 38V12H38M62 12H88V38M88 62V88H62M38 88H12V62"/></svg><span></span></button>
+  </div>
+</div>
+<p id="donde" class="oculto" aria-live="polite"></p>
+<section id="carga"><div><p id="titulo">3D Live Visualizer</p><p id="estado">Cargando el inmueble</p><progress id="avance" max="1" value="0"></progress></div></section>
+<script>if(location.protocol==='file:'){document.getElementById('estado').textContent='Para verlo en tu Mac, abre "Abrir recorrido.command", en la carpeta de arriba. Con doble clic en este archivo el navegador no deja cargar el 3D.';document.getElementById('avance').hidden=true}</script>
 <script type="module" src="recorrido.js"></script>
 </body></html>
