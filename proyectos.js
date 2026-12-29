@@ -11,7 +11,7 @@
 // >>> PARA AGREGAR UN PROYECTO: copia uno de los bloques { ... } y
 //     cambia los datos. "categoria" decide en que pagina se abre
 //     ('grafico', 'estrategia' o 'audiovisual') e "id" es el nombre que
-//     sale en la direccion (trabajos-grafico.html#mordiendo).
+//     sale en la direccion (trabajos-grafico.html#cuarto).
 // >>> Un dato que aun no existe se escribe 'Coming soon' (sale en gris).
 // >>> PROYECTO SIN FOTOS TODAVIA: deja  fotos: []  y en su ficha sale
 //     una casilla rayada "Coming soon".
@@ -47,6 +47,8 @@
 // >>> LA TAPA: la foto que lo muestra en la home y en trabajos.html ( tapa ). Si no
 //     tiene, sale la primera de  fotos.  encuadre: que parte se ve ('50% 30%'). sombra:
 //     que tan oscura va detras del nombre (0 a 1).
+// >>> UN RECORRIDO EN 3D:  recorrido: { enlace, titulo, boton, alt }  (y sus Es). Sale de
+//     primero en la ficha, sobre la  tapa  (ver El cuarto y la carpeta recorrido/).
 //     El año que sale al lado es el de la fila  Date  de la ficha.
 // ==================================================================
 window.PROYECTOS = [
@@ -238,6 +240,73 @@ window.PROYECTOS = [
         fotos: [
           { src: 'imagenes/frontera-panfleto-1.jpg', ancho: 2048, alto: 1323, alt: 'Frontera leaflet: cover, parts and corner', altEs: 'Panfleto de Frontera: portada, piezas y esquina' },
           { src: 'imagenes/frontera-panfleto-2.jpg', ancho: 2048, alto: 1323, alt: 'Frontera leaflet: assembly steps', altEs: 'Panfleto de Frontera: pasos del armado' },
+        ],
+      },
+    ],
+  },
+
+  {
+    // Los cuadros del muro son de Hirohiko Araki: el credito va siempre. El 3D esta en recorrido/.
+    id: 'cuarto',
+    portada: 2,
+    categoria: 'grafico',
+    nombre: 'El cuarto',
+    tapa: 'imagenes/cuarto-ventanal.jpg',
+    encuadre: '50% 50%',
+    sombra: 0.4,
+    tipo: 'Architectural visualization · Interactive 3D',
+    tipoEs: 'Visualización arquitectónica · 3D interactivo',
+    descripcion:
+      'A bedroom that was never built and that you can walk through in the browser, with its ' +
+      'bathroom, its closet, its real measurements and the view from a high floor at sunset.',
+    descripcionEs:
+      'Un cuarto que no se ha construido y que se camina en el navegador, con su baño, su ' +
+      'closet, sus medidas reales y la vista desde un piso alto al atardecer.',
+    ficha: [
+      ['Date', 'December 2026', 'Diciembre de 2026'],
+      ['Tools', 'Rhino, Blender, Three.js'],
+      ['Area', '45.66 m²: bedroom 28.25, bathroom 11.33, closet 6.08', '45,66 m²: cuarto 28,25, baño 11,33, closet 6,08'],
+      ['Final product', 'Interactive walkthrough and eight renders', 'Recorrido interactivo y ocho renders'],
+    ],
+    recorrido: {
+      enlace: 'recorrido/',
+      titulo: '3D walkthrough of the room', tituloEs: 'Recorrido del cuarto en 3D',
+      boton: 'Walk through the room', botonEs: 'Caminar el cuarto',
+      alt: 'Bedroom with a hammock, a bookcase and a large window over the city', altEs: 'Cuarto con hamaca, estantería y un ventanal hacia la ciudad',
+    },
+    fotos: [
+      { src: 'imagenes/cuarto-ventanal.jpg', ancho: 2000, alto: 1250, alt: 'The bedroom facing the window, with the hammock and the bookcase', altEs: 'El cuarto hacia el ventanal, con la hamaca y la estantería' },
+    ],
+    proceso: [
+      {
+        titulo: 'The room', tituloEs: 'El cuarto',
+        texto: 'It was modelled to size in Rhino and furnished in Blender: the fabrics, the books, the plant and the hammock hanging in front of the window.',
+        textoEs: 'Se modeló a medida en Rhino y se vistió en Blender: las telas, los libros, la planta y la hamaca colgada frente al ventanal.',
+        fotos: [
+          { src: 'imagenes/cuarto-ventanal.jpg', ancho: 2000, alto: 1250, alt: 'The bedroom facing the window, with the hammock and the bookcase', altEs: 'El cuarto hacia el ventanal, con la hamaca y la estantería' },
+          { src: 'imagenes/cuarto-estanteria.jpg', ancho: 2000, alto: 1250, alt: 'Bookcase between the bathroom and closet doors', altEs: 'Estantería entre las puertas del baño y del closet' },
+          { src: 'imagenes/cuarto-hamaca.jpg', ancho: 2000, alto: 1250, alt: 'Hammock hanging in front of the window over the city', altEs: 'Hamaca colgada frente al ventanal y la ciudad' },
+        ],
+      },
+      {
+        titulo: 'The light', tituloEs: 'La luz',
+        texto: 'Blender calculates how the sunset bounces around the room and that light is stored on every surface. That is why you can walk without waiting for each image to render.',
+        textoEs: 'Blender calcula cómo rebota el atardecer en el cuarto y esa luz queda guardada en cada superficie. Por eso se puede caminar sin esperar a que se calcule cada imagen.',
+        nota: 'The three large prints are by Hirohiko Araki (Steel Ball Run).',
+        notaEs: 'Los tres cuadros grandes son de Hirohiko Araki (Steel Ball Run).',
+        fotos: [
+          { src: 'imagenes/cuarto-frente.jpg', ancho: 1666, alto: 2000, alt: 'The bed with the window light falling on the wall', altEs: 'La cama con la luz del ventanal sobre la pared' },
+          { src: 'imagenes/cuarto-cuadros.jpg', ancho: 2000, alto: 1250, alt: 'Terracotta wall with three framed prints, a row of books and a plant', altEs: 'Muro terracota con tres cuadros, una fila de libros y una planta' },
+        ],
+      },
+      {
+        titulo: 'Bathroom and closet', tituloEs: 'Baño y closet',
+        texto: 'You go in through the doors on either side of the bookcase. A small plan shows where you are, and the measurements turn on with a button.',
+        textoEs: 'Se entra por las puertas a los lados de la estantería. Un plano pequeño dice dónde estás y las medidas se prenden con un botón.',
+        fotos: [
+          { src: 'imagenes/cuarto-bano.jpg', ancho: 2000, alto: 1250, alt: 'Bathroom with a freestanding tub, wood wall and marble', altEs: 'Baño con tina exenta, muro de madera y mármol' },
+          { src: 'imagenes/cuarto-lavabo.jpg', ancho: 2000, alto: 1250, alt: 'The bedroom seen from the bathroom', altEs: 'El cuarto visto desde el baño' },
+          { src: 'imagenes/cuarto-closet.jpg', ancho: 2000, alto: 1250, alt: 'Closet with hanging clothes, drawers and a mirror at the end', altEs: 'Closet con ropa colgada, cajones y un espejo al fondo' },
         ],
       },
     ],
@@ -523,8 +592,9 @@ window.PROYECTOS = [
 
   // ---------------- AUDIOVISUAL ----------------
   {
+    // Guardado desde el 2026-12-28: su puesto lo tomo El cuarto. Para volver a mostrarlo,
+    // ponle  portada.
     id: 'mordiendo',
-    portada: 2,
     categoria: 'audiovisual',
     nombre: 'Mordiendo el polvo',
     tapa: 'imagenes/mordiendo-3.jpg',

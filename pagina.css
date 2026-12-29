@@ -120,6 +120,15 @@ html[data-pasa]::view-transition-old(pestanas) { display: none; }
   --quieto: #E3B4B1;
   --line: rgba(255, 255, 255, 0.28);
 }
+[data-ficha="cuarto"] {      /* el cuarto a las seis: la luz en la pared y el muro terracota */
+  --hoja-ficha: #F1DCC2;
+  --pared: #5A1D0C;
+  --fg: #4A1709;
+  --cuerpo: #4A2416;
+  --suave: #6B3420;
+  --quieto: #74402B;
+  --line: rgba(74, 23, 9, 0.28);
+}
 [data-ficha="mordiendo"] {   /* la foto: blanco y negro puros */
   --hoja-ficha: #0A0A0A;
   --pared: #E9E9E9;
@@ -224,6 +233,7 @@ html[data-pasa]::view-transition-old(pestanas) { display: none; }
 .vista__foto :is(img, video) { display: block; width: 100%; height: auto; }
 .vista__foto--clip { cursor: pointer; }
 .vista__foto--clip video:focus-visible { outline: 3px solid var(--hoja-ficha); outline-offset: -6px; }
+.vista .paseo { border-radius: 0; }
 /* Video del proyecto (proyectos.js -> video: link de YouTube o Vimeo).
    Ancho de la columna en 16:9, pero nunca mas alto que la pantalla. */
 .vista__video {

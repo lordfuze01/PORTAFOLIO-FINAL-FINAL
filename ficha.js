@@ -41,7 +41,7 @@
     ? { pronto: 'Próximamente', masPronto: 'Próximamente: más sobre este proyecto.', volver: 'Volver', proyectos: 'Proyectos', sigue: 'Siguiente proyecto', ampliar: 'Ampliar', cerrar: 'Cerrar', noche: 'Pasar del día a la noche', indice: 'Capítulos', pausar: 'Pausar', seguir: 'Seguir' }
     : { pronto: 'Coming soon', masPronto: 'Coming soon: more about this project.', volver: 'Back', proyectos: 'Projects', sigue: 'Next project', ampliar: 'Zoom', cerrar: 'Close', noche: 'Go from day to night', indice: 'Chapters', pausar: 'Pause', seguir: 'Play' };
   // Los datos de la ficha, en espanol.
-  var DATOS = { Date: 'Fecha', Tools: 'Herramientas', Process: 'Proceso', 'Final product': 'Producto final', Course: 'Curso', Materials: 'Materiales', Team: 'Equipo', '3D credits': 'Créditos 3D' };
+  var DATOS = { Date: 'Fecha', Tools: 'Herramientas', Process: 'Proceso', 'Final product': 'Producto final', Course: 'Curso', Area: 'Área', Materials: 'Materiales', Team: 'Equipo', '3D credits': 'Créditos 3D' };
   // Un campo de proyectos.js en el idioma de la pagina ("campoEs" si existe).
   function dato(p, campo) {
     var v = (es && p[campo + 'Es']) || p[campo] || '';
@@ -210,6 +210,11 @@
         ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"' +
         ' referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
       : '';
+    var paseo = p.recorrido
+      ? '<a class="paseo" href="' + esc(p.recorrido.enlace) + '" data-paseo="' + esc(p.recorrido.tituloEs) + '" data-paseo-en="' + esc(p.recorrido.titulo) + '">' +
+        '<img src="' + esc(p.tapa) + '" alt="' + esc(dato(p.recorrido, 'alt')) + '" /><span class="paseo__ir">' + esc(dato(p.recorrido, 'boton')) +
+        '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg></span></a>'
+      : '';
     var ficha = (p.ficha || []).map(function (fila) {
       var pronto = esPendiente(fila[1]);
       return '<div><dt>' + esc((es && DATOS[fila[0]]) || fila[0]) + '</dt><dd' + (pronto ? ' class="is-pendiente">' + T.pronto : '>' + esc((es && fila[2]) || fila[1])) + '</dd></div>';
@@ -231,7 +236,7 @@
           '<p class="vista__desc">' + esc(dato(p, 'descripcion')) + '</p>' +
           '<dl class="vista__ficha">' + ficha + '</dl>' +
         '</div>' +
-        '<div class="paso__media">' + video + fotos.map(function (f) { return foto(f, p, true); }).join('') + '</div>' +
+        '<div class="paso__media">' + paseo + video + fotos.map(function (f) { return foto(f, p, true); }).join('') + '</div>' +
       '</section>' +
       proceso.map(function (c, k) { return capitulo(c, k, p); }).join('') +
       '<a class="vista__sigue" data-ficha="' + sigue.id + '" href="trabajos-' + sigue.categoria + '.html#' + sigue.id + '">' +

@@ -146,6 +146,12 @@
 .cine__pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.6rem 2rem; margin-top: 1rem; }
 .cine__pie p { font-size: 0.9rem; color: var(--suave); }
 
+/* ---------- 2. Previsualizar un lugar: el cuarto que se camina (.paseo esta en sitio.css) ---------- */
+.lugar h2 { max-width: 13ch; }
+.lugar__sala { margin-top: calc(var(--knox) + 1.6rem); }   /* lo de arriba es de Knox, parado en la foto */
+.lugar__pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem 2rem; margin-top: 1.4rem; }
+.lugar__pie p { font-size: 1.1rem; color: var(--suave); font-variant-numeric: tabular-nums; }
+
 /* ---------- 3. Convertir ideas: la linea otra vez ----------
    Dos filas iguales (arena arriba, taupe abajo) y un hilo que las cose. */
 .negocio .idea { padding-top: 0; padding-bottom: 0; scroll-margin-top: calc(3.5rem + var(--aire) * 0.6); }
@@ -242,7 +248,8 @@ fieldset.renglon label { position: relative; display: inline-block; margin-right
   .prueba__panel { order: 3; margin-top: 0; padding-top: 1.6rem; min-height: 17rem; align-items: flex-start; }
   .prueba__panel [data-ver="mirar"]:not([hidden]) { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
   .prueba__panel .prueba__cuenta { font-size: 5rem; }
-  .cine__marco { margin-inline: calc(var(--m) * -1); }
+  .cine__marco, .lugar .paseo { margin-inline: calc(var(--m) * -1); }
+  .lugar .paseo { border-radius: 0; }
   .cine__pie { flex-wrap: nowrap; padding-inline: var(--m); }
   .contacto__datos { flex-direction: column; }
   fieldset.renglon label { display: block; width: max-content; margin-left: 3.2em; }

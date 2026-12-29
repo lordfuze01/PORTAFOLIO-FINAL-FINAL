@@ -3,7 +3,7 @@
    2. Knox y sus caras
    3. El hilo (home)
    4. Los proyectos: en la home y en trabajos.html
-   5. La cita de Dune (home y Business)
+   5. La cita de Dune (home y Business), y el recorrido del cuarto (Business y su ficha)
    6. Knox, el acompanante */
 
 /* El margen, los titulos y los enlaces. */
@@ -382,6 +382,19 @@ html:active-view-transition-type(a-personal)::view-transition-new(root) { animat
   .cita figure { max-width: none; }
   .cita blockquote { font-size: clamp(1.4rem, min(6.1vw, 3.9vh), 3rem); text-indent: 0; }
 }
+
+/* ---------- El recorrido (recorrido/) en Business y en su ficha ----------
+   Una foto que es enlace; en pantallas grandes se cambia por el recorrido (sitio.js). */
+.paseo { position: relative; display: block; aspect-ratio: 16 / 10; max-height: calc(100vh - 6rem); max-height: calc(100svh - 6rem); scroll-margin-top: 3.5rem; border-radius: 4px; overflow: hidden; background: #211B18; color: #211B18; }
+.paseo :is(img, iframe) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.paseo__ir { position: absolute; left: clamp(1rem, 2vw, 1.8rem); bottom: clamp(1rem, 2vw, 1.8rem); display: flex; align-items: center; gap: 0.6em; min-height: 2.75rem; padding: 0.95em 1.5em; border-radius: 4px; background: #EDE7E4; color: #211B18; font: 700 1.1rem/1.15 'Helvetica Neue', Helvetica, Arial, sans-serif; transition: background 0.2s; }
+.paseo__ir svg { width: 0.75em; height: 0.75em; fill: none; stroke: currentColor; stroke-width: 12; transition: transform 0.5s var(--curva); }
+div.paseo { background: none; }
+a.paseo:hover .paseo__ir { background: #788F98; }
+a.paseo:hover .paseo__ir svg { transform: translateX(0.25em); }
+a.paseo:focus-visible { outline: 3px solid #788F98; outline-offset: 3px; }
+@media (max-width: 720px) { a.paseo { aspect-ratio: 4 / 5; } }
+@media (prefers-reduced-motion: reduce) { .paseo__ir, .paseo__ir svg { transition: none; } }
 
 /* ---------- 6. Knox, el acompanante (acompanante.js) ----------
    Va por encima de la pagina y por debajo de

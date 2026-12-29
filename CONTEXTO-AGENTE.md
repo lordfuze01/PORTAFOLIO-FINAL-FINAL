@@ -932,3 +932,17 @@ Pedidos del usuario y cómo quedaron:
 - **Publicado el 2026-12-28 y probado en vivo:** las nueve páginas, los videos, el formulario y las pestañas en WebKit y
   Chromium, sin errores de la CSP. Después de cada `push`, Cloudflare mezcla la versión vieja y la nueva por cerca de un
   minuto y salen 404: hay que esperar antes de probar.
+
+### El cuarto: el recorrido en 3D (2026-12-28)
+- Pedido del usuario: subir el cuarto que se camina a Business, donde se repite la frase de Herbert, y quitar Mordiendo
+  el polvo para poner este en su puesto. Mordiendo quedó guardado en `proyectos.js` sin `portada`; su link viejo
+  lleva a Proyectos.
+- **Business:** sección `#lugar`, entre PretorIA y la cita. Es el segundo servicio, que antes llevaba a Frontera. Su
+  botón llega al formulario con "un lugar" ya elegido.
+- **Cómo se abre (`a.paseo`, al final de `sitio.js`):** con mouse y pantalla grande, en el mismo sitio de la foto, en un
+  iframe; en celular el enlace va a `recorrido/`. No se descarga nada del 3D hasta que alguien lo abre.
+- **`recorrido/`:** pesa 19,5 MB en computador y 13,8 MB en celular (`luz_*_m.exr`). Toma el idioma de `knox-idioma`.
+  Solo dibuja cuando algo cambia. No se edita a mano: sale de los scripts del proyecto original, en el disco externo.
+- **`_headers`:** `/recorrido/*` tiene su propia CSP (texturas `blob:` y marco del mismo sitio). El resto sigue sin poder
+  incrustarse. Solo se puede probar con `npx wrangler dev`.
+- El usuario decidió dejar los cuadros de JoJo: es una muestra de portafolio, no se vende. El crédito a Araki va en la ficha.

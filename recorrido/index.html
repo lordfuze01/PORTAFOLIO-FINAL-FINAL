@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Recorrido del cuarto · KNOX</title>
+<meta name="description" content="Un cuarto que no existe y se puede caminar: baño, closet, medidas y vista desde un piso alto. BY KNOX.">
+<meta name="theme-color" content="#211B18">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head><body>
+<canvas id="vista" tabindex="0" aria-label="Vista en 3D del cuarto. Flechas o WASD para caminar, arrastra para mirar."></canvas>
+<div id="cotas" aria-hidden="true"></div>
+<header><h1 id="sala" aria-live="polite">Cuarto</h1><p id="area">28,25 m²</p></header>
+<div id="acciones"><a id="volver" href="../business.html#lugar">Volver</a><button id="medidas" aria-pressed="false">Medidas</button><button id="completa">Pantalla completa</button></div>
+<svg id="plano" viewBox="-5.35 -.35 10.3 6.75" role="img" aria-label="Plano con tu posición"></svg>
+<nav aria-label="Ambientes"></nav>
+<p id="ayuda"></p>
+<div id="palanca" aria-hidden="true"><i></i></div>
+<section id="carga"><div><h2 id="titulo">Recorrido del cuarto</h2><p id="estado">Cargando el modelo</p><progress id="barra" max="1" value="0"></progress></div></section>
+<script>if(location.protocol==='file:'){document.getElementById('estado').textContent='Para verlo en tu Mac, abre "Abrir recorrido.command", en la carpeta de arriba. Con doble clic en este archivo el navegador no deja cargar el 3D.';document.getElementById('barra').hidden=true}</script>
+<script type="module" src="recorrido.js"></script>
+</body></html>

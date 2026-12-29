@@ -91,7 +91,8 @@ verdad.
 **Real hoy:**
 
 - Proyectos completos: **Frontera** y **PretorIA**, los dos en equipo y en la Universidad de los Andes (los
-  créditos van siempre). **Mordiendo el polvo**, serie de fotos de mayo de 2025. **I Don’t Like Sand**, corto de
+  créditos van siempre). **El cuarto**, un cuarto en 3D que se camina en el navegador (los cuadros
+  del muro son de Hirohiko Araki: el crédito va siempre). **I Don’t Like Sand**, corto de
   unos 20 segundos. **SIICOR** está completo pero oculto: PretorIA lo reemplaza.
 - El prototipo de PretorIA funciona y está grabado: estadísticas y departamentos que se abren, carpetas por caso y
   exportar a Excel. No tiene botón de compartir.

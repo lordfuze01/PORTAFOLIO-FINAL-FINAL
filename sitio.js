@@ -309,3 +309,22 @@ window.fichaCorta = function (p) {
     document.querySelectorAll('.franjas li').forEach(function (f) { mirar.observe(f); });
   }
 })();
+
+// El recorrido del cuarto (a.paseo, en Business y en su ficha). Con mouse y pantalla grande
+// se abre en el mismo sitio de la foto; en celular el enlace lleva a su pagina, donde cabe.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a.paseo');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  if (!matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches || location.protocol === 'file:') return;
+  e.preventDefault();
+  var caja = document.createElement('div'), marco = document.createElement('iframe');
+  caja.className = 'paseo';
+  marco.title = document.documentElement.lang === 'en' ? a.dataset.paseoEn : a.dataset.paseo;
+  marco.allow = 'fullscreen';
+  marco.addEventListener('load', function () { marco.focus({ preventScroll: true }); });
+  marco.src = a.getAttribute('href');
+  caja.appendChild(marco);
+  a.replaceWith(caja);
+  caja.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); // entero, debajo del menu
+  if (window.companero) window.companero.revisar();
+});
