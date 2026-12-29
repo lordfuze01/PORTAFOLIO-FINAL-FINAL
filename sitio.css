@@ -16,7 +16,7 @@
 .titulo { font-size: clamp(1.7rem, 3vw, 2.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; max-width: 18ch; text-wrap: balance; }
 .enlace { display: inline-block; color: inherit; font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
 .enlace:hover { color: var(--accent, #788F98); }
-.enlace:focus-visible { outline: 2px solid #788F98; outline-offset: 3px; }
+.enlace:focus-visible { outline: 2px solid #6A818B; outline-offset: 3px; }
 
 /* ---------- Menu lateral: boton y panel ---------- */
 .menu-toggle {
@@ -49,7 +49,7 @@
 .menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(2) { opacity: 0; }
 .menu-toggle[aria-expanded="true"] .menu-toggle__icon span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-.menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.menu-toggle:focus-visible { outline: 2px solid #6A818B; outline-offset: 4px; }
 .menu-toggle.sin-anillo-foco:focus-visible { outline: none; }
 
 .menu-overlay {
@@ -97,7 +97,7 @@
 .menu-panel__link .line > span { display: block; will-change: transform; }
 .menu-panel__link:hover,
 .menu-panel__link.is-active { color: #F6F4F3; }
-.menu-panel__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.menu-panel__link:focus-visible { outline: 2px solid #6A818B; outline-offset: 4px; }
 .menu-panel__link.sin-anillo-foco:focus-visible { outline: none; }
 
 .menu-panel__contact {
@@ -115,7 +115,9 @@
   transition: color 0.25s ease;
 }
 .menu-panel__contact a:hover { color: var(--bone); }
-.menu-panel__contact a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.menu-panel__contact .idioma { min-height: 2.75rem; align-self: flex-start; margin: 0; padding: 0; color: #B1A6A0; font-size: 1.1rem; letter-spacing: 0; }
+.menu-panel__contact .idioma:hover { color: var(--bone); }
+.menu-panel__contact a:focus-visible, .menu-panel__contact .idioma:focus-visible { outline: 2px solid #6A818B; outline-offset: 3px; }
 
 @media (max-width: 640px) {
   .menu-panel { width: 100vw; border-left: 0; }
@@ -139,7 +141,7 @@
 }
 .barra nav a { opacity: 0.72; transition: opacity 0.25s; }
 .barra nav a[aria-current], .barra nav a:hover { opacity: 1; }
-.barra a:focus-visible, .idioma:focus-visible { outline: 2px solid #788F98; outline-offset: -8px; opacity: 1; }
+.barra a:focus-visible, .idioma:focus-visible { outline: 2px solid #6A818B; outline-offset: -8px; opacity: 1; }
 .barra__raya { position: absolute; left: -0.85rem; top: 50%; width: 0.42rem; height: 0.42rem; margin-top: -0.22rem; background: currentColor; view-transition-name: raya; }
 .barra .barra__correo { text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 500; }
 .barra__correo svg { width: 0.62em; height: 0.62em; margin-left: 0.45em; fill: none; stroke: currentColor; stroke-width: 11; transition: transform 0.35s var(--curva); }
@@ -333,7 +335,7 @@ html:active-view-transition-type(a-personal)::view-transition-new(root) { animat
   .franja__foto { transition-delay: calc(var(--i, 0) * 0.09s); }
 }
 .franja:focus-visible .franja__foto, .is-on > .franja .franja__foto { clip-path: inset(0); transform: none; }
-.franja:focus-visible { outline: 2px solid #788F98; outline-offset: -4px; }
+.franja:focus-visible { outline: 2px solid #6A818B; outline-offset: -4px; }
 @media (hover: hover) {
   .franja:hover { padding-block: clamp(3rem, 11vh, 7rem); }
   .franja:hover .franja__foto { clip-path: inset(0); transform: none; }
@@ -354,14 +356,14 @@ html:active-view-transition-type(a-personal)::view-transition-new(root) { animat
 .contactos b { font-size: clamp(1.15rem, 3.8vw, 3.4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; }
 .contactos a:is(:hover, :focus-visible) { background: #EDE7E4; color: #211B18; }
 .contactos a:is(:hover, :focus-visible) span { color: #5E524C; }
-.contactos a:focus-visible { outline: 2px solid #788F98; outline-offset: -4px; }
+.contactos a:focus-visible { outline: 2px solid #6A818B; outline-offset: -4px; }
 @media (max-width: 649px) { .contactos a { grid-template-columns: minmax(0, 1fr); row-gap: 0.3rem; } .contactos b { font-size: clamp(1.1rem, 6vw, 2.2rem); } }
 
 /* El pie de Proyectos y Contacto: un solo renglon, como el cierre de la home y de Business. */
 .pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 0 var(--m) var(--m); font-size: 1.1rem; line-height: 1.5; color: #B1A6A0; }
 .pie a { color: #EDE7E4; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .pie a:hover { color: #93A9B2; }
-.pie a:focus-visible { outline: 2px solid #788F98; outline-offset: 3px; }
+.pie a:focus-visible { outline: 2px solid #6A818B; outline-offset: 3px; }
 
 /* ---------- 5. La cita de Dune (leerCita en sitio.js) ----------
    Se queda clavada mientras se prende palabra por palabra. Knox la lee parado en el
@@ -392,7 +394,7 @@ html:active-view-transition-type(a-personal)::view-transition-new(root) { animat
 div.paseo { background: none; }
 a.paseo:hover .paseo__ir { background: #788F98; }
 a.paseo:hover .paseo__ir svg { transform: translateX(0.25em); }
-a.paseo:focus-visible { outline: 3px solid #788F98; outline-offset: 3px; }
+a.paseo:focus-visible { outline: 3px solid #6A818B; outline-offset: 3px; }
 @media (max-width: 720px) { a.paseo { aspect-ratio: 4 / 5; } }
 @media (prefers-reduced-motion: reduce) { .paseo__ir, .paseo__ir svg { transition: none; } }
 

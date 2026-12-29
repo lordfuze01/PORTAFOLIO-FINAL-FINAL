@@ -247,21 +247,25 @@ window.PROYECTOS = [
 
   {
     // Los cuadros del muro son de Hirohiko Araki: el credito va siempre. El 3D esta en recorrido/.
-    id: 'cuarto',
+    // La muestra es el cuarto de recorrido/. Antes se llamaba "El cuarto" (#cuarto).
+    id: 'ni-un-ladrillo',
     portada: 2,
     categoria: 'grafico',
-    nombre: 'El cuarto',
+    nombre: 'Ni un ladrillo',
     tapa: 'imagenes/cuarto-ventanal.jpg',
     encuadre: '50% 50%',
     sombra: 0.4,
-    tipo: 'Architectural visualization · Interactive 3D',
-    tipoEs: 'Visualización arquitectónica · 3D interactivo',
+    tipo: 'Viewer for real-estate companies · Interactive 3D',
+    tipoEs: 'Visualizador para inmobiliarias · 3D interactivo',
     descripcion:
-      'A bedroom that was never built and that you can walk through in the browser, with its ' +
-      'bathroom, its closet, its real measurements and the view from a high floor at sunset.',
+      'Ni un ladrillo means “not one brick”: it is a viewer for real-estate companies to show ' +
+      'their properties. Buyers walk through the place in the browser, look out of the window and ' +
+      'check the measurements, even before it is built. The sample is a bedroom on a high floor, ' +
+      'with its bathroom and its closet.',
     descripcionEs:
-      'Un cuarto que no se ha construido y que se camina en el navegador, con su baño, su ' +
-      'closet, sus medidas reales y la vista desde un piso alto al atardecer.',
+      'Un visualizador para que las inmobiliarias muestren sus inmuebles. Quien quiere comprar ' +
+      'camina el lugar en el navegador, mira por la ventana y revisa las medidas, aunque todavía ' +
+      'no esté construido. La muestra es un cuarto en un piso alto, con su baño y su closet.',
     ficha: [
       ['Date', 'December 2026', 'Diciembre de 2026'],
       ['Tools', 'Rhino, Blender, Three.js'],
@@ -270,8 +274,8 @@ window.PROYECTOS = [
     ],
     recorrido: {
       enlace: 'recorrido/',
-      titulo: '3D walkthrough of the room', tituloEs: 'Recorrido del cuarto en 3D',
-      boton: 'Walk through the room', botonEs: 'Caminar el cuarto',
+      titulo: '3D walkthrough of the sample property', tituloEs: 'Recorrido en 3D del inmueble de muestra',
+      boton: 'Step in and walk', botonEs: 'Entrar y caminar',
       alt: 'Bedroom with a hammock, a bookcase and a large window over the city', altEs: 'Cuarto con hamaca, estantería y un ventanal hacia la ciudad',
     },
     fotos: [
@@ -280,8 +284,8 @@ window.PROYECTOS = [
     proceso: [
       {
         titulo: 'The room', tituloEs: 'El cuarto',
-        texto: 'It was modelled to size in Rhino and furnished in Blender: the fabrics, the books, the plant and the hammock hanging in front of the window.',
-        textoEs: 'Se modeló a medida en Rhino y se vistió en Blender: las telas, los libros, la planta y la hamaca colgada frente al ventanal.',
+        texto: 'The sample was modelled to size in Rhino and furnished in Blender: the fabrics, the books, the plant and the hammock hanging in front of the window.',
+        textoEs: 'La muestra se modeló a medida en Rhino y se vistió en Blender: las telas, los libros, la planta y la hamaca colgada frente al ventanal.',
         fotos: [
           { src: 'imagenes/cuarto-ventanal.jpg', ancho: 2000, alto: 1250, alt: 'The bedroom facing the window, with the hammock and the bookcase', altEs: 'El cuarto hacia el ventanal, con la hamaca y la estantería' },
           { src: 'imagenes/cuarto-estanteria.jpg', ancho: 2000, alto: 1250, alt: 'Bookcase between the bathroom and closet doors', altEs: 'Estantería entre las puertas del baño y del closet' },

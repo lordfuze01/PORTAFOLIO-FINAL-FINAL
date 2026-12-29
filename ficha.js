@@ -10,9 +10,10 @@
 //     "clip" son videos cortos que se repiten; clic los pausa.
 //  3. La PIEZA VIVA: el capitulo que trae "pieza" es un dibujo en 3D que se carga al
 //     acercarse (Frontera: galopea.js; estilos al final de pagina.css).
-//  4. Las PESTAÑAS, arriba a la derecha: los demas proyectos, siempre a mano. Se pasa de
-//     uno a otro sin volver a cargar la pagina, con ellas, con las flechas del teclado o,
-//     al final, con el proyecto que sigue.
+//  4. El CANTO, a la derecha: una pestaña por proyecto, con su nombre y su color, como el
+//     indice cortado en el borde de una agenda. Al final, la puerta del que sigue, con su
+//     foto. Se pasa de uno a otro sin volver a cargar la pagina, con eso o con las flechas
+//     del teclado, y la hoja que llega se abre desde donde la tocaste.
 // El idioma es el del resto del sitio (sitio.js corre antes que este). Sin GSAP, con
 // "menos movimiento" o en pantallas de menos de 650px todo funciona igual, sin vuelos.
 (function () {
@@ -105,16 +106,18 @@
   }
 
   // ------------------------------------------------------------------
-  // LAS PESTAÑAS: una por proyecto, de su color. Con el cursor se abren y muestran cual es.
+  // EL CANTO: una pestaña por proyecto, de su color y con su nombre. Con el cursor se abre
+  // y muestra la foto. En celular queda solo la del que sigue, abajo.
   // ------------------------------------------------------------------
   var pestanas = document.createElement('nav');
   pestanas.className = 'pestanas';
   pestanas.setAttribute('aria-label', T.proyectos);
-  pestanas.innerHTML = proyectos.map(function (p, i) {
-    var f = window.fichaCorta(p), n = ('0' + (i + 1)).slice(-2);
-    return '<a class="pestana" data-ficha="' + p.id + '" href="' + esc(f.enlace) + '" aria-label="' + n + ' ' + esc(p.nombre) + '">' + n +
-      '<span class="pestana__solapa" aria-hidden="true"><img data-src="' + esc(f.foto) + '" alt=""' +
-      (p.encuadre ? ' style="object-position: ' + esc(p.encuadre) + '"' : '') + ' /><b>' + esc(p.nombre) + '</b></span></a>';
+  var FLECHA = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg>';
+  function encuadre(p) { return p.encuadre ? ' style="object-position: ' + esc(p.encuadre) + '"' : ''; }
+  pestanas.innerHTML = proyectos.map(function (p) {
+    var f = window.fichaCorta(p);
+    return '<a class="pestana" data-ficha="' + p.id + '" href="' + esc(f.enlace) + '"><span class="pestana__nombre">' + esc(p.nombre) + '</span>' + FLECHA +
+      '<span class="pestana__solapa" aria-hidden="true"><img data-src="' + esc(f.foto) + '" alt=""' + encuadre(p) + ' /><b>' + esc(p.nombre) + '</b>' + esc(f.tipo) + '</span></a>';
   }).join('');
   vista.before(pestanas);
   // Las fotos se piden cuando alguien se acerca, no antes.
@@ -122,6 +125,8 @@
     Array.prototype.forEach.call(pestanas.querySelectorAll('img[data-src]'), function (i) { i.src = i.getAttribute('data-src'); i.removeAttribute('data-src'); });
   }
   if (conMouse) { pestanas.addEventListener('pointerenter', pedirSolapas); pestanas.addEventListener('focusin', pedirSolapas); }
+  // La rueda sobre el canto tambien baja la ficha.
+  pestanas.addEventListener('wheel', function (e) { vista.scrollTop += e.deltaY * (e.deltaMode ? 16 : 1); }, { passive: true });
 
   // ------------------------------------------------------------------
   // LA FICHA
@@ -213,7 +218,7 @@
     var paseo = p.recorrido
       ? '<a class="paseo" href="' + esc(p.recorrido.enlace) + '" data-paseo="' + esc(p.recorrido.tituloEs) + '" data-paseo-en="' + esc(p.recorrido.titulo) + '">' +
         '<img src="' + esc(p.tapa) + '" alt="' + esc(dato(p.recorrido, 'alt')) + '" /><span class="paseo__ir">' + esc(dato(p.recorrido, 'boton')) +
-        '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50H90M54 14L90 50L54 86" /></svg></span></a>'
+        FLECHA + '</span></a>'
       : '';
     var ficha = (p.ficha || []).map(function (fila) {
       var pronto = esPendiente(fila[1]);
@@ -240,7 +245,8 @@
       '</section>' +
       proceso.map(function (c, k) { return capitulo(c, k, p); }).join('') +
       '<a class="vista__sigue" data-ficha="' + sigue.id + '" href="trabajos-' + sigue.categoria + '.html#' + sigue.id + '">' +
-        '<span>' + T.sigue + '</span><strong>' + esc(sigue.nombre) + '</strong></a>';
+        '<span class="vista__sigue-texto"><span>' + T.sigue + '</span><span><strong>' + esc(sigue.nombre) + '</strong>' + esc(dato(sigue, 'tipo')) + '</span></span>' +
+        '<span class="vista__sigue-foto"><img src="' + esc(window.fichaCorta(sigue).foto) + '" alt="" loading="lazy" decoding="async"' + encuadre(sigue) + ' /></span></a>';
   }
 
   // La pieza viva: su archivo se pide una sola vez, al abrir su ficha.
@@ -343,6 +349,8 @@
       v.addEventListener('click', alternar);
       v.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); alternar(); } });
     });
+    // Con la puerta del que sigue a la vista, su boton de abajo (celular) sobra.
+    new IntersectionObserver(function (e) { pestanas.classList.toggle('is-final', e[e.length - 1].isIntersecting); }, { root: vista, threshold: 0.12 }).observe(vista.querySelector('.vista__sigue'));
     // La pieza se carga cuando falta poco para llegar a ella.
     var caja = vista.querySelector('.armado');
     if (caja) {
@@ -400,8 +408,11 @@
     quitarFoco();
     actual = p;
     document.title = p.nombre + ' · KNOX';
-    Array.prototype.forEach.call(pestanas.children, function (a) {
-      if (a.getAttribute('data-ficha') === p.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    var cual = proyectos.indexOf(p);
+    pestanas.classList.remove('is-final');
+    Array.prototype.forEach.call(pestanas.children, function (a, i) {
+      if (i === cual) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      a.classList.toggle('is-sigue', i === (cual + 1) % proyectos.length);
     });
     construirVista(p);
     vista.scrollTop = 0;
@@ -488,32 +499,55 @@
   });
 
   // DE UN PROYECTO A OTRO. Las tres paginas trabajos-* son iguales: cambia la direccion y
-  // la ficha se arma aqui mismo. El que llega entra como una cortina, por el lado hacia
-  // donde vas (data-pasa: pagina.css).
-  var paso = null, rumbo = null; // rumbo: a cual va, aunque la cortina todavia no abra
-  function pasar(p, sentido) {
+  // la ficha se arma aqui mismo. Desde el canto, la hoja que llega se abre desde su
+  // pestaña. La puerta del final ya es el comienzo de la otra ficha: sube entera, y la foto
+  // viaja hasta su sitio (pagina.css: tapa).
+  var paso = null, rumbo = null; // rumbo: a cual va, aunque la hoja todavia no abra
+  function recorte(el, sentido) {
+    var r = el && el.getBoundingClientRect();
+    if (!r || !r.width) return sentido > 0 ? 'inset(0px 0px 0px 100%)' : 'inset(0px 100% 0px 0px)'; // sin pestaña a la vista, por el lado
+    return 'inset(' + [r.top, window.innerWidth - r.right, window.innerHeight - r.bottom, r.left].map(function (n) { return Math.max(0, n).toFixed(1) + 'px'; }).join(' ') + ')';
+  }
+  function pasar(p, sentido, desde) {
     if (p === (rumbo || actual)) return;
     rumbo = p;
-    var raiz = document.documentElement;
+    var raiz = document.documentElement, puerta = desde && desde.matches('.vista__sigue') ? desde.getBoundingClientRect() : null, viajan = [];
     function cambiar() { abrir(p); document.getElementById('vistaTitulo').focus({ preventScroll: true }); }
     if (!document.startViewTransition || menosMovimiento || !sentido) { cambiar(); return; }
-    raiz.setAttribute('data-pasa', sentido > 0 ? 'sigue' : 'antes');
-    var este = paso = document.startViewTransition(cambiar);
-    function fin() { if (paso === este) raiz.removeAttribute('data-pasa'); }
-    este.ready.catch(function () {}); // si el navegador la salta, igual abre
+    function viaja(el) { el.style.viewTransitionName = 'tapa'; viajan.push(el); }
+    var de = recorte(desde || pestanas.querySelector('[data-ficha="' + p.id + '"]'), sentido);
+    if (puerta) viaja(desde.querySelector('img'));
+    raiz.setAttribute('data-pasa', puerta ? 'puerta' : 'canto');
+    var este = paso = document.startViewTransition(function () {
+      cambiar();
+      var primera = puerta && vista.querySelector('.paso__media img');
+      if (primera && primera.getAttribute('src') === window.fichaCorta(p).foto) viaja(primera);
+    });
+    function fin() {
+      viajan.forEach(function (el) { el.style.viewTransitionName = ''; });
+      if (paso === este) raiz.removeAttribute('data-pasa');
+    }
+    este.ready.then(function () {
+      function mover(que, ms, curva) { raiz.animate(que, { duration: ms, easing: curva, fill: 'both', pseudoElement: '::view-transition-new(root)' }); }
+      var curva = 'cubic-bezier(0.77, 0, 0.18, 1)';
+      if (!puerta) { mover({ clipPath: [de, 'inset(0px 0px 0px 0px)'] }, 800, curva); return; }
+      var borde = 'inset(0px ' + (window.innerWidth - puerta.right).toFixed(1) + 'px 0px 0px)'; // el canto se queda quieto
+      mover({ transform: ['translateY(' + Math.max(0, puerta.top).toFixed(1) + 'px)', 'translateY(0px)'], clipPath: [borde, borde] }, 800, curva);
+      mover({ opacity: [0, 1] }, 160, 'linear');
+    }).catch(function () {}); // si el navegador la salta, igual abre
     este.finished.then(fin, fin);
   }
-  function ir(p, sentido) {
+  function ir(p, sentido, desde) {
     pasos++;
     history.pushState({ pasos: pasos }, '', window.fichaCorta(p).enlace);
-    pasar(p, sentido);
+    pasar(p, sentido, desde);
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('.pestana, .vista__sigue');
     if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var p = buscar(a.getAttribute('data-ficha')), de = rumbo || actual;
     e.preventDefault();
-    if (p !== de) ir(p, a.matches('.vista__sigue') || proyectos.indexOf(p) > proyectos.indexOf(de) ? 1 : -1);
+    if (p !== de) ir(p, a.matches('.vista__sigue') || proyectos.indexOf(p) > proyectos.indexOf(de) ? 1 : -1, a);
   });
   // Atras y adelante del navegador, o una direccion escrita a mano.
   function porDireccion(e) {
@@ -524,9 +558,11 @@
   }
   window.addEventListener('popstate', porDireccion);
   window.addEventListener('hashchange', porDireccion);
+  // Proyectos que cambiaron de nombre: los links viejos siguen sirviendo.
+  var ANTES = { siicor: 'pretoria', cuarto: 'ni-un-ladrillo' };
   function delHash() {
     var id = decodeURIComponent(location.hash.slice(1));
-    return buscar(id === 'siicor' ? 'pretoria' : id); // el proyecto cambio de nombre: los links viejos siguen sirviendo
+    return buscar(ANTES[id] || id);
   }
 
   // ------------------------------------------------------------------
@@ -577,6 +613,9 @@
       }
     });
   }
+
+  // Si cambian el idioma en el menu, la ficha se arma otra vez.
+  document.addEventListener('idioma', function () { location.reload(); });
 
   var inicial = delHash();
   if (inicial) abrir(inicial); else location.replace('trabajos.html');

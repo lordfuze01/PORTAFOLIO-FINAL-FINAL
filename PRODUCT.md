@@ -91,8 +91,9 @@ verdad.
 **Real hoy:**
 
 - Proyectos completos: **Frontera** y **PretorIA**, los dos en equipo y en la Universidad de los Andes (los
-  créditos van siempre). **El cuarto**, un cuarto en 3D que se camina en el navegador (los cuadros
-  del muro son de Hirohiko Araki: el crédito va siempre). **I Don’t Like Sand**, corto de
+  créditos van siempre). **Ni un ladrillo**, un visualizador para que las inmobiliarias
+  muestren sus inmuebles: se caminan en el navegador, aunque estén en planos. La muestra es un cuarto con baño y closet
+  (los cuadros del muro son de Hirohiko Araki: el crédito va siempre). No tiene clientes: es una muestra propia. **I Don’t Like Sand**, corto de
   unos 20 segundos. **SIICOR** está completo pero oculto: PretorIA lo reemplaza.
 - El prototipo de PretorIA funciona y está grabado: estadísticas y departamentos que se abren, carpetas por caso y
   exportar a Excel. No tiene botón de compartir.
@@ -102,7 +103,6 @@ verdad.
 
 - **No existen clientes con nombre, logos, casos con métricas ni testimonios.** Nunca fabricarlos. Los beneficios
   de PretorIA se dicen como intención ("pensado para…"), no como resultado medido.
-- Un recorrido en Blender para el servicio de lugares: se hará con el usuario.
 
 ## Product Principles
 

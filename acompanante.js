@@ -46,7 +46,8 @@ document.addEventListener('DOMContentLoaded', function () {
     { en: '#tirador', relevo: '#linea' },
     { en: '.telefono', lado: 'centro', tam: 0.85 },
     { en: '.cine__marco', dentro: 26, tam: 0.85, mira: [-13, 12], torpe: 'plasta' },
-    { en: '.lugar .paseo', dentro: 26, tam: 0.85, gesto: 'curioso', torpe: 'resbala' },
+    { en: '.lugar .paseo', dentro: 26, tam: 0.85, gesto: 'curioso', solo: 'ancho', torpe: 'resbala' },
+    { en: '.plano', dentro: 10, tam: 0.85, gesto: 'curioso', solo: 'celu', torpe: 'resbala' },
     { en: '.hilo', borde: 'medio', canto: [ARENA, TAUPE], solo: 'ancho', torpe: 'resbala' },
     { en: '.hilo li.ia', canto: [ARENA, TAUPE], solo: 'celu' },
     { en: '.enviar', dentro: 18, tam: 0.85, gesto: 'feliz' }

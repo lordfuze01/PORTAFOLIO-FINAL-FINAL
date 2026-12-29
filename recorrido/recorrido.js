@@ -1,4 +1,4 @@
-// Recorrido del cuarto. Coordenadas del plano (x,y,z) en metros como en Rhino/Blender; en Three.js son (x,z,-y).
+// "Ni un ladrillo": el recorrido de la muestra. Coordenadas del plano (x,y,z) en metros como en Rhino/Blender; en Three.js son (x,z,-y).
 import * as THREE from 'three';
 import {GLTFLoader} from './lib/addons/loaders/GLTFLoader.js';
 import {EXRLoader} from './lib/addons/loaders/EXRLoader.js';
@@ -9,11 +9,12 @@ const $=i=>document.getElementById(i), V=(x,y,z)=>new THREE.Vector3(x,z,-y), M='
 const movil=matchMedia('(pointer:coarse)').matches, quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // idioma: el que se escogio en el resto del sitio (sitio.js); si no hay, el del navegador
 let L10=null; try{L10=localStorage.getItem('knox-idioma')}catch{} const en=L10?L10==='en':!/^es/i.test(navigator.language||'');
-const T10=en?{carga:'Loading the model',luz:'Turning on the evening light',medidas:'Measures',completa:'Full screen',volver:'Back',titulo:'Room walkthrough',alto:'3.10 m high',ventana:'Window',dedo:'Drag to look. Tap the floor or use the stick to walk.',mouse:'Drag to look. Walk with WASD or the arrows, or click on the floor.',fallo:'The walkthrough could not load',recarga:'Reload the page.',vista:'3D view of the room. Arrows or WASD to walk, drag to look.',plano:'Floor plan with your position',ambientes:'Rooms'}
-  :{carga:'Cargando el modelo',luz:'Encendiendo la luz de la tarde',medidas:'Medidas',completa:'Pantalla completa',volver:'Volver',titulo:'Recorrido del cuarto',alto:'3,10 m de alto',ventana:'Ventanal',dedo:'Arrastra para mirar. Toca el piso o usa la palanca para caminar.',mouse:'Arrastra para mirar. Camina con WASD o las flechas, o haz clic en el piso.',fallo:'No se pudo cargar el recorrido',recarga:'Recarga la página.',vista:'Vista en 3D del cuarto. Flechas o WASD para caminar, arrastra para mirar.',plano:'Plano con tu posición',ambientes:'Ambientes'};
+const T10=en?{carga:'Loading the model',luz:'Turning on the evening light',medidas:'Measures',completa:'Full screen',volver:'Back',titulo:'Ni un ladrillo',alto:'3.10 m high',ventana:'Window',dedo:'Drag to look. Tap the floor or use the stick to walk.',mouse:'Drag to look. Walk with WASD or the arrows, or click on the floor.',fallo:'The walkthrough could not load',recarga:'Reload the page.',vista:'3D view of the room. Arrows or WASD to walk, drag to look.',plano:'Floor plan with your position',ambientes:'Rooms'}
+  :{carga:'Cargando el modelo',luz:'Encendiendo la luz de la tarde',medidas:'Medidas',completa:'Pantalla completa',volver:'Volver',titulo:'Ni un ladrillo',alto:'3,10 m de alto',ventana:'Ventanal',dedo:'Arrastra para mirar. Toca el piso o usa la palanca para caminar.',mouse:'Arrastra para mirar. Camina con WASD o las flechas, o haz clic en el piso.',fallo:'No se pudo cargar el recorrido',recarga:'Recarga la página.',vista:'Vista en 3D del cuarto. Flechas o WASD para caminar, arrastra para mirar.',plano:'Plano con tu posición',ambientes:'Ambientes'};
 document.documentElement.lang=en?'en':'es'; document.title=T10.titulo+' · KNOX';
 for(const [i,t] of [['estado','carga'],['medidas','medidas'],['completa','completa'],['volver','volver'],['titulo','titulo']]) $(i).textContent=T10[t];
 $('vista').setAttribute('aria-label',T10.vista);$('plano').setAttribute('aria-label',T10.plano);document.querySelector('nav').setAttribute('aria-label',T10.ambientes);
+if(new URLSearchParams(location.search).get('plano')==='afuera') document.body.classList.add('plano-afuera'); // la pagina que lo incrusta ya trae el plano
 if(self!==top) $('volver').hidden=true; // dentro de otra pagina ya hay como volver
 else $('volver').addEventListener('click',e=>{if(document.referrer.startsWith(location.origin+'/')&&history.length>1){e.preventDefault();history.back()}});
 const OJOS=1.6, PASO=1.5, num=(n,d=2)=>en?n.toFixed(d):n.toFixed(d).replace('.',',');
@@ -202,7 +203,9 @@ function dibujar(){pose();interfaz();revelar()}
 function ciclo(t){const real=(t-antes)/1000,dt=Math.min(.05,real);antes=t;mover(dt); // solo se dibuja si algo cambio
   const k=[yo.x,yo.y,yo.g,yo.i,sala,ver,escala,innerWidth,innerHeight].join();if(k===hecho)return;hecho=k;dibujar();
   if(++cuadros>30&&real<.5){lento=real>.030?lento+1:Math.max(0,lento-1);if(lento>45&&escala>.8){escala=Math.max(.8,escala*.8);lento=0;medir()}}}
-cargar().then(async d=>{armar(d);pose();dibujar();$('carga').classList.add('fuera');setTimeout(()=>$('carga').remove(),900);
+cargar().then(async d=>{armar(d);
+  {const s=SALAS[location.hash.slice(1)];if(s){const [x,y,a,b]=s.ir,p=cerca(x,y);if(p){yo.x=p[0];yo.y=p[1];yo.g=rumbo(a-p[0],b-p[1])}}} // recorrido/#bano empieza en el bano
+  pose();dibujar();$('carga').classList.add('fuera');setTimeout(()=>$('carga').remove(),900);
   ayuda.textContent=movil?T10.dedo:T10.mouse;
   window.recorrido={yo,cam,R,escena,mover,dibujar,irSala,ir,libre,tocar,get ruta(){return ruta},teclas};new IntersectionObserver(v=>R.setAnimationLoop(v.at(-1).isIntersecting?ciclo:null)).observe(lienzo)
 }).catch(e=>{console.error(e);$('estado').textContent=T10.fallo+' ('+e.message+'). '+T10.recarga;window.fallo=String(e.stack||e)});

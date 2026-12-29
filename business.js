@@ -243,6 +243,59 @@
   }, { threshold: 0.3 }).observe(cine);
   avanzar();
 
+  // ==================== EL PLANO de "Ni un ladrillo" ====================
+  // Cada ambiente es un boton. Cierra o abre la foto que le toca y, si el recorrido en 3D ya
+  // esta abierto (sitio.js avisa con 'paseo'), lo lleva caminando hasta alla. Entonces el
+  // plano tambien dice donde estas y hacia donde miras.
+  var plano = document.getElementById('plano'), salas = Array.prototype.slice.call(plano.querySelectorAll('button'));
+  var yo = plano.querySelector('.plano__yo'), marco = null, pedida = '';
+  function prender(k) {
+    if (plano.dataset.sala === k) return;
+    plano.dataset.sala = k;
+    salas.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sala === k); });
+  }
+  function traerFotos() { // las otras dos se piden cuando alguien se acerca al plano
+    document.querySelectorAll('.lugar img[data-src]').forEach(function (i) {
+      i.srcset = i.dataset.srcset; i.src = i.dataset.src;
+      i.removeAttribute('data-src'); i.removeAttribute('data-srcset');
+      i.loading = 'eager';
+    });
+  }
+  ['pointerenter', 'focusin', 'touchstart'].forEach(function (e) { plano.addEventListener(e, traerFotos, { passive: true, once: true }); });
+  plano.addEventListener('click', function (e) {
+    var b = e.target.closest('button'), enlace = document.querySelector('.lugar a.paseo');
+    if (!b) return;
+    var k = pedida = b.dataset.sala;
+    traerFotos();
+    prender(k);
+    if (marco) { if (mundo()) mundo().irSala(k); return; }
+    enlace.href = 'recorrido/' + (k === 'cuarto' ? '' : '#' + k);
+    enlace.querySelectorAll('img').forEach(function (i) { i.classList.toggle('is-on', i.dataset.sala === k); });
+  });
+  function mundo() { try { return marco.contentWindow.recorrido; } catch (e) { return null; } }
+  document.addEventListener('paseo', function (e) {
+    if (!e.detail.closest('.lugar')) return;
+    marco = e.detail;
+    var desde = pedida = plano.dataset.sala, antes = '';
+    (function mirar() {
+      requestAnimationFrame(mirar);
+      var r = mundo();
+      if (!r) return;
+      if (!plano.classList.contains('is-vivo')) { plano.classList.add('is-vivo'); if (pedida !== desde) r.irSala(pedida); }
+      var p = 'translate(' + r.yo.x.toFixed(3) + ' ' + (6 - r.yo.y).toFixed(3) + ') rotate(' + (-r.yo.g * 180 / Math.PI).toFixed(1) + ')';
+      if (p !== antes) yo.setAttribute('transform', antes = p);
+      if (!r.ruta) prender(r.yo.x > -0.1 ? 'cuarto' : r.yo.y < 2.5 ? 'bano' : 'closet'); // mientras va en camino queda prendido el destino
+    })();
+  });
+  if (!quieto) {
+    plano.classList.add('espera');
+    new IntersectionObserver(function (entradas, obs) {
+      if (!entradas[entradas.length - 1].isIntersecting) return;
+      plano.classList.remove('espera');
+      obs.disconnect();
+    }, { threshold: 0.35 }).observe(plano);
+  }
+
   // ==================== EL HILO se cose al llegar ====================
   var hilo = document.getElementById('hilo');
   if (!quieto) {

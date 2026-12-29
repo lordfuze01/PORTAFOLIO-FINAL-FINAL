@@ -165,6 +165,10 @@
       boton.lang = l === 'es' ? 'en' : 'es';
       boton.setAttribute('aria-label', l === 'es' ? 'EN, switch to English' : 'ES, cambiar a español');
     }
+    var secciones = document.querySelector('nav[aria-label="Main navigation"], nav[aria-label="Menú principal"]');
+    if (secciones) secciones.setAttribute('aria-label', l === 'es' ? 'Menú principal' : 'Main navigation');
+    var arriba = document.querySelector('.barra nav');
+    if (arriba) arriba.setAttribute('aria-label', l === 'es' ? 'Páginas' : 'Pages');
     document.dispatchEvent(new CustomEvent('idioma', { detail: l }));
   }
 
@@ -310,7 +314,7 @@ window.fichaCorta = function (p) {
   }
 })();
 
-// El recorrido del cuarto (a.paseo, en Business y en su ficha). Con mouse y pantalla grande
+// El recorrido de "Ni un ladrillo" (a.paseo, en Business y en su ficha). Con mouse y pantalla grande
 // se abre en el mismo sitio de la foto; en celular el enlace lleva a su pagina, donde cabe.
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a.paseo');
@@ -322,9 +326,11 @@ document.addEventListener('click', function (e) {
   marco.title = document.documentElement.lang === 'en' ? a.dataset.paseoEn : a.dataset.paseo;
   marco.allow = 'fullscreen';
   marco.addEventListener('load', function () { marco.focus({ preventScroll: true }); });
-  marco.src = a.getAttribute('href');
+  // En Business el plano de la pagina hace de plano del recorrido (business.js).
+  marco.src = a.closest('.lugar') ? a.getAttribute('href').replace('recorrido/', 'recorrido/?plano=afuera') : a.getAttribute('href');
   caja.appendChild(marco);
   a.replaceWith(caja);
   caja.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); // entero, debajo del menu
   if (window.companero) window.companero.revisar();
+  document.dispatchEvent(new CustomEvent('paseo', { detail: marco }));
 });

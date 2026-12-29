@@ -7,6 +7,7 @@ colors:
   hueso-titular: "#F6F4F3"
   pizarra-senal: "#788F98"
   pizarra-texto: "#93A9B2"
+  pizarra-foco: "#6A818B"
   arena-apagada: "#C9C0BA"
   gris-lectura: "#B1A6A0"
   gris-nota: "#9A8B82"
@@ -149,7 +150,7 @@ components:
 El sitio es un cuarto de revelado. Lo que no es imagen se apaga en un taupe casi negro (#211B18, sombra de
 PANTONE 2474 C) para que la luz la ponga el trabajo. Cuando la sala se prende, pasa a arena (#EDE7E4): positivo y
 negativo de la misma foto. Lo que separa los dos es **una línea**, y encima de las líneas vive Knox. El acento
-(#788F98, PANTONE 3526 C puro) es una luz fría y escasa: el hilo, el hover y el foco del teclado.
+(#788F98, PANTONE 3526 C puro) es una luz fría y escasa: el hilo y el hover; un paso más oscura, el foco del teclado.
 
 La densidad es baja a propósito. Todo arranca en el mismo margen y las líneas de las listas cortan la ventana de
 lado a lado. No hay tarjetas, cajas ni íconos decorativos: la unidad de construcción es la **fila separada por una
@@ -184,9 +185,11 @@ hue ~22°). El gris azulado (PANTONE 3526 C) entra tal cual como único acento. 
 ### Primary
 
 - **Pizarra Señal** (#788F98 — PANTONE 3526 C puro): el único acento. Vive en el hilo, el hover de los botones, el
-  `outline` de foco y el `::selection`. Nunca como fondo de un área grande.
+  `::selection`. Nunca como fondo de un área grande.
 - **Pizarra de Texto** (#93A9B2): el mismo acento, un punto más claro, para cuando el acento es letra sobre taupe
   (7:1). El puro no alcanza el contraste.
+- **Pizarra de Foco** (#6A818B): el mismo acento, un paso más oscuro, solo para el contorno del teclado. Pasa de 3:1
+  sobre arena y sobre taupe; el puro se queda en 2,8:1 sobre arena.
 
 ### Neutral
 
@@ -370,7 +373,7 @@ la foto se acerca; no se aclara, porque se perdería el nombre.
 
 - **Primario:** un bloque sólido, arena sobre taupe o taupe sobre arena, radio 4px, 700. Al señalarlo pasa al acento.
 - **Enlace:** 700 con una línea debajo. Es la acción secundaria ("Prefiero por correo", "Ver el proyecto").
-- **Focus:** contorno de 2px en el acento, a 3px.
+- **Focus:** contorno de 2px en Pizarra de Foco, a 3px.
 
 ### Inputs / Fields
 
@@ -397,20 +400,33 @@ la hoja y las fotos, y entre foto y foto, va la misma junta.
 
 Arena y taupe son la paleta de base; cada proyecto con identidad propia la cambia por la suya (`[data-ficha]` en
 `pagina.css`): Frontera en rosa `#E8BFB9` y vino `#661C33`; PretorIA en su vino tinto `#7A1D20` con pared `#EDEFF2`;
-Mordiendo el polvo en `#0A0A0A` y `#E9E9E9`. El texto siempre a 4.5:1 o más sobre su hoja.
+Ni un ladrillo en arena cálida `#F1DCC2` y terracota `#5A1D0C`; Mordiendo el polvo en `#0A0A0A` y `#E9E9E9`. El texto siempre a 4.5:1 o más sobre su hoja.
 
 El texto se queda quieto mientras pasan sus imágenes, y si la lista tiene una fila por foto se enciende la de la foto que
 se está viendo. Solo el nombre y los títulos de capítulo van en negrita. "Volver" arriba a la izquierda; abajo, el índice.
-El cursor es una etiqueta: "Ampliar" sobre una foto y "Cerrar" cuando está grande. Termina en el siguiente proyecto, con
-la paleta de ese proyecto. En <650px va apilada, con "Volver" y las pestañas fijos abajo. Todo sale de `proyectos.js` y
+El cursor es una etiqueta: "Ampliar" sobre una foto y "Cerrar" cuando está grande. Termina en la puerta del siguiente
+proyecto. En <650px va apilada, con "Volver" y el que sigue fijos abajo. Todo sale de `proyectos.js` y
 `ficha.js`.
 
-### Pestañas de proyecto
+### El canto (componente firma)
 
-Los demás proyectos, siempre a mano mientras se lee una ficha: una pestaña por proyecto, con su número y su color, pegada
-al botón del menú. La actual lleva el mismo cuadrito del menú de arriba. Con el cursor o con el teclado se abre una solapa
-con la foto y el nombre. Se cambia con un clic o con ← y →, y el que llega entra con la cortina diagonal de Personal y
-Business, por el lado hacia donde va. En celular miden 44px y van abajo a la derecha, frente a "Volver", sin solapa.
+Los demás proyectos, siempre a mano mientras se lee una ficha, como el índice cortado de una agenda. Una columna de
+3,25rem en el borde derecho, afuera de las fotos: arriba el botón del menú y debajo una pestaña por proyecto, con su
+**nombre** en vertical y su color. La abierta se funde con la pared y lleva el cuadrito. Con el cursor o el teclado sale una
+solapa con la foto, el nombre y el tipo. La hoja nueva se abre desde la pestaña que se tocó. También sirven ← y →.
+
+En celular no hay columna: abajo van "Volver" y el nombre del proyecto que sigue, de 44px.
+
+### La puerta
+
+El final de una ficha ya es el comienzo de la otra: su nombre en el sitio y el tamaño del título, y su foto en la pared, con su
+paleta. Al tocarla, la hoja sube y la foto viaja a su lugar. Cuando está a la vista, el botón de abajo en celular se esconde.
+
+### El plano (Business, `#lugar`)
+
+El plano del inmueble es el control. Está a escala, en metros, y cada ambiente es un botón: el escogido va en negativo y
+cambia la foto de la derecha. Con el recorrido abierto, el mismo plano lleva a cada ambiente y muestra dónde está la
+persona y hacia dónde mira. Los muros se dibujan al llegar.
 
 ## Do's and Don'ts
 

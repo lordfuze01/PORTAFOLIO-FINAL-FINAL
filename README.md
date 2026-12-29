@@ -17,7 +17,7 @@ servidor (`python3 -m http.server`).
   la ficha de un proyecto (`ficha.js`), según el `#id` de la dirección. Sin `#id` llevan a
   `trabajos.html`.
 - `contacto.html` — contacto.
-- `recorrido/` — el cuarto en 3D que se camina (Three.js, sin compilar nada). Se abre solo o dentro de
+- `recorrido/` — Ni un ladrillo: el inmueble en 3D que se camina (Three.js, sin compilar nada). Se abre solo o dentro de
   Business y de su ficha. El original (Rhino, Blender y los scripts) vive fuera del repo.
 - `mordiendo.html` — solo redirige el link viejo.
 

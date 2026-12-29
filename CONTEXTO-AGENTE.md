@@ -946,3 +946,17 @@ Pedidos del usuario y cómo quedaron:
 - **`_headers`:** `/recorrido/*` tiene su propia CSP (texturas `blob:` y marco del mismo sitio). El resto sigue sin poder
   incrustarse. Solo se puede probar con `npx wrangler dev`.
 - El usuario decidió dejar los cuadros de JoJo: es una muestra de portafolio, no se vende. El crédito a Araki va en la ficha.
+
+### Ni un ladrillo, el canto y el plano (2026-12-28)
+- Pedido del usuario: el proyecto es un visualizador para que las inmobiliarias muestren sus inmuebles, con un nombre
+  llamativo; mejorar cómo se ve en Business; cambiar la forma de pasar entre proyectos; y un audit con impeccable y
+  ui-ux-pro-max. Dejó las decisiones en manos del agente.
+- **Nombre:** `cuarto` pasó a `ni-un-ladrillo`. El link viejo (`#cuarto`) sigue sirviendo (`ANTES`, en `ficha.js`).
+- **El canto y la puerta** reemplazan las pestañas con número de arriba a la derecha (DESIGN.md los describe).
+- **Transición:** el canto ya no lleva `view-transition-name`. En Safari la hoja nueva se pintaba encima y lo escondía.
+- **El plano:** bloque "EL PLANO" de `business.js`. Habla con el recorrido por `contentWindow.recorrido` (`irSala`, `yo`,
+  `ruta`). `recorrido/?plano=afuera` esconde el plano y los botones de adentro; `#bano` y `#closet` escogen dónde empieza.
+- **Audit:** foco del teclado a más de 3:1, controles de 44px en celular, Business y el idioma en el menú de las fichas, y la
+  sección completa en una pantalla desde 1280×800. Probado en WebKit de 320 a 1920px. Falta un celular real y un lector
+  de pantalla.
+- Para probar en local, un servidor sin caché: con `python -m http.server`, WebKit sirve el JS viejo.
