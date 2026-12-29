@@ -39,131 +39,38 @@ em { font-style: italic; color: var(--accent); }
 }
 
 /* =========================================================
-   LA FICHA DE UN PROYECTO (trabajos-grafico / -estrategia / -audiovisual)
+   PROYECTOS: LA LISTA Y LA FICHA DE CADA UNO (trabajos*.html)
    El contenido sale de proyectos.js y el comportamiento de ficha.js.
+
+   Un solo marco: arriba el menu del sitio, a la izquierda la HOJA (arena) con lo que se lee
+   y a la derecha la PARED (taupe) con lo que se ve. Son los dos colores de toda la seccion;
+   los demas los ponen las imagenes. Lo que esta señalado se voltea: taupe con letra arena.
    ========================================================= */
-.ficha-pagina { overflow: hidden; }   /* la que baja es la ficha */
-
-/* Casilla de un proyecto que aun no tiene fotos (proyectos.js con
-   fotos: []): un taupe un punto mas claro y "Coming soon". */
-.mz-hueco {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: #2A231F;
-  color: var(--muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.vista__foto--hueco { aspect-ratio: 4 / 3; cursor: default; }
-
-/* EL CANTO: los proyectos en el borde derecho, como el indice cortado de una agenda
-   (ficha.js). Arriba el menu y debajo una pestaña por proyecto, con su nombre y su color.
-   La abierta se funde con la pared. Va afuera de las fotos: nunca las tapa. */
-.ficha-pagina { --canto: 3.25rem; --barra: 3.8rem; }
-.pestanas { position: fixed; z-index: 50; top: var(--barra); right: 0; bottom: 0; width: var(--canto); display: flex; flex-direction: column; }
-.pestana { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; background: var(--hoja-ficha); color: var(--fg); font-size: 1rem; font-weight: 700; line-height: 1; text-decoration: none; }
-.pestana[aria-current] { background: var(--pared); color: var(--hoja-ficha); }
-.pestana[aria-current]::before { content: ''; width: 0.42rem; height: 0.42rem; background: currentColor; }
-.pestana__nombre { writing-mode: vertical-rl; white-space: nowrap; min-height: 0; padding-inline: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
-@media (max-height: 720px) and (min-width: 650px) { .pestana { gap: 0.4rem; font-size: 0.88rem; } }
-.pestana > svg { display: none; }
-.pestana:focus-visible { z-index: 2; outline: 2px solid currentColor; outline-offset: -6px; }
-/* Al señalarla sale la solapa, hacia la izquierda: la foto, el nombre y que es. */
-.pestana__solapa { position: absolute; top: 0; right: 100%; display: flex; flex-direction: column; width: 18rem; height: max(100%, 13rem); padding: 0 0.9rem 0.9rem; background: var(--hoja-ficha); color: var(--suave); font-size: 0.9rem; font-weight: 400; line-height: 1.35; visibility: hidden; clip-path: inset(0 0 0 100%); transition: clip-path 0.4s var(--curva), visibility 0s 0.4s; }
-.pestana:nth-last-child(-n + 2) .pestana__solapa { top: auto; bottom: 0; }
-.pestana__solapa img { flex: 1 1 0; min-height: 0; width: calc(100% + 1.8rem); margin: 0 -0.9rem 0.8rem; object-fit: cover; }
-.pestana__solapa b { color: var(--fg); font-size: 1.1rem; letter-spacing: -0.02em; }
-.pestana:not([aria-current]):focus-visible .pestana__solapa { visibility: visible; clip-path: inset(0); transition: clip-path 0.4s var(--curva); }
-@media (hover: hover) { .pestana:not([aria-current]):hover { z-index: 1; } .pestana:not([aria-current]):hover .pestana__solapa { visibility: visible; clip-path: inset(0); transition: clip-path 0.4s var(--curva); } }
-@media (prefers-reduced-motion: reduce) { .pestana .pestana__solapa { transition: none; } }
-
-/* El paso de un proyecto a otro (lo mueve ficha.js). Desde el canto, la hoja nueva se abre
-   desde su pestaña y la vieja se apaga. Desde la puerta del final, la hoja sube y la foto
-   viaja a su sitio. El menu va con la hoja: aparte, Safari lo esconde mientras tanto. */
-html[data-pasa] .menu-toggle { view-transition-name: none; }
-html[data-pasa]::view-transition-old(root), html[data-pasa]::view-transition-new(root) { mix-blend-mode: normal; }
-html[data-pasa]::view-transition-old(root), html[data-pasa]::view-transition-new(root) { animation: none; }
-html[data-pasa="canto"]::view-transition-old(root) { animation: cortina-apaga 0.8s cubic-bezier(0.77, 0, 0.18, 1) both; }
-html[data-pasa]::view-transition-group(tapa) { animation-duration: 0.8s; animation-timing-function: cubic-bezier(0.77, 0, 0.18, 1); }
-html[data-pasa]::view-transition-image-pair(tapa) { overflow: clip; }
-html[data-pasa]::view-transition-old(tapa), html[data-pasa]::view-transition-new(tapa) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
-html[data-pasa]::view-transition-old(tapa) { animation: none; }
-html[data-pasa]::view-transition-new(tapa) { animation: tapa-llega 0.6s 0.1s both; }   /* encima de la otra: no se oscurece */
-html[data-pasa]::view-transition-old(tapa):only-child { animation: tapa-llega 0.3s reverse both; }   /* su ficha empieza con otra cosa */
-@keyframes tapa-llega { from { opacity: 0; } }
-
-/* El menu es la primera casilla del canto. */
-.menu-toggle[data-ficha] { top: 0; right: 0; width: var(--canto); height: var(--barra); padding: 0; }
-.menu-toggle[data-ficha]:focus-visible { outline-color: var(--fg); outline-offset: -6px; }
-.menu-toggle[data-ficha][aria-expanded="true"]:focus-visible { outline-color: #6A818B; }
-.menu-toggle[data-ficha]:not([aria-expanded="true"]) { background: var(--hoja-ficha); }
-.menu-toggle[data-ficha]:not([aria-expanded="true"]) .menu-toggle__icon span { background: var(--fg); }
-
-/* Dos lados que no se confunden: a la izquierda una hoja de arena con el texto, a la
-   derecha la pared oscura con lo que ese texto cuenta, pegado al borde. El texto se
-   queda quieto mientras pasan sus imagenes (el tope lo calcula ficha.js), y si hay
-   una sola queda centrada en la pared.
-   Jerarquia: 1) nombre, 2) titulo de capitulo, 3) texto, 4) filas, 5) notas. La
-   negrita es solo de los dos primeros. */
-/* Cada proyecto se viste con su propia paleta. ficha.js pone data-ficha en la vista y en
-   el boton del menu; el proyecto que no tenga una aqui se queda con la de Knox. */
-[data-ficha] {
+.ficha-pagina {
+  --barra: 3.5rem;
+  --alto: calc(100vh - var(--barra));
+  --alto: calc(100svh - var(--barra));
+  --columna: max(calc(100vw * 5 / 14), 30rem);
+  --margen: var(--m);
+  --junta: clamp(6px, 0.5vw, 10px);   /* entre la hoja y las fotos, y entre foto y foto */
   --hoja-ficha: #EDE7E4;
   --pared: #211B18;
+  overflow: hidden;   /* la que baja es .vista */
+}
+.ficha-pagina .barra { background: linear-gradient(90deg, var(--hoja-ficha) var(--columna), var(--pared) 0); transition: none; }
+.ficha-pagina .barra nav { color: #211B18; }
+.barra__cuenta { margin-left: 0.6em; font-size: 1em; font-variant-numeric: tabular-nums; letter-spacing: 0; opacity: 0.72; }
+.barra__cuenta:empty { display: none; }
+
+.vista {
   --fg: #211B18;
   --cuerpo: #3F3530;
   --suave: #5E524C;
   --quieto: #6A5D56;   /* lo que no se esta leyendo: siempre 4.5:1 o mas sobre la hoja */
   --line: rgba(33, 27, 24, 0.2);
-}
-[data-ficha="galopea"] {     /* tablero Look and Feel: rosa y vino */
-  --hoja-ficha: #E8BFB9;
-  --pared: #661C33;
-  --fg: #661C33;
-  --cuerpo: #4A1425;
-  --suave: #661C33;
-  --quieto: #74304A;
-  --line: rgba(102, 28, 51, 0.3);
-}
-[data-ficha="pretoria"] {    /* la interfaz: su vino tinto y su papel */
-  --hoja-ficha: #7A1D20;
-  --pared: #EDEFF2;
-  --fg: #FFFFFF;
-  --cuerpo: #F8E9E8;
-  --suave: #F0CFCD;
-  --quieto: #E3B4B1;
-  --line: rgba(255, 255, 255, 0.28);
-}
-[data-ficha="ni-un-ladrillo"] {      /* el cuarto a las seis: la luz en la pared y el muro terracota */
-  --hoja-ficha: #F1DCC2;
-  --pared: #5A1D0C;
-  --fg: #4A1709;
-  --cuerpo: #4A2416;
-  --suave: #6B3420;
-  --quieto: #74402B;
-  --line: rgba(74, 23, 9, 0.28);
-}
-[data-ficha="mordiendo"] {   /* la foto: blanco y negro puros */
-  --hoja-ficha: #0A0A0A;
-  --pared: #E9E9E9;
-  --fg: #FCFCFC;
-  --cuerpo: #E9E9E9;
-  --suave: #B9B9B9;
-  --quieto: #A0A0A0;
-  --line: rgba(252, 252, 252, 0.25);
-}
-
-.vista {
-  --columna: calc((100vw - var(--canto)) * 5 / 14);
-  --margen: clamp(1rem, 2vw, 2rem);
-  --junta: clamp(6px, 0.5vw, 10px);   /* entre la hoja y las fotos, y entre foto y foto */
   position: fixed;
-  inset: 0;
+  inset: var(--barra) 0 0;
   z-index: 40;
-  padding-right: calc(var(--canto) + var(--junta));   /* el canto */
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -172,35 +79,96 @@ html[data-pasa]::view-transition-old(tapa):only-child { animation: tapa-llega 0.
   font-weight: 400;
   line-height: 1.5;
 }
-
 .vista::-webkit-scrollbar { display: none; }
 .vista.is-foco { overflow: hidden; }
 .vista button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
-.vista button:focus-visible, .vista a:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+.vista :is(button, a):focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 .vista :is(h1, h2):focus { outline: none; }   /* reciben el foco, pero no son un control */
+.vista :is(.fila, .vecino, .lista__mas, .tira__cuenta) svg { flex: none; width: 0.75em; height: 0.75em; fill: none; stroke: currentColor; stroke-width: 11; }
+.vista__panel { position: fixed; top: var(--barra); bottom: 0; left: 0; width: var(--columna); background: var(--hoja-ficha); }
+.vista__pared { position: fixed; top: var(--barra); bottom: 0; left: var(--columna); right: 0; background: var(--pared); }
 
-.vista__panel { position: fixed; top: 0; bottom: 0; left: 0; width: var(--columna); background: var(--hoja-ficha); }
-.vista__pared { position: fixed; top: 0; bottom: 0; left: var(--columna); right: 0; background: var(--pared); }
-.vista__barra, .vista__indice { position: fixed; z-index: 2; left: 0; width: var(--columna); padding: 0 var(--margen); background: var(--hoja-ficha); }
-.vista__barra { top: 0; height: var(--barra); display: flex; align-items: center; justify-content: space-between; color: var(--fg); }
-.vista__barra a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
-.vista__barra a:hover, .vista__volver:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-.vista__volver { padding: 0.6rem 0.8rem 0.6rem 0 !important; }
+/* ---------- La lista ----------
+   Los nombres en la hoja, abajo. El señalado se voltea y se funde con la pared, donde esta su
+   foto. Las fotos van adentro de su fila (en el celular se quedan ahi). */
+.lista { position: relative; width: var(--columna); min-height: var(--alto); display: flex; flex-direction: column; padding-top: clamp(1.2rem, 4vh, 2.4rem); }
+.lista > :is(h1, p, .lista__filtro) { margin-inline: var(--margen); }
+.lista h1 { font-size: clamp(2.8rem, 5.6vw, 5.4rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; color: var(--fg); }
+.lista > p { margin-top: 1.1rem; font-size: 1.1rem; color: var(--suave); }
+.lista__filas { list-style: none; margin-top: auto; padding-top: 2.4rem; }
+.lista__filas li { border-top: 1px solid var(--line); }
+.fila { display: block; padding: 1.1rem var(--margen) 1.2rem; color: var(--fg); text-decoration: none; transition: background-color 0.25s, color 0.25s; }
+.fila b { display: block; width: fit-content; font-size: clamp(1.6rem, 2.5vw, 2.3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
+.fila__tipo { display: block; margin-top: 0.25rem; line-height: 1.35; color: var(--suave); transition: color 0.25s; }
+.fila.is-on { background: var(--pared); color: var(--hoja-ficha); }
+.fila.is-on .fila__tipo { color: #C9C0BA; }
+.vista .fila:focus-visible { outline: 2px solid #6A818B; outline-offset: -5px; }
+.fila__foto { position: fixed; top: var(--barra); right: 0; bottom: 0; left: calc(var(--columna) + var(--junta)); overflow: hidden; background: var(--pared); }
+.fila__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fila__foto img[data-src] { visibility: hidden; }
+.lista__mas { display: flex; align-items: center; gap: 0.6em; min-height: 3.1rem; padding-inline: var(--margen); border-top: 1px solid var(--line); color: var(--suave); text-decoration: none; }
+.lista__mas:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.vista .lista__mas:focus-visible { outline-offset: -5px; }
+/* Con mas de seis proyectos: una sola linea por fila, y el filtro por tipo. */
+.lista__filtro { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-top: 1.2rem; }
+.lista__filtro button { display: flex; align-items: center; gap: 0.35em; min-height: 2.75rem; color: var(--quieto); }
+.lista__filtro span { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.lista__filtro button:hover, .lista__filtro [aria-pressed="true"] { color: var(--fg); }
+.lista__filtro [aria-pressed="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+@media (min-width: 650px) {
+  .lista--larga .lista__filas { margin-top: 1.4rem; padding-top: 0; }   /* al filtrar no se mueve de sitio */
+  .lista--larga .fila { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 0.62rem 0.68rem; }
+  .lista--larga .fila b { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.02em; }
+  .lista--larga .fila__tipo { margin: 0; flex: none; }
+}
 
-/* El indice de capitulos, abajo a la izquierda. */
-.vista__indice { bottom: 0; padding: 0.9rem var(--margen) calc(var(--margen) - 0.2rem); }
-.vista__indice::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 2.5rem; background: linear-gradient(to top, var(--hoja-ficha), transparent); pointer-events: none; }
-.vista__indice ol { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--filas), auto); column-gap: 1rem; }
-.vista__indice button { padding: 0.2rem 0; font-size: 0.9rem; line-height: 1.35; color: var(--quieto); transition: color 0.25s ease; }
-.vista__indice button:hover, .vista__indice [aria-current] { color: var(--fg); }
-.vista__indice [aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+/* ---------- La tira: abajo en la hoja, siempre en el mismo sitio ----------
+   Los capitulos en un renglon que se abre hacia arriba, y los dos vecinos. */
+.tira { position: fixed; z-index: 2; left: 0; bottom: 0; width: var(--columna); background: var(--hoja-ficha); }
+.tira::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 2.5rem; background: linear-gradient(to top, var(--hoja-ficha), rgba(237, 231, 228, 0)); pointer-events: none; }
+.tira > * { position: relative; border-top: 1px solid var(--line); }
+.tira .tira__cuenta { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 2.9rem; padding-inline: var(--margen); color: var(--suave); font-variant-numeric: tabular-nums; }
+.tira .tira__cuenta:hover, .tira .tira__cuenta[aria-expanded="true"] { color: var(--fg); }
+.tira__cuenta svg { transition: rotate 0.35s var(--curva); }
+.tira__cuenta[aria-expanded="true"] svg { rotate: 180deg; }
+.vista .tira__cuenta:focus-visible, .vista .vecino:focus-visible { outline: 2px solid #6A818B; outline-offset: -5px; }
+#capitulos { position: absolute; left: 0; right: 0; bottom: 100%; max-height: calc(var(--alto) - 9rem); overflow-y: auto; list-style: none; padding: 0.7rem 0; background: var(--hoja-ficha); border-top: 1px solid var(--line); animation: capitulos-abren 0.4s var(--curva); }
+@keyframes capitulos-abren { from { clip-path: inset(100% 0 0 0); } }
+#capitulos button { position: relative; display: block; width: 100%; min-height: 2.3rem; padding: 0.35rem var(--margen); color: var(--suave); }
+#capitulos button:hover, #capitulos [aria-current] { color: var(--fg); }
+#capitulos button:hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+#capitulos [aria-current] { font-weight: 700; }
+#capitulos [aria-current]::before { content: ''; position: absolute; left: calc(var(--margen) - 0.85rem); top: 50%; width: 0.42rem; height: 0.42rem; margin-top: -0.21rem; background: currentColor; }
+.vista #capitulos button:focus-visible { outline-offset: -3px; }
+.tira__vecinos { display: flex; }
+.vecino { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 0.6rem; min-height: 3.1rem; padding-inline: var(--margen) 1rem; color: var(--fg); font-weight: 700; text-decoration: none; transition: background-color 0.25s, color 0.25s; }
+.vecino span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; letter-spacing: -0.01em; }
+.vecino--antes svg { transform: scaleX(-1); }
+.vecino--sigue { flex-direction: row-reverse; padding-inline: 1rem var(--margen); }
+.vecino--antes + .vecino--sigue { border-left: 1px solid var(--line); }
+.vecino:focus-visible { background: var(--pared); color: var(--hoja-ficha); }
+/* La foto del que se señala asoma en la esquina de la pared. */
+.vecino__foto { position: absolute; left: calc(100% + var(--junta)); bottom: 0; width: clamp(13rem, 21vw, 21rem); aspect-ratio: 16 / 10; overflow: hidden; background: var(--pared); box-shadow: 0 0 0 var(--junta) var(--pared); visibility: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 0.45s var(--curva), visibility 0s 0.45s; pointer-events: none; }
+.vecino__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vecino__foto img[data-src] { visibility: hidden; }
+.vecino:focus-visible .vecino__foto { visibility: visible; clip-path: inset(calc(var(--junta) * -1)); transition: clip-path 0.45s var(--curva); }
+@media (hover: hover) {
+  .vecino:hover { background: var(--pared); color: var(--hoja-ficha); }
+  .vista:not(.sin-asomo) .vecino:hover .vecino__foto { visibility: visible; clip-path: inset(calc(var(--junta) * -1)); transition: clip-path 0.45s var(--curva); }
+}
 
-.paso { position: relative; display: grid; grid-template-columns: var(--columna) minmax(0, 1fr); align-items: start; min-height: 100svh; padding-bottom: clamp(3rem, 12vh, 7rem); }
+/* ---------- La ficha ----------
+   El texto se queda quieto mientras pasan sus imagenes (el tope lo calcula ficha.js), y si
+   hay una sola queda centrada en la pared.
+   Jerarquia: 1) nombre, 2) titulo de capitulo, 3) texto, 4) filas, 5) notas. La
+   negrita es solo de los dos primeros. */
+.paso { position: relative; display: grid; grid-template-columns: var(--columna) minmax(0, 1fr); align-items: start; min-height: var(--alto); padding-bottom: clamp(3rem, 12vh, 7rem); }
 .paso:last-of-type { padding-bottom: 0; }
-.paso__texto { position: sticky; top: 0; padding: calc(var(--barra) + 1.4rem) var(--margen) 1.6rem; }
-.paso__media { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--junta); padding-left: var(--junta); }
+.paso__texto { position: sticky; top: 0; padding: clamp(1.2rem, 4vh, 2.4rem) var(--margen) 1.6rem; }
+.paso__media { min-height: var(--alto); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--junta); padding-left: var(--junta); }
 
-.vista :is(h1, .vista__sigue strong) { font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: var(--fg); text-wrap: balance; }
+.vista :is(.paso h1, .vista__sigue strong) { font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: var(--fg); text-wrap: balance; }
+.paso h1 { width: fit-content; }
 .vista h2 { font-size: clamp(1.6rem, 2.3vw, 2.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; color: var(--fg); text-wrap: balance; }
 .vista h2 + p { margin-top: 0.9rem; }
 .vista__tipo { margin-top: 0.7rem; color: var(--suave); }
@@ -210,18 +178,40 @@ html[data-pasa]::view-transition-old(tapa):only-child { animation: tapa-llega 0.
 .vista__ficha div { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
 .vista__ficha dt, .vista__ficha .is-pendiente { color: var(--quieto); }
 .vista__ficha dd { text-wrap: pretty; }
+.vista__ficha a { display: inline-flex; align-items: center; gap: 0.5em; margin-block: -0.55rem; padding-block: 0.55rem; color: var(--fg); text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.vista__ficha svg { width: 0.62em; height: 0.62em; fill: none; stroke: currentColor; stroke-width: 11; }
 
-/* Al final, la puerta del proyecto que sigue: es el comienzo de su ficha, con el nombre en
-   el mismo sitio y del mismo tamaño que el h1, y su foto en la pared. */
-.vista__sigue { position: relative; z-index: 3; display: grid; grid-template-columns: var(--columna) minmax(0, 1fr); column-gap: var(--junta); min-height: 72svh; margin-top: var(--junta); background: var(--pared); color: var(--suave); text-decoration: none; }
-.vista__sigue-texto { padding: 0 var(--margen) 1.6rem; background: var(--hoja-ficha); }
-.vista__sigue-texto > span:first-child { display: flex; align-items: center; height: calc(var(--barra) + 1.4rem); padding-bottom: 1.4rem; }   /* la altura de "Volver" */
-.vista__sigue strong { display: block; margin-bottom: 0.7rem; }
+/* Al final, la puerta del que sigue: su nombre y su foto, ya volteados. */
+.vista__sigue { position: relative; z-index: 3; display: grid; grid-template-columns: var(--columna) minmax(0, 1fr); column-gap: var(--junta); min-height: calc(var(--alto) * 0.78); margin-top: var(--junta); background: var(--pared); color: #C9C0BA; text-decoration: none; }
+.vista__sigue-texto { padding: clamp(1.2rem, 4vh, 2.4rem) var(--margen) 1.6rem; }
+.vista__sigue-texto > span { display: block; }
+.vista .vista__sigue strong { display: block; width: fit-content; margin: 0.9rem 0 0.7rem; color: var(--hoja-ficha); }
 .vista__sigue-foto { position: relative; overflow: hidden; }
 .vista__sigue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vista .vista__sigue:focus-visible { outline-offset: -8px; }
+.vista .vista__sigue:focus-visible { outline-color: var(--hoja-ficha); outline-offset: -8px; }
 @media (hover: hover) { .vista__sigue img { transition: scale 0.9s var(--curva); } .vista__sigue:hover img { scale: 1.03; } }
-@media (prefers-reduced-motion: reduce) { .vista__sigue img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .vista__sigue img, .vecino .vecino__foto { transition: none; } #capitulos { animation: none; } }
+
+/* ---------- El paso de uno a otro (lo mueve ficha.js) ----------
+   Los nombres viajan a su puesto y la pared nueva entra por encima de la vieja, que se apaga.
+   El menu va con la hoja: aparte, Safari lo esconde mientras tanto. */
+html[data-pasa] :is(.barra, .barra__raya, .menu-toggle) { view-transition-name: none; }
+html[data-pasa]::view-transition-old(*), html[data-pasa]::view-transition-new(*) { mix-blend-mode: normal; }
+[data-nombre] { transform-origin: 0 0; }
+.vista.entra .paso__texto { z-index: 3; }   /* el nombre sale de la tira y pasa por encima */
+html[data-pasa]::view-transition-old(root) { animation: cortina-apaga 0.8s cubic-bezier(0.77, 0, 0.18, 1) both; }
+html[data-pasa]::view-transition-new(root) { animation: none; }
+html[data-pasa]::view-transition-group(tapa) { animation-duration: 0.8s; animation-timing-function: cubic-bezier(0.77, 0, 0.18, 1); }
+html[data-pasa]::view-transition-image-pair(tapa) { overflow: clip; }
+html[data-pasa]::view-transition-old(tapa), html[data-pasa]::view-transition-new(tapa) { width: 100%; height: 100%; object-fit: cover; }
+html[data-pasa]::view-transition-old(tapa) { animation: none; }
+html[data-pasa]::view-transition-new(tapa) { animation: tapa-llega 0.5s 0.1s both; }   /* encima de la otra: no se oscurece */
+@keyframes tapa-llega { from { opacity: 0; } }
+.vista.entra :is(.vista__tipo, .vista__desc, .vista__ficha, .lista > p, .lista__filtro) { animation: hoja-entra 0.6s 0.4s var(--curva) both paused; }
+.vista.entra .paso--inicio .paso__media { animation: pared-entra 0.8s cubic-bezier(0.77, 0, 0.18, 1) both paused; }
+.vista.entra.anda :is(.vista__tipo, .vista__desc, .vista__ficha, .lista > p, .lista__filtro, .paso__media) { animation-play-state: running; }
+@keyframes hoja-entra { from { opacity: 0; transform: translateY(0.7rem); } }
+@keyframes pared-entra { from { transform: translateY(12vh); } }
 
 /* Las filas de un capitulo. Con --sigue, se enciende la de la foto que se esta viendo. */
 .paso__lista { margin-top: 1.6rem; }
@@ -235,12 +225,11 @@ html[data-pasa]::view-transition-old(tapa):only-child { animation: tapa-llega 0.
   .paso__lista--sigue .is-on dt { color: var(--fg); }
   .paso__lista--sigue .is-on dd { color: var(--cuerpo); }
 }
-@media (min-width: 650px) and (max-width: 999px) {
-  .vista__indice ol { display: block; }
+@media (min-width: 650px) and (max-width: 899px) {
+  .ficha-pagina { --columna: max(calc(100vw * 5 / 14), 20rem); }
   .vista__ficha div { grid-template-columns: minmax(0, 1fr); gap: 0; }
-}
-@media (min-width: 650px) and (max-height: 680px) {
-  .vista__indice { display: none; }
+  .tira__vecinos { display: block; }
+  .vecino--antes + .vecino--sigue { border-left: 0; border-top: 1px solid var(--line); }
 }
 
 .vista__foto {
@@ -253,12 +242,12 @@ html[data-pasa]::view-transition-old(tapa):only-child { animation: tapa-llega 0.
 .vista__foto :is(img, video) { display: block; width: 100%; height: auto; }
 .vista__foto--clip { cursor: pointer; }
 .vista__foto--clip video:focus-visible { outline: 3px solid var(--hoja-ficha); outline-offset: -6px; }
-.vista .paseo { border-radius: 0; }
+@media (min-width: 650px) { .vista .paseo { height: var(--alto); max-height: none; aspect-ratio: auto; border-radius: 0; } }
 /* Video del proyecto (proyectos.js -> video: link de YouTube o Vimeo).
    Ancho de la columna en 16:9, pero nunca mas alto que la pantalla. */
 .vista__video {
   position: relative;
-  width: min(100%, 100svh * 16 / 9);
+  width: min(100%, var(--alto) * 16 / 9);
   justify-self: center;
   aspect-ratio: 16 / 9;
   background: #000;
@@ -276,7 +265,7 @@ html[data-pasa]::view-transition-old(tapa):only-child { animation: tapa-llega 0.
   --lam-eje: rgba(20, 24, 31, 0.4);
 }
 .lamina { container-type: inline-size; background: var(--lam-papel); color: var(--lam-tinta); }
-.lamina__cara { position: relative; min-height: max(100svh, 62.5cqi); padding: clamp(1.3rem, 5.5cqi, 3.4rem); display: grid; align-content: center; }
+.lamina__cara { position: relative; min-height: max(var(--alto), 62.5cqi); padding: clamp(1.3rem, 5.5cqi, 3.4rem); display: grid; align-content: center; }
 .lamina :is(ul, ol) { list-style: none; }
 .lamina--renglones dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0.3rem 2rem; align-items: baseline; padding: clamp(0.8rem, 2.4cqi, 1.5rem) 0; border-top: 1px solid var(--lam-raya); }
 .lamina--renglones dl div:first-child { border-top: 0; }
@@ -294,7 +283,7 @@ html[data-pasa]::view-transition-old(tapa):only-child { animation: tapa-llega 0.
 .eje--3 { right: 4%; top: 50%; transform: translateY(-50%); max-width: 14cqi; text-align: right; }
 .lamina--matriz b { padding-top: 1.6em; font-size: clamp(1.1rem, 3.6cqi, 2.2rem); line-height: 1; letter-spacing: -0.03em; color: var(--lam-acento); }
 .lamina--matriz b::before { content: ''; position: absolute; left: 50%; top: 0; width: 0.8em; height: 0.8em; margin-left: -0.4em; border-radius: 50%; background: currentColor; }
-.lamina--ciclo .lamina__cara { padding: 0; min-height: max(100svh, 72cqi); }
+.lamina--ciclo .lamina__cara { padding: 0; min-height: max(var(--alto), 72cqi); }
 .lamina--ciclo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lamina--ciclo path { fill: none; stroke: var(--lam-acento); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 .lamina--ciclo li { position: absolute; transform: translate(-50%, -50%); width: 21cqi; text-align: center; font-size: clamp(0.72rem, 2.2cqi, 1.3rem); line-height: 1.2; text-wrap: balance; }
@@ -349,48 +338,59 @@ html[data-pasa]::view-transition-old(tapa):only-child { animation: tapa-llega 0.
 .ficha-pagina.con-cursor .vista__foto,
 .ficha-pagina.con-cursor .vista__velo { cursor: none; }
 
+@media (max-width: 899px) {
+  /* Arriba queda solo donde estas; lo demas esta en el boton del menu. */
+  .ficha-pagina .barra nav a:not([aria-current]) { display: none; }
+  .ficha-pagina .barra nav a[aria-current] { display: flex; margin-left: 0.85rem; }
+}
 @media (max-width: 649px) {
-  /* La ficha se apila: cada texto con sus imagenes debajo. Abajo, fijos y a la mano del
-     pulgar, "Volver" y el proyecto que sigue. */
-  .ficha-pagina { --canto: 0px; --barra: 3rem; }
-  .vista { --margen: 1.1rem; padding-right: 0; background: var(--hoja-ficha); }
-  .menu-toggle[data-ficha] { width: 3rem; }
-  .vista__panel, .vista__pared, .vista__indice { display: none; }
-  .vista__barra { position: static; width: auto; justify-content: flex-start; }
+  /* Todo se apila: cada texto con sus imagenes debajo, y cada proyecto con su foto. */
+  .ficha-pagina { --columna: 100%; --margen: 1.1rem; }
+  .ficha-pagina .barra { background: var(--hoja-ficha); color: #211B18; padding-left: var(--margen); }
+  .ficha-pagina .menu-toggle[aria-expanded="false"] .menu-toggle__icon span { background: #211B18; }
+  .vista { background: var(--hoja-ficha); }
+  .vista__panel, .vista__pared, .tira__capitulos, .vecino--antes, .vecino__foto { display: none; }
+
+  .lista { padding-top: 1.4rem; }
+  .lista__filas { margin-top: 0; padding-top: 1.8rem; }
+  .lista__filas li { border-top: 0; }
+  .fila, .fila.is-on { padding: 0 0 2rem; background: none; color: var(--fg); }
+  .fila.is-on .fila__tipo { color: var(--suave); }
+  .fila > :is(b, .fila__tipo) { margin-inline: var(--margen); }
+  .fila b { font-size: 1.7rem; }
+  .fila__foto { position: relative; inset: auto; display: block; aspect-ratio: 16 / 10; margin-bottom: 0.9rem; }
+  /* Muchos proyectos: la foto chica al lado, para verlos todos con poco dedo. */
+  .lista--larga .lista__filas li { border-top: 1px solid var(--line); }
+  .lista--larga .fila { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-content: center; column-gap: 1rem; padding: 0.8rem var(--margen); }
+  .lista--larga .fila__foto { grid-row: 1 / 3; margin: 0; aspect-ratio: 4 / 3; }
+  .lista--larga .fila > :is(b, .fila__tipo) { margin-inline: 0; }
+  .lista--larga .fila b { align-self: end; font-size: 1.25rem; letter-spacing: -0.02em; }
+
   .paso { display: block; min-height: 0; padding-bottom: 4rem; }
   .paso__texto { position: static; padding: 0 var(--margen) 1.5rem; }
-  .paso--inicio .paso__texto { padding-top: 0.6rem; }
-  .paso--inicio:last-of-type { min-height: calc(100svh - var(--barra)); }   /* un solo capitulo: la puerta queda abajo, y "Volver" no la tapa */
+  /* Al comienzo la imagen va antes que los datos. */
+  .paso--inicio { display: flex; flex-direction: column; }
+  .paso--inicio .paso__texto { display: contents; }
+  .paso--inicio :is(h1, .vista__tipo, .vista__desc, .vista__ficha) { margin-inline: var(--margen); }
+  .paso--inicio h1 { margin-top: 1.4rem; }
+  .paso--inicio .paso__media { margin-top: 1.4rem; }
+  .paso--inicio :is(.vista__desc, .vista__ficha) { order: 1; }
+  .paso--inicio:last-of-type { min-height: var(--alto); }   /* un solo capitulo: la puerta queda abajo */
   .paso__media { min-height: 0; padding-left: 0; }
   .vista__ficha div { grid-template-columns: 6.4rem minmax(0, 1fr); }
-  .vista__sigue { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-height: 86svh; margin-top: 0; }
-  .vista__sigue-texto > span:first-child { height: 3.6rem; padding-bottom: 0.6rem; }
+  .vista__sigue { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-height: var(--alto); margin-top: 0; }
   .lamina__cara { min-height: 0; }
   .lamina--renglones dl div { grid-template-columns: minmax(0, 1fr); }
   .lamina--pregunta .lamina__cara, .lamina--tachado .lamina__cara { min-height: 90cqi; }
   .lamina--ciclo .lamina__cara, .lamina--matriz .lamina__cara { min-height: 110cqi; }
   .lamina--ciclo li { width: 19cqi; }
-  .vista__volver,
-  .vista__volver:focus-visible {
-    position: fixed;
-    left: var(--margen);
-    bottom: 10px;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 1.1rem !important;
-    border-radius: 4px;
-    background: var(--fg) !important;
-    color: var(--hoja-ficha) !important;
-    box-shadow: 0 0 0 1.5px var(--hoja-ficha);   /* para que no se pierda sobre una lamina del mismo color */
-  }
-  .pestanas { top: auto; right: 1.1rem; bottom: 10px; width: auto; transition: opacity 0.25s, visibility 0s; }
-  .pestanas.is-final { opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
-  .pestana:not(.is-sigue), .pestana__solapa { display: none; }
-  .pestana.is-sigue { flex: none; flex-direction: row; gap: 0.6em; height: 44px; padding: 0 1.1rem; border-radius: 4px; box-shadow: 0 0 0 1.5px var(--fg); }
-  .pestana__nombre { writing-mode: horizontal-tb; max-width: calc(100vw - 13rem); padding-block: 0.2em; overflow: hidden; text-overflow: ellipsis; }
-  .pestana > svg { display: block; flex: none; width: 0.75em; height: 0.75em; fill: none; stroke: currentColor; stroke-width: 12; }
+  /* El que sigue, a la mano del pulgar. Se va cuando ya esta su puerta. */
+  .tira { left: auto; right: var(--margen); bottom: 10px; width: auto; background: none; transition: opacity 0.25s, visibility 0s; }
+  .tira::before { display: none; }
+  .tira > * { border-top: 0; }
+  .is-final .tira { opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
+  .vecino--sigue, .vecino--sigue:hover { min-height: 44px; max-width: calc(100vw - 2.2rem); padding: 0 1.1rem; border-radius: 4px; background: #211B18; color: #EDE7E4; box-shadow: 0 0 0 1.5px #EDE7E4; }
+  @keyframes pared-entra { from { transform: none; } }
 }
 
 /* La pieza viva de Galopea (galopea.js): una hoja de papel que se queda quieta
@@ -399,8 +399,7 @@ html[data-pasa]::view-transition-old(tapa):only-child { animation: tapa-llega 0.
 .armado {
   --arriba: 0px;
   --abajo: var(--arriba);
-  --hoja: calc(100vh - var(--arriba) - var(--abajo));
-  --hoja: calc(100svh - var(--arriba) - var(--abajo));
+  --hoja: calc(var(--alto) - var(--arriba) - var(--abajo));
   position: relative;
   flex: none;
   height: calc(var(--hoja) * 9);
@@ -480,8 +479,8 @@ html[data-pasa]::view-transition-old(tapa):only-child { animation: tapa-llega 0.
 .armado__paso:hover::before, .armado__paso[aria-current]::before { transform: scale(1.7); }
 
 @media (max-width: 649px) {
-  /* La hoja va entre el boton del menu y el de volver, que en celular son fijos. */
-  .armado { --arriba: 56px; --abajo: 54px; }
+  /* La hoja va entre el menu y el boton del que sigue, que en celular son fijos. */
+  .armado { --abajo: 62px; }
   .armado__hoja { top: var(--arriba); }
   .armado__portada { object-fit: contain; }
   .armado__pie { bottom: 42px; flex-direction: column; align-items: stretch; gap: 0; }

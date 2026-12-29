@@ -152,14 +152,14 @@
 [data-sobre="libre"] .barra { --tinta: #EDE7E4; background: transparent; mix-blend-mode: difference; transition: none; }
 
 /* En pantallas angostas quedan Personal, Business, el idioma y el boton del menu. */
-body:not(.ficha-pagina) .menu-toggle { display: none; }
+.menu-toggle { display: none; }
 @media (max-width: 899px) {
   .barra { padding-right: calc(var(--m) + 3rem); }
   .barra nav a:nth-child(n + 3), .barra .barra__correo { display: none; }
-  body:not(.ficha-pagina) .menu-toggle { display: flex; top: calc((3.5rem - 38px) / 2); right: calc(var(--m) - 10px); }
-  body:not(.ficha-pagina) .menu-toggle .menu-toggle__icon span { background: #EDE7E4; }
-  [data-sobre="claro"] body:not(.ficha-pagina) .menu-toggle[aria-expanded="false"] .menu-toggle__icon span,
-  [data-sobre="bloque"] body:not(.ficha-pagina) .menu-toggle[aria-expanded="false"] .menu-toggle__icon span { background: #211B18; }
+  .menu-toggle { display: flex; top: calc((3.5rem - 38px) / 2); right: calc(var(--m) - 10px); }
+  .menu-toggle .menu-toggle__icon span { background: #EDE7E4; }
+  [data-sobre="claro"] .menu-toggle[aria-expanded="false"] .menu-toggle__icon span,
+  [data-sobre="bloque"] .menu-toggle[aria-expanded="false"] .menu-toggle__icon span { background: #211B18; }
   [data-sobre="libre"] .menu-toggle[aria-expanded="false"] { mix-blend-mode: difference; }
 }
 @media (max-width: 899px) and (pointer: coarse) { .barra nav a { min-width: 2.75rem; } .idioma { min-width: 2.75rem; justify-content: center; } }
@@ -273,6 +273,11 @@ html:active-view-transition-type(a-personal)::view-transition-new(root) { animat
 .viva .dial { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 26rem; overflow: hidden; }
 .dial .titulo { color: inherit; }
 .viva .dial .titulo { position: absolute; left: var(--m); top: calc(3.5rem + 1.2rem); z-index: 20; }
+.dial__todos[hidden] { display: none; }
+.dial__todos { font-size: 1.1rem; }
+.viva .dial__todos { position: absolute; right: var(--m); top: calc(3.5rem + 1.9rem); z-index: 20; }
+@media (max-width: 899px) { .viva .dial__todos { top: calc(3.5rem + 1.55rem); } }
+.dial__todos::after { content: ''; position: absolute; inset: -0.9rem -0.6rem; }   /* mas facil de tocar */
 .dial ol { list-style: none; }
 .dial li { --foto: min(50vw, 84vh); }
 .viva .dial li { position: absolute; left: 0; right: 0; top: calc(var(--centro) * 1%); height: 0; opacity: 0; }
@@ -310,43 +315,14 @@ html:active-view-transition-type(a-personal)::view-transition-new(root) { animat
 /* Sin movimiento: uno debajo del otro. */
 .obra:not(.viva) { padding: var(--aire) 0; }
 .obra:not(.viva) .titulo { margin: 0 var(--m) 2.4rem; }
+.obra:not(.viva) .dial__todos { position: relative; margin: 0 var(--m) 2.4rem; }
 .obra:not(.viva) .dial li + li { margin-top: 3.5rem; }
 .obra:not(.viva) .dial__item { height: calc(var(--foto) * 0.625); }
 
-/* trabajos.html: una franja por proyecto. La foto entra al pasar el cursor. */
+/* El encabezado de Contacto. */
 .indice { padding: calc(3.5rem + var(--aire)) var(--m) clamp(2.5rem, 6vh, 4rem); }
 .indice .titulo { font-size: clamp(2.6rem, 7vw, 6rem); line-height: 0.95; letter-spacing: -0.04em; }
 .indice p { margin-top: 1.2rem; max-width: 40ch; text-wrap: balance; font-size: 1.1rem; line-height: 1.5; color: #B1A6A0; }
-.franjas { list-style: none; border-top: 1px solid var(--line); margin-bottom: var(--aire); }
-.franjas li { position: relative; border-bottom: 1px solid var(--line); }
-.franja {
-  position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: clamp(4rem, 12vw, 12rem) 1fr auto; align-items: baseline;
-  padding: 1.4rem var(--m); text-decoration: none; color: var(--bone); transition: padding 0.55s var(--curva), opacity 0.3s;
-}
-.franja > :not(.franja__foto, .franja__tipo) { font-size: clamp(1.6rem, 3.8vw, 3.4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; font-variant-numeric: tabular-nums; }
-.franja__tipo { grid-area: 2 / 2; margin-top: 0.4rem; line-height: 1.35; color: #C9C0BA; }
-.franja__foto { position: absolute; inset: 0 -20%; z-index: -1; background: #211B18 center / cover; clip-path: inset(50% 0); transform: scale(1.08); filter: brightness(0.42); transition: clip-path 0.55s var(--curva), transform 0.9s var(--curva); }
-.is-on > .franja .franja__tipo { color: #EDE7E4; }
-.franja:focus-visible { padding-block: clamp(3rem, 11vh, 7rem); }
-/* Sin cursor no hay a que pasarle por encima: van altas desde el comienzo y cada foto se
-   abre cuando llegas a ella (sitio.js). Asi la pagina no brinca al bajar. */
-@media (hover: none) {
-  .franja { padding-block: clamp(3rem, 11vh, 7rem); }
-  .franja__foto { transition-delay: calc(var(--i, 0) * 0.09s); }
-}
-.franja:focus-visible .franja__foto, .is-on > .franja .franja__foto { clip-path: inset(0); transform: none; }
-.franja:focus-visible { outline: 2px solid #6A818B; outline-offset: -4px; }
-@media (hover: hover) {
-  .franja:hover { padding-block: clamp(3rem, 11vh, 7rem); }
-  .franja:hover .franja__foto { clip-path: inset(0); transform: none; }
-  .franja:hover .franja__tipo { color: #EDE7E4; }
-  .franjas:has(.franja:hover) .franja:not(:hover) { opacity: 0.35; }
-}
-@media (max-width: 649px) {
-  .franja { grid-template-columns: 2.9rem 1fr auto; column-gap: 0.2rem; }
-  .franja > .franja__numero, .franja > .franja__anio { font-size: 1.1rem; letter-spacing: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .franja, .franja__foto { transition: none; } }
 
 /* contacto.html: un renglon por cada manera de escribir. */
 .contactos { list-style: none; border-top: 1px solid var(--line); margin-bottom: var(--aire); }

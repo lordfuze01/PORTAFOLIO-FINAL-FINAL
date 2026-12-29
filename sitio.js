@@ -1,6 +1,7 @@
 // ====== LO QUE COMPARTEN TODAS LAS PAGINAS ======
 // 1. Menu  2. Idioma  3. Ayudas para los textos y los proyectos  4. El color del menu
-// 5. La cita de Dune  6. La lista de trabajos.html. Va despues de proyectos.js. Knox vive en knox.js (el
+// 5. La cita de Dune (home)  6. El recorrido en 3D. Va despues de proyectos.js. La lista de
+// proyectos y sus fichas las arma ficha.js. Knox vive en knox.js (el
 // dibujo) y acompanante.js (como se mueve).
 
 // ====== MENU LATERAL: boton hamburguesa + panel deslizante ======
@@ -277,44 +278,7 @@ window.fichaCorta = function (p) {
   addEventListener('resize', pedir);
 })();
 
-// La lista de trabajos.html: cada <ul class="franjas"> se llena desde proyectos.js, con
-// numero, nombre, tipo y año. La foto aparece al pasar el cursor; en tactil, en la fila
-// que queda al centro de la pantalla.
-(function () {
-  var filas = [];
-  document.querySelectorAll('.franjas').forEach(function (lista) {
-    (window.PROYECTOS || []).forEach(function (p, i) {
-      var f = window.fichaCorta(p), li = document.createElement('li'), a = document.createElement('a');
-      a.className = 'franja';
-      a.href = f.enlace;
-      var fondo = document.createElement('span');
-      fondo.className = 'franja__foto';
-      fondo.setAttribute('aria-hidden', 'true');
-      if (f.foto) fondo.style.backgroundImage = 'url("' + f.foto + '")';
-      function campo(clase, texto) { var s = document.createElement('span'); s.className = clase; s.textContent = texto; return s; }
-      var tipo = campo('franja__tipo', f.tipo);
-      filas.push([tipo, p]);
-      a.append(fondo, campo('franja__numero', ('0' + (i + 1)).slice(-2)), campo('franja__nombre', f.nombre), tipo, campo('franja__anio', f.anio));
-      li.appendChild(a);
-      lista.appendChild(li);
-    });
-  });
-  document.addEventListener('idioma', function () {
-    filas.forEach(function (r) { r[0].textContent = window.fichaCorta(r[1]).tipo; });
-  });
-  if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-    var mirar = new IntersectionObserver(function (es) {
-      es.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {   // las que salen juntas, en cascada
-        e.target.style.setProperty('--i', i);
-        e.target.classList.add('is-on');
-        mirar.unobserve(e.target);
-      });
-    }, { threshold: 0.35 });
-    document.querySelectorAll('.franjas li').forEach(function (f) { mirar.observe(f); });
-  }
-})();
-
-// El recorrido de "Ni un ladrillo" (a.paseo, en Business y en su ficha). Con mouse y pantalla grande
+// El recorrido de 3D Live Visualizer (a.paseo, en Business y en su ficha). Con mouse y pantalla grande
 // se abre en el mismo sitio de la foto; en celular el enlace lleva a su pagina, donde cabe.
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a.paseo');

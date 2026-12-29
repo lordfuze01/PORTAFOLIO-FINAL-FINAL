@@ -183,7 +183,12 @@
   (function () {
     var obra = document.getElementById('obra'), lista = document.getElementById('dial');
     if (!obra || !lista || !window.PROYECTOS) return;
-    var items = window.PROYECTOS.map(function (p, i) {
+    // Aqui van los primeros cuatro, para que el recorrido no crezca con cada proyecto nuevo.
+    // Si hay mas, sale el enlace a la lista completa.
+    var todos = window.PROYECTOS.length, TOPE = 4, enlace = document.getElementById('dialTodos');
+    function contar() { enlace.textContent = (document.documentElement.lang === 'es' ? 'Ver los ' : 'See all ') + todos; }
+    if (enlace && todos > TOPE) { enlace.hidden = false; contar(); document.addEventListener('idioma', contar); }
+    var items = window.PROYECTOS.slice(0, TOPE).map(function (p, i) {
       var f = window.fichaCorta(p), li = document.createElement('li'), a = document.createElement('a'), foto = document.createElement('span'), img = new Image();
       a.className = 'dial__item';
       a.href = f.enlace;

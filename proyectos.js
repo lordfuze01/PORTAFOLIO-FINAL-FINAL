@@ -56,6 +56,7 @@ window.PROYECTOS = [
   {
     // Las imagenes del proceso salen de la presentacion final del equipo.
     id: 'galopea',
+    grupo: 'espacio',
     portada: 1,
     categoria: 'grafico',
     nombre: 'Frontera',
@@ -248,29 +249,31 @@ window.PROYECTOS = [
   {
     // Los cuadros del muro son de Hirohiko Araki: el credito va siempre. El 3D esta en recorrido/.
     // La muestra es el cuarto de recorrido/. Antes se llamaba "El cuarto" (#cuarto).
-    id: 'ni-un-ladrillo',
+    // El inmueble de la muestra vive en recorrido/inmueble/: la app es la misma para cualquier
+    // otro, y se cambia esa carpeta (ver README).
+    id: '3d-live-visualizer',
     portada: 2,
     categoria: 'grafico',
-    nombre: 'Ni un ladrillo',
+    grupo: 'interfaz',
+    nombre: '3D Live Visualizer',
     tapa: 'imagenes/cuarto-ventanal.jpg',
     encuadre: '50% 50%',
     sombra: 0.4,
-    tipo: 'Viewer for real-estate companies · Interactive 3D',
-    tipoEs: 'Visualizador para inmobiliarias · 3D interactivo',
+    tipo: 'App for real-estate companies · Interactive 3D',
+    tipoEs: 'App para inmobiliarias · 3D interactivo',
     descripcion:
-      'Ni un ladrillo means “not one brick”: it is a viewer for real-estate companies to show ' +
-      'their properties. Buyers walk through the place in the browser, look out of the window and ' +
-      'check the measurements, even before it is built. The sample is a bedroom on a high floor, ' +
-      'with its bathroom and its closet.',
+      'An app for real-estate companies to show their properties. Buyers walk through the place in ' +
+      'the browser, look out of the window and check the measurements, even before it is built. The ' +
+      'app and the code are already there: to show another property, only the renders change.',
     descripcionEs:
-      'Un visualizador para que las inmobiliarias muestren sus inmuebles. Quien quiere comprar ' +
-      'camina el lugar en el navegador, mira por la ventana y revisa las medidas, aunque todavía ' +
-      'no esté construido. La muestra es un cuarto en un piso alto, con su baño y su closet.',
+      'Una app para que las inmobiliarias muestren sus inmuebles. Quien quiere comprar camina el ' +
+      'lugar en el navegador, mira por la ventana y revisa las medidas, aunque todavía no esté ' +
+      'construido. La app y el código ya están: para mostrar otro inmueble solo cambian los renders.',
     ficha: [
       ['Date', 'December 2026', 'Diciembre de 2026'],
       ['Tools', 'Rhino, Blender, Three.js'],
-      ['Area', '45.66 m²: bedroom 28.25, bathroom 11.33, closet 6.08', '45,66 m²: cuarto 28,25, baño 11,33, closet 6,08'],
-      ['Final product', 'Interactive walkthrough and eight renders', 'Recorrido interactivo y ocho renders'],
+      ['Sample', '45.66 m²: bedroom 28.25, bathroom 11.33, closet 6.08', '45,66 m²: cuarto 28,25, baño 11,33, closet 6,08'],
+      ['Final product', 'Web app and three sets of renders of the same property', 'App web y tres juegos de renders del mismo inmueble'],
     ],
     recorrido: {
       enlace: 'recorrido/',
@@ -283,19 +286,21 @@ window.PROYECTOS = [
     ],
     proceso: [
       {
-        titulo: 'The room', tituloEs: 'El cuarto',
-        texto: 'The sample was modelled to size in Rhino and furnished in Blender: the fabrics, the books, the plant and the hammock hanging in front of the window.',
-        textoEs: 'La muestra se modeló a medida en Rhino y se vistió en Blender: las telas, los libros, la planta y la hamaca colgada frente al ventanal.',
+        titulo: 'Only the renders change', tituloEs: 'Solo cambian los renders',
+        texto: 'The same room at three times of the day. The app does not know: it opens the renders it finds in the property’s folder. Another light, another finish or another property go in the same way.',
+        textoEs: 'El mismo cuarto a tres horas del día. La app no se entera: abre los renders que encuentra en la carpeta del inmueble. Otra luz, otros acabados u otro inmueble entran igual.',
+        lista: [['Afternoon', 'The light it was designed for'], ['Morning', 'Clean light, lamps off'], ['Night', 'Lamps on and the city lit']],
+        listaEs: [['Tarde', 'La luz con la que se pensó'], ['Mañana', 'Luz limpia y lámparas apagadas'], ['Noche', 'Lámparas prendidas y la ciudad encendida']],
         fotos: [
-          { src: 'imagenes/cuarto-ventanal.jpg', ancho: 2000, alto: 1250, alt: 'The bedroom facing the window, with the hammock and the bookcase', altEs: 'El cuarto hacia el ventanal, con la hamaca y la estantería' },
-          { src: 'imagenes/cuarto-estanteria.jpg', ancho: 2000, alto: 1250, alt: 'Bookcase between the bathroom and closet doors', altEs: 'Estantería entre las puertas del baño y del closet' },
-          { src: 'imagenes/cuarto-hamaca.jpg', ancho: 2000, alto: 1250, alt: 'Hammock hanging in front of the window over the city', altEs: 'Hamaca colgada frente al ventanal y la ciudad' },
+          { src: 'imagenes/cuarto-ventanal.jpg', ancho: 2000, alto: 1250, alt: 'The bedroom at sunset', altEs: 'El cuarto al atardecer' },
+          { src: 'imagenes/cuarto-ventanal-manana.jpg', ancho: 2000, alto: 1250, alt: 'The same bedroom in the morning', altEs: 'El mismo cuarto en la mañana' },
+          { src: 'imagenes/cuarto-ventanal-noche.jpg', ancho: 2000, alto: 1250, alt: 'The same bedroom at night, with the lamps on', altEs: 'El mismo cuarto de noche, con las lámparas prendidas' },
         ],
       },
       {
-        titulo: 'The light', tituloEs: 'La luz',
-        texto: 'Blender calculates how the sunset bounces around the room and that light is stored on every surface. That is why you can walk without waiting for each image to render.',
-        textoEs: 'Blender calcula cómo rebota el atardecer en el cuarto y esa luz queda guardada en cada superficie. Por eso se puede caminar sin esperar a que se calcule cada imagen.',
+        titulo: 'The light is already inside', tituloEs: 'La luz ya viene adentro',
+        texto: 'Blender calculates how the light bounces around the room and stores it on every surface. That is why you can walk without waiting for each image to render.',
+        textoEs: 'Blender calcula cómo rebota la luz en el cuarto y la guarda en cada superficie. Por eso se puede caminar sin esperar a que se calcule cada imagen.',
         nota: 'The three large prints are by Hirohiko Araki (Steel Ball Run).',
         notaEs: 'Los tres cuadros grandes son de Hirohiko Araki (Steel Ball Run).',
         fotos: [
@@ -304,12 +309,13 @@ window.PROYECTOS = [
         ],
       },
       {
-        titulo: 'Bathroom and closet', tituloEs: 'Baño y closet',
-        texto: 'You go in through the doors on either side of the bookcase. A small plan shows where you are, and the measurements turn on with a button.',
-        textoEs: 'Se entra por las puertas a los lados de la estantería. Un plano pequeño dice dónde estás y las medidas se prenden con un botón.',
+        titulo: 'The sample property', tituloEs: 'El inmueble de muestra',
+        texto: 'A bedroom on a high floor, with its bathroom and its closet. It was modelled to size in Rhino and furnished in Blender, so the measurements in the app are the ones on the plan.',
+        textoEs: 'Un cuarto en un piso alto, con su baño y su closet. Se modeló a medida en Rhino y se vistió en Blender, así que las medidas de la app son las del plano.',
         fotos: [
+          { src: 'imagenes/cuarto-hamaca.jpg', ancho: 2000, alto: 1250, alt: 'Hammock hanging in front of the window over the city', altEs: 'Hamaca colgada frente al ventanal y la ciudad' },
+          { src: 'imagenes/cuarto-estanteria.jpg', ancho: 2000, alto: 1250, alt: 'Bookcase between the bathroom and closet doors', altEs: 'Estantería entre las puertas del baño y del closet' },
           { src: 'imagenes/cuarto-bano.jpg', ancho: 2000, alto: 1250, alt: 'Bathroom with a freestanding tub, wood wall and marble', altEs: 'Baño con tina exenta, muro de madera y mármol' },
-          { src: 'imagenes/cuarto-lavabo.jpg', ancho: 2000, alto: 1250, alt: 'The bedroom seen from the bathroom', altEs: 'El cuarto visto desde el baño' },
           { src: 'imagenes/cuarto-closet.jpg', ancho: 2000, alto: 1250, alt: 'Closet with hanging clothes, drawers and a mirror at the end', altEs: 'Closet con ropa colgada, cajones y un espejo al fondo' },
         ],
       },
@@ -322,12 +328,13 @@ window.PROYECTOS = [
     // casos, las entidades, las cifras y la usuaria son inventados. Si se cambian, que
     // sigan siendolo. Se hizo en equipo, dentro del mismo curso de SIICOR.
     id: 'pretoria',
+    grupo: 'interfaz',
     portada: 3,
     categoria: 'estrategia',
     nombre: 'PretorIA',
     tapa: 'imagenes/pretoria-tapa.jpg',
     sombra: 0,
-    encuadre: '50% 50%',
+    encuadre: '86% 50%',
     tipo: 'Interface · Service design',
     tipoEs: 'Interfaz · Diseño de servicios',
     descripcion:
@@ -412,6 +419,7 @@ window.PROYECTOS = [
     // Guardado: no sale en el sitio (sin  portada ). Sus links viejos llevan a PretorIA
     // (ficha.js). Las pantallas son del prototipo, con datos y nombre de ejemplo.
     id: 'siicor',
+    grupo: 'interfaz',
     categoria: 'estrategia',
     nombre: 'SIICOR',
     tipo: 'Service design · Visual identity',
@@ -599,6 +607,7 @@ window.PROYECTOS = [
     // Guardado desde el 2026-12-28: su puesto lo tomo El cuarto. Para volver a mostrarlo,
     // ponle  portada.
     id: 'mordiendo',
+    grupo: 'espacio',
     categoria: 'audiovisual',
     nombre: 'Mordiendo el polvo',
     tapa: 'imagenes/mordiendo-3.jpg',
@@ -635,6 +644,7 @@ window.PROYECTOS = [
   },
   {
     id: 'i-dont-like-sand',
+    grupo: 'video',
     portada: 4,
     categoria: 'audiovisual',
     nombre: "I Don’t Like Sand",
