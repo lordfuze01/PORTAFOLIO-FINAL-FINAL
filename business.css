@@ -249,7 +249,7 @@ fieldset.renglon label { position: relative; display: inline-block; margin-right
   .prueba__panel [data-ver="mirar"]:not([hidden]) { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
   .prueba__panel .prueba__cuenta { font-size: 5rem; }
   .cine__marco, .lugar .paseo { margin-inline: calc(var(--m) * -1); }
-  .lugar .paseo { border-radius: 0; }
+  .lugar .paseo { width: calc(100% + var(--m) * 2); border-radius: 0; }
   .cine__pie { flex-wrap: nowrap; padding-inline: var(--m); }
   .contacto__datos { flex-direction: column; }
   fieldset.renglon label { display: block; width: max-content; margin-left: 3.2em; }
