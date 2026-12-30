@@ -502,7 +502,7 @@
     quitarFoco();
     actual = p;
     var cual = proyectos.indexOf(p);
-    document.title = (p ? p.nombre : T.proyectos) + ' · KNOX';
+    document.title = (p ? p.nombre : T.proyectos) + ' · Santiago Enciso';
     if (enlaceLista) enlaceLista.setAttribute('aria-current', p ? 'true' : 'page');
     if (cuenta) cuenta.textContent = p ? cual + 1 + '/' + proyectos.length : '';
     if (p) { apuntado = cual; construirVista(p); } else construirLista();

@@ -1,5 +1,5 @@
 // ====== LA PORTADA ======
-// Knox en gigante, al lado de BY KNOX. Donde se cruzan se invierten, como en todo el
+// Knox en gigante, al lado del nombre. Donde se cruzan se invierten, como en todo el
 // sitio. Te sigue con los ojos, las orejas se mueven si les pasas el cursor y tocarlo
 // lo hace apretar los ojos. Al bajar, la camara se le mete por un ojo: adentro estan
 // las cosas que mira y la frase.
@@ -78,11 +78,13 @@
       if (nodo.data[i] === ' ') continue;
       rango.setStart(nodo, i); rango.setEnd(nodo, i + 1);
       var r = rango.getBoundingClientRect(), v = viejas[letras.length] || { dx: 0, dy: 0, g: 0, vx: 0, vy: 0, vg: 0, sale: 1 };
-      letras.push({ l: nodo.data[i], x: r.left - r0.left, y: pie, w: r.width, dx: v.dx, dy: v.dy, g: v.g, vx: v.vx, vy: v.vy, vg: v.vg, sale: v.sale, entra: v.entra });
+      letras.push({ l: nodo.data[i].toUpperCase(), x: r.left - r0.left, y: r.bottom, w: r.width, dx: v.dx, dy: v.dy, g: v.g, vx: v.vx, vy: v.vy, vg: v.vg, sale: v.sale, entra: v.entra });
     }
-    var cuerpo = parseFloat(css.fontSize), ultima = letras[letras.length - 1], debajo = quien.getBoundingClientRect().bottom - r0.top;
+    var cuerpo = parseFloat(css.fontSize), ultima = letras[letras.length - 1], abajo = ultima.y;
+    letras.forEach(function (l) { l.y += pie - abajo; }); // cada letra en la linea de base de su renglon
+    var debajo = quien.getBoundingClientRect().bottom - r0.top;
     parado = W < 820 || H / W > 1.05;
-    // En el computador, una oreja se cruza con la X; en el celular cabe entero, abajo.
+    // En el computador, las orejas se cruzan con el apellido; en el celular cabe entero, abajo.
     var alto = parado ? Math.min(W * 1.04 * 483 / 489, H - debajo - 14) : Math.min(H - (pie - cuerpo * 0.34), W * 0.62);
     caja.h = alto; caja.w = alto * 489 / 483;
     caja.x = parado ? (W - caja.w) / 2 : Math.min(ultima.x + ultima.w * 0.52 - caja.w * 0.2814, W - caja.w * 0.97);

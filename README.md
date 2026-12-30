@@ -1,4 +1,4 @@
-# BY KNOX — Portafolio
+# Santiago Enciso — Portafolio
 
 Sitio estático (HTML + CSS + JavaScript). Para verlo en tu máquina basta con
 abrir `index.html` con doble clic. La transición entre Personal y Business solo se ve con un

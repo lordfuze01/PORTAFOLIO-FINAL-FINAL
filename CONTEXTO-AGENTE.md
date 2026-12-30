@@ -1,11 +1,11 @@
-# Contexto para el agente — Portafolio BY KNOX
+# Contexto para el agente — Portafolio de Santiago Enciso
 
 > Archivo de traspaso. Léelo antes de trabajar en este proyecto para no re-descubrir todo.
-> Última actualización: 2026-12-28. Lo vigente está al final; las pasadas viejas son historia.
+> Última actualización: 2026-12-30. Lo vigente está al final; las pasadas viejas son historia.
 
 ## Qué es
 
-Portafolio personal de **Santiago Enciso** (marca **BY KNOX** / "Knox"), dirección
+Portafolio personal de **Santiago Enciso** (antes con la marca BY KNOX), dirección
 creativa (entornos visuales, físicos y audiovisuales). Sitio **estático**: HTML + CSS +
 JavaScript, sin framework ni build. El logo/mascota es un **conejo** (animación Lottie).
 
@@ -983,3 +983,11 @@ renders.
 - En celular, los dos vecinos van en una tira abajo; el botón flotante que había tapaba el texto.
 - **Intro:** el usuario pidió quitar la frase "this loading screen doesn't serve any functional purpose…"; quedan el conejo
   (con su palabra KNOX) y el contador. Salieron también su fuente (Special Elite) y su filtro.
+
+### De BY KNOX a Santiago Enciso (2026-12-30)
+Pedido del usuario: BY KNOX es personal; para trabajo va con su nombre real, y el Instagram es `@praxic_archive`.
+- Cambió en portadas, títulos, descripciones, pies, favicon (S), formulario y visualizador (también en su proyecto original).
+- El nombre va en un renglón y, en pantallas verticales, en dos: `portada.js` mide la línea de base de cada letra.
+- La intro ya no trae la palabra KNOX: se sacaron sus cuatro letras del Lottie. Queda el conejo con el contador.
+- En el código siguen `knox.js`, las clases `.knox` y la clave `knox-idioma`. El Worker sigue siendo **byknox**: cambiarle
+  el nombre cambia la dirección del sitio.

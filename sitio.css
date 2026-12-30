@@ -165,7 +165,7 @@
 @media (max-width: 899px) and (pointer: coarse) { .barra nav a { min-width: 2.75rem; } .idioma { min-width: 2.75rem; justify-content: center; } }
 
 /* ---------- Transicion Personal <-> Business ----------
-   La pagina nueva entra como una cortina en diagonal. BY KNOX esta en el mismo sitio en
+   La pagina nueva entra como una cortina en diagonal. El nombre esta en el mismo sitio en
    las dos, asi que al pasar el borde las letras se invierten. El menu se queda quieto y
    el cuadrito se corre de una palabra a la otra. */
 .barra { view-transition-name: barra; }

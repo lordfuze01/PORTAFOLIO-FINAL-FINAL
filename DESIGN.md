@@ -1,5 +1,5 @@
 ---
-name: BY KNOX
+name: Santiago Enciso
 description: Portafolio de dirección creativa de Santiago Enciso — la sala oscura donde solo la imagen emite luz.
 colors:
   taupe-profundo: "#211B18"
@@ -30,7 +30,7 @@ typography:
     letterSpacing: "-0.04em"
   contacto:
     fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
-    fontSize: "clamp(3.4rem, min(11.4vw, 17.5vh), 10.5rem)"
+    fontSize: "clamp(3.4rem, min(11vw, 17.5vh), 10.5rem)"
     fontWeight: 800
     lineHeight: 0.88
     letterSpacing: "-0.05em"
@@ -141,7 +141,7 @@ components:
     padding: "0.42em 0"
 ---
 
-# Design System: BY KNOX
+# Design System: Santiago Enciso
 
 ## Overview
 
@@ -247,9 +247,9 @@ al mismo tamaño. Cuando un titular vive en una escena de pantalla completa, su 
 
 De mayor a menor:
 
-- **Display** (800, clamp(2.6rem, min(15vw, 53vh - 12.5rem), 14rem), mayúsculas): "BY KNOX", en Personal y en Business, en
+- **Display** (800, clamp(2.6rem, min(9.4vw, 53vh - 12.5rem), 14rem), mayúsculas): "SANTIAGO ENCISO", en un renglón (dos en pantallas verticales, a 17vw), en Personal y en Business, en
   el mismo punto exacto de la pantalla.
-- **Contacto** (800, clamp(3.4rem, min(11.4vw, 17.5vh), 10.5rem)): "Cuéntale a Knox". Un solo uso.
+- **Contacto** (800, clamp(3.4rem, min(11vw, 17.5vh), 10.5rem)): "Cuéntale a Santiago". Un solo uso.
 - **CTA** (800, clamp(3rem, 11vw, 10rem)): "Me interesa", el cierre de la home. Un solo uso.
 - **Página** (700, clamp(2.6rem, 7vw, 6rem)): "Proyectos" y "Contacto".
 - **Headline** (700, clamp(2rem, min(4.5vw, 8vh), 4.5rem)): títulos de sección. Las frases que se leen con el scroll (la de
@@ -274,7 +274,7 @@ una obra (*Dune*). Nunca poner en cursiva una frase entera ni usarla por ritmo.
 lo mismo en todas las páginas.
 
 **La regla del metadato callado.** Tipo, fecha y ciudad van en gris y al tamaño del texto, sin mayúsculas espaciadas ni
-etiquetas encima de los títulos. Las mayúsculas son de "BY KNOX", la línea que lo acompaña y el menú.
+etiquetas encima de los títulos. Las mayúsculas son del nombre, la línea que lo acompaña y el menú.
 
 ## Layout
 

@@ -1,6 +1,6 @@
 /* Business. Mismo mundo que la home: taupe y arena, Helvetica, rayas finas y un solo margen
    (--m). LA LINEA separa lo que esta en positivo de lo que esta en negativo.
-   Los tamaños, de mayor a menor: BY KNOX, "Cuéntale a Knox", los titulos de seccion, los
+   Los tamaños, de mayor a menor: el nombre, "Cuéntale a Santiago", los titulos de seccion, los
    servicios, la frase del formulario, los subtitulos (h3), la entrada, el texto (1.1rem) y
    las notas (0.9rem). No hay mas. */
 
@@ -24,12 +24,17 @@
 /* ---------- La linea: los servicios ----------
    --y es donde va la linea. business.js la lleva al servicio que señalas y la dobla
    mientras se mueve. */
-.linea { --word-size: clamp(2.6rem, min(15vw, max(53vh, 19.6rem) - 12.5rem), 14rem); --y: 46%; position: relative; height: 100vh; height: 100svh; min-height: 37rem; overflow: hidden; }
+.linea { --word-size: clamp(2.6rem, min(9.4vw, max(53vh, 19.6rem) - 12.5rem), 14rem); --y: 46%; position: relative; height: 100vh; height: 100svh; min-height: 37rem; overflow: hidden; }
 .capa { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(clamp(1.4rem, 3vw, 2.6rem) + 3.2rem) var(--m) 0; }
 .capa--atras { background: #211B18; color: #EDE7E4; clip-path: inset(var(--y) 0 0 0); pointer-events: none; }
 .linea h1 { font: inherit; }
-.home__word { display: block; width: max-content; margin-left: -0.066em; font-size: var(--word-size); font-weight: 800; line-height: 0.82; letter-spacing: -0.04em; text-transform: uppercase; }
+.home__word { display: block; width: max-content; margin-left: -0.023em; font-size: var(--word-size); font-weight: 800; line-height: 0.82; letter-spacing: -0.04em; text-transform: uppercase; }
 .home__name { display: block; margin-top: clamp(0.6rem, 1.4vw, 1.2rem); font-size: clamp(1rem, min(2.6vw, 4.2vh), 2.4rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
+/* En pantallas verticales el nombre va en dos renglones (igual en index.html). */
+@media (max-aspect-ratio: 20/21) {
+  .linea { --word-size: clamp(2.6rem, min(17vw, 26vh - 5.2rem), 14rem); }
+  .home__word { width: min-content; }
+}
 
 .servicios { list-style: none; margin: 0 calc(var(--m) * -1); height: 56%; display: grid; grid-auto-rows: 1fr; }
 .servicios li + li { border-top: 1px solid var(--raya); }
@@ -254,7 +259,7 @@
    Una cosa por nivel: el titulo, la frase que se llena, el boton y, chiquito, lo demas.
    Cabe entera en una pantalla: los tamaños y el aire van tambien con el alto (vh). */
 .contacto { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding: calc(3.5rem + clamp(1.2rem, 3.5vh, 3rem)) var(--m) min(var(--m), 3.5vh); scroll-margin-top: 0; }
-.negocio .contacto h2 { max-width: none; font-size: clamp(3.4rem, min(11.4vw, 17.5vh), 10.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.05em; margin-left: -0.05em; }
+.negocio .contacto h2 { max-width: none; font-size: clamp(3.4rem, min(11vw, 17.5vh), 10.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.05em; margin-left: -0.05em; }
 .contacto form { margin: clamp(2.2rem, 5vh, 4rem) 0; font-size: clamp(1.5rem, min(3vw, 4.6vh), 2.9rem); font-weight: 700; line-height: 1.18; letter-spacing: -0.035em; }
 .renglon { position: relative; border: 0; margin: 0; padding: 0.42em 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.4em; border-bottom: 1px solid var(--raya); }
 fieldset.renglon { display: block; }

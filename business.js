@@ -373,13 +373,13 @@
       app: { sigue: 'Sirve para', ejemplo: 'vender empanadas sin perder pedidos', abre: 'Tengo una app.' },
       espacio: { sigue: 'Es', ejemplo: 'un café que todavía es un lote', abre: 'Tengo un lugar.' },
       idea: { sigue: 'Se trata de', ejemplo: 'una silla que se vuelve mesa', abre: 'Tengo una idea.' },
-      hola: 'Hola, Knox.', soy: 'Me llamo', falta: 'Falta contar de qué se trata. Con una línea basta.', asunto: 'Hola, Knox'
+      hola: 'Hola, Santiago.', soy: 'Me llamo', falta: 'Falta contar de qué se trata. Con una línea basta.', asunto: 'Hola, Santiago'
     },
     en: {
       app: { sigue: 'It’s for', ejemplo: 'selling empanadas without losing orders', abre: 'I have an app.' },
       espacio: { sigue: 'It’s', ejemplo: 'a café that is still an empty lot', abre: 'I have a place.' },
       idea: { sigue: 'It’s about', ejemplo: 'a chair that turns into a table', abre: 'I have an idea.' },
-      hola: 'Hi, Knox.', soy: 'My name is', falta: 'It still needs what this is about. One line is enough.', asunto: 'Hi, Knox'
+      hola: 'Hi, Santiago.', soy: 'My name is', falta: 'It still needs what this is about. One line is enough.', asunto: 'Hi, Santiago'
     }
   };
   var form = document.getElementById('formulario'), cuenta = document.getElementById('fCuenta'), nombre = document.getElementById('fNombre');

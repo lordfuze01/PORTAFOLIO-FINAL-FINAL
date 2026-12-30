@@ -22,11 +22,11 @@ escribir. El sitio está en español e inglés y abre en el idioma del navegador
 
 ## Product Purpose
 
-Portafolio de **Santiago Enciso Ballesta**, que trabaja bajo la marca **BY KNOX** ("Knox") desde Bogotá,
+Portafolio de **Santiago Enciso Ballesta**, que trabaja con su nombre desde Bogotá,
 Colombia. Muestra su dirección creativa y su trabajo multidisciplinario.
 
 El sitio cumple su trabajo cuando **el visitante escribe**. El camino principal es "Me interesa" → Business →
-"Cuéntale a Knox": una frase que se llena y sale por WhatsApp o por correo. Correo, celular e Instagram están
+"Cuéntale a Santiago": una frase que se llena y sale por WhatsApp o por correo. Correo, celular e Instagram están
 siempre a la mano.
 
 ## Positioning
@@ -58,7 +58,7 @@ verdad.
 - Business: los tres servicios, una prueba de cinco segundos con una app inventada que se puede usar, PretorIA en video,
   3D Live Visualizer, el hilo de una idea y el formulario.
 - **Behance** (`behance.net/santiagenciso1`) es el archivo extendido del trabajo; el sitio muestra la selección.
-- Canales de contacto reales: `sencisoballesta@gmail.com`, `+57 316 280 1718`, Instagram `@by_kn0x`.
+- Canales de contacto reales: `sencisoballesta@gmail.com`, `+57 316 280 1718`, Instagram `@praxic_archive`.
   El sitio no declara disponibilidad (pedido del usuario).
 
 ## Capabilities and Constraints
@@ -76,7 +76,8 @@ verdad.
 
 ## Brand Commitments
 
-- Nombre: **BY KNOX / KNOX**. Persona detrás: Santiago Enciso Ballesta, Bogotá.
+- Nombre: **Santiago Enciso** (2026-12-30). BY KNOX es su marca personal y no se nombra en el sitio. El conejo se queda
+  como dibujo, sin nombre a la vista; en el código se sigue llamando Knox.
 - **Voz: poca primera persona** (2026-12-28). Los textos hablan del trabajo, de quien lo usa o de "lo que
   podemos hacer". La excepción es la frase sobre ser neurodivergente, que es de Santiago y va en primera persona.
 - La creatividad es humana; las máquinas construyen. El sitio nunca dice ni insinúa que su obra la hace una IA.
